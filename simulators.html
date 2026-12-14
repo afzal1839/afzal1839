@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simulators · Afzal Ali</title>
-  <meta name="description" content="Interactive browser simulators: dispersion of mobile agents on graphs (rooted, multi-source, weighted), fault-tolerant dispersion with crash and Byzantine agents, and gathering of robots in the plane under FSYNC, SSYNC and ASYNC.">
+  <meta name="description" content="Interactive browser simulators: dispersion of mobile agents on graphs (rooted, multi-source, weighted), fault-tolerant dispersion with crash and Byzantine agents, gathering of robots in the plane, and the group's CCM, LCM, Black Hole Search, SILBOT and MobileAutomata simulators.">
   <meta name="theme-color" content="#115e59">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/font/Serif/cmun-serif.css">
@@ -13,7 +13,7 @@
   <script type="module" src="assets/pages.js"></script>
 </head>
 <body data-page="simulators">
-  <a class="skip-link" href="#dispersion">Skip to content</a>
+  <a class="skip-link" href="#simulators">Skip to content</a>
 
   <nav class="site-nav" aria-label="Main">
     <div class="page-shell">
@@ -45,111 +45,16 @@
   </header>
 
   <main class="page-shell">
-    <section class="surface-panel">
+    <section id="simulators" class="surface-panel">
       <div class="panel-header">
         <h2>Simulators &amp; Visualizations</h2>
         <a class="more-link" href="visualizations.html">Algorithm visualizations →</a>
       </div>
       <div class="panel-body">
-        <p class="lede">Each simulator runs right here on the page; open it full screen for more room. The source code is on GitHub.</p>
-        <ul class="sim-index">
-          <li><a href="#dispersion">Dispersion Lab</a><span>agents on graphs, weighted edges, local vs global</span></li>
-          <li><a href="#faults">Fault-Tolerant Dispersion</a><span>crash faults and Byzantine agents</span></li>
-          <li><a href="#gathering">Gathering in the Plane</a><span>Look-Compute-Move robots, schedulers, faults</span></li>
-          <li><a href="visualizations.html">Algorithm Visualizations</a><span>DFS, BFS, Dijkstra, Prim, Kruskal step by step</span></li>
-          <li><a href="#group">Group simulators</a><span>LCM, CCM, Black Hole Search, SILBOT</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="dispersion" class="surface-panel sim-section">
-      <div class="panel-header">
-        <h2>Dispersion Lab</h2>
-        <span class="sim-links">
-          <button type="button" class="linkish" data-fullscreen>Full screen ⤢</button>
-          <a href="https://github.com/afzal1839/afzal1839/blob/main/assets/sim/dispersion-engine.js" target="_blank" rel="noopener noreferrer">Source code</a>
-        </span>
-      </div>
-      <div class="panel-body">
-        <p class="lede">k agents start at one or more nodes of an anonymous, port-labelled graph and must end with at most one agent per node.
-          The <b>DFS-based</b> algorithm is local: a group of agents walks a depth-first traversal using port numbers only, and at every empty node the agent with the smallest ID settles.
-          The <b>nearest empty node</b> baseline is global: every agent knows the whole graph and walks a shortest path to the closest unclaimed node.
-          Switch on edge weights to see why distance, not rounds, is the right cost in <i>weighted dispersion</i>.</p>
-        <div id="dispersion_lab"></div>
-        <div class="theorem" style="margin-top:1.4rem">
-          <div class="theorem-head"><b>Reading the numbers.</b></div>
-          <p class="small">The simulator is simplified: a group can tell which neighbours it has already visited, so it walks only along its depth-first tree, crossing each tree edge at most twice.
-            Real algorithms use settled agents as markers and pay extra moves to probe edges, and their cost is counted in rounds and memory as well.
-            <i>Total distance</i> adds up the length walked by every agent; <i>max distance / agent</i> is the worst single agent.
-            Use <b>Compare</b> to run both algorithms on the same graph and see the gap that a local algorithm pays.
-            Known bounds for every variant of the problem are collected in
-            <a href="https://debasishpattanayak.com/mobility-matters/problem/dispersion/" target="_blank" rel="noopener noreferrer">Mobility Matters: Dispersion</a>.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="faults" class="surface-panel sim-section">
-      <div class="panel-header">
-        <h2>Fault-Tolerant Dispersion</h2>
-        <span class="sim-links">
-          <button type="button" class="linkish" data-fullscreen>Full screen ⤢</button>
-          <a href="https://github.com/afzal1839/afzal1839/blob/main/assets/sim/faults-engine.js" target="_blank" rel="noopener noreferrer">Source code</a>
-        </span>
-      </div>
-      <div class="panel-body">
-        <p class="lede">All n agents start at the ringed node and disperse by a depth-first traversal in synchronous rounds, but f of them are faulty.
-          With <b>crash faults</b> a faulty agent stops for good at a random round, moving or settled; it stays visible, but its memory can no longer be read.
-          With <b>Byzantine agents</b> the faulty agents run ahead and squat on empty nodes, pretending to be settled, and move on once they have been believed.</p>
-        <p class="lede">Two ways to keep the traversal going:
-          with <b>settler memory</b> the travelling group carries almost nothing and relies on the settled agent at each node to remember the way back, and it treats any agent it finds as a sign that the node is taken;
-          the <b>self-reliant</b> group carries the traversal state itself and trusts only agents it settled, recognised by their IDs (IDs cannot be forged, the <i>weak</i> Byzantine model).</p>
-        <div id="faults_lab"></div>
-        <div class="theorem" style="margin-top:1.4rem">
-          <div class="theorem-head"><b>What it shows.</b></div>
-          <p class="small">Memory and trust are what faults attack. Saving memory by storing the traversal in settled agents makes the algorithm fragile: one crash on the way back strands the group.
-            Trusting whatever sits on a node lets a few Byzantine agents hide whole parts of the graph.
-            Use <b>Success rate over 100 random graphs</b> to compare the two strategies on one setting.
-            This is a teaching model, not a specific published algorithm: in the literature, strong Byzantine agents can also forge IDs, and the rounds, memory and number of faults that can be tolerated are the real questions.
-            See <a href="https://debasishpattanayak.com/mobility-matters/problem/dispersion/" target="_blank" rel="noopener noreferrer">Dispersion</a> and
-            <a href="https://debasishpattanayak.com/mobility-matters/problem/black-hole-search/" target="_blank" rel="noopener noreferrer">Black hole search</a> in Mobility Matters for known results under faults.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="gathering" class="surface-panel sim-section">
-      <div class="panel-header">
-        <h2>Gathering in the Plane</h2>
-        <span class="sim-links">
-          <button type="button" class="linkish" data-fullscreen>Full screen ⤢</button>
-          <a href="https://github.com/afzal1839/afzal1839/blob/main/assets/sim/gathering.js" target="_blank" rel="noopener noreferrer">Source code</a>
-        </span>
-      </div>
-      <div class="panel-body">
-        <p class="lede">Anonymous, oblivious point robots repeat Look-Compute-Move cycles. Each one looks at the robots it can see, computes a target and moves towards it.
-          Under <b>FSYNC</b> every robot acts in every round; under <b>SSYNC</b> an adversary activates a subset; under <b>ASYNC</b> robots act at independent times, so a robot may move on an outdated snapshot.
-          The dashed circle is the smallest enclosing circle of all robots, the cross is their centre of gravity, and the inset plots the diameter of the correct robots on a log scale.
-          Faulty robots: <b>crashed</b> robots (✕) stop for good; <b>Byzantine</b> robots (◆) jump around the border to drag the centre away.</p>
-        <div id="gathering_sim"></div>
-        <div class="theorem" style="margin-top:1.4rem">
-          <div class="theorem-head"><b>Things to try.</b></div>
-          <p class="small">Under FSYNC with unlimited visibility and rigid moves, both rules gather in a single round, because every robot computes the same point, even with Byzantine robots present.
-            Under SSYNC or ASYNC robots act on different snapshots: with the centre of gravity the diameter keeps shrinking geometrically, which is <i>convergence</i> rather than gathering in finite time.
-            Add two crashed robots and the correct robots still converge, to a point fixed by the crashed ones. Switch to Byzantine robots under SSYNC and the correct robots never come together.
-            Lower the visibility until robots cannot see each other and the swarm splits into clusters.
-            See <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/" target="_blank" rel="noopener noreferrer">Gathering</a> and
-            <a href="https://debasishpattanayak.com/mobility-matters/problem/convergence/" target="_blank" rel="noopener noreferrer">Convergence</a> in Mobility Matters for what is known.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="group" class="surface-panel">
-      <div class="panel-header">
-        <h2>More simulators from our group</h2>
-        <a class="more-link" href="https://debasishpattanayak.com/simulators.html" target="_blank" rel="noopener noreferrer">All group simulators ↗</a>
-      </div>
-      <div class="panel-body">
-        <p class="small muted">Built by Dr. Debasish Pattanayak.</p>
-        <div id="group_sims" class="card-grid card-grid-4"></div>
+        <p class="sim-intro">Each simulator runs right here on the page; open it full screen for the complete interface. The source code is on GitHub.
+          The first three are mine; the model simulators after them are by my supervisor,
+          <a href="https://debasishpattanayak.com/simulators.html" target="_blank" rel="noopener noreferrer">Dr. Debasish Pattanayak</a>, and run here from his site.</p>
+        <div id="simulators_grid" class="sim-list"></div>
       </div>
     </section>
   </main>

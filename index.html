@@ -15,11 +15,8 @@
   <link rel="canonical" href="https://afzal1839.github.io/afzal1839/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/font/Serif/cmun-serif.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="assets/site.css">
   <script>(function(){try{var s=localStorage.getItem("darkMode");var d=s===null?matchMedia("(prefers-color-scheme: dark)").matches:s==="true";if(d)document.documentElement.classList.add("dark");}catch(e){}})();</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script type="module" src="assets/pages.js"></script>
   <script type="application/ld+json">
   {
@@ -99,6 +96,7 @@
         <div class="figure-frame">
           <canvas aria-label="Animation: mobile agents dispersing over a graph, one agent per node" role="img"></canvas>
           <div class="figure-controls">
+            <a class="fig-btn fig-open" data-fig-open href="simulators.html#dispersion">Open in simulator ↗</a>
             <button type="button" class="fig-btn" data-fig-pause aria-pressed="false">Pause</button>
             <button type="button" class="fig-btn" data-fig-new>New run</button>
           </div>
@@ -112,12 +110,12 @@
   </header>
 
   <main class="page-shell">
-    <section id="mobility-matters" class="mm-first-row" aria-labelledby="mm_home_title"></section>
-    <div id="featured" class="featured-grid"></div>
+    <!-- Featured projects, each set as a theorem-like block: Mobility Matters and my research -->
+    <section id="featured" class="featured-grid" aria-label="Featured projects"></section>
 
     <div class="split split-wide">
       <section id="about" class="section">
-        <div class="section-rule"><h2 class="section-heading">About</h2><div class="more-links"><a class="more-link" href="cv.html">CV →</a></div></div>
+        <div class="section-rule"><h2 class="section-heading">About</h2></div>
         <div id="about_body" class="prose">
           <p>I am a Ph.D. scholar in the Department of Computer Science and Engineering at the Indian Institute of Technology Indore,
             working on distributed algorithms for mobile agents and mobile robots.</p>
@@ -131,41 +129,40 @@
 
     <div class="split split-even">
       <section id="outreach" class="section">
-        <div class="section-rule"><h2 class="section-heading">Outreach</h2><div class="more-links"><a class="more-link" href="cv.html">CV →</a></div></div>
+        <div class="section-rule"><h2 class="section-heading">Outreach</h2><div class="more-links"><a class="more-link" href="cv.html">All service →</a></div></div>
         <div id="outreach_list"></div>
       </section>
       <section id="blog" class="section">
-        <div class="section-rule"><h2 class="section-heading">From the blog</h2></div>
+        <div class="section-rule"><h2 class="section-heading">From the blog</h2><div class="more-links"><a id="blog_link" class="more-link" href="#">All posts →</a></div></div>
         <div id="blog_body" class="prose"></div>
       </section>
     </div>
 
     <section id="research" class="section">
       <div class="section-rule">
-        <h2 class="section-heading">Research &amp; Publications</h2>
+        <h2 class="section-heading">Publications</h2>
         <div class="search" role="search">
-          <label class="sr-only" for="site_search_input">Search the site</label>
-          <input id="site_search_input" type="search" placeholder="Search papers, problems, simulators…" autocomplete="off" aria-controls="site_search_results" aria-expanded="false">
+          <label class="sr-only" for="site_search_input">Search publications</label>
+          <input id="site_search_input" type="search" placeholder="Search publications…" autocomplete="off" aria-controls="site_search_results" aria-expanded="false">
           <ul id="site_search_results" class="search-results" hidden></ul>
         </div>
         <div class="more-links"><a class="more-link" href="publications.html">All publications →</a></div>
       </div>
-      <div id="themes" class="card-grid card-grid-4"></div>
+      <div id="themes" class="theme-grid"></div>
       <div class="cta-strip">
-        <span>Problems, open questions and a reading list on these themes.</span>
-        <span class="actions"><a class="btn btn-primary" href="research.html">Research</a><a class="btn btn-quiet" href="publications.html">All publications</a></span>
+        <span>Open problems, a reading list and simulators on these themes.</span>
+        <span class="actions"><a class="btn btn-quiet" href="research.html">Research</a><a class="btn btn-primary" href="publications.html">All publications</a></span>
       </div>
     </section>
 
     <div class="split split-even">
       <section id="awards" class="section">
-        <div class="section-rule"><h2 class="section-heading">Achievements</h2><div class="more-links"><a class="more-link" href="cv.html#awards">All →</a></div></div>
+        <div class="section-rule"><h2 class="section-heading">Awards</h2><div class="more-links"><a class="more-link" href="cv.html#awards">All awards →</a></div></div>
         <ul id="awards_list" class="award-list"></ul>
-        <div id="fellowships" style="margin-top:.8rem"></div>
       </section>
-      <section id="teaching" class="section">
-        <div class="section-rule"><h2 class="section-heading">Teaching</h2><div class="more-links"><a class="more-link" href="teaching.html">All teaching →</a></div></div>
-        <div id="teaching_list"></div>
+      <section id="fellowships" class="section">
+        <div class="section-rule"><h2 class="section-heading">Fellowships</h2></div>
+        <div id="fellowships_list"></div>
       </section>
     </div>
 
@@ -177,11 +174,6 @@
     <section id="talks" class="section">
       <div class="section-rule"><h2 class="section-heading">Recent talks</h2><div class="more-links"><a class="more-link" href="talks.html">All talks →</a></div></div>
       <div id="talks_grid" class="card-grid card-grid-3"></div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="section-rule"><h2 class="section-heading">Projects</h2><div class="more-links"><a class="more-link" href="https://github.com/afzal1839" target="_blank" rel="noopener noreferrer">GitHub →</a></div></div>
-      <div id="projects_grid" class="card-grid card-grid-3"></div>
     </section>
   </main>
 

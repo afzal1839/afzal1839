@@ -150,6 +150,7 @@ function relativeTime(str) {
   return rtf.format(Math.round(days / 365), "year");
 }
 
+// Three columns, as on the group's site: who I am · contact · links, then the last update.
 export function renderFooter(data) {
   const el = document.getElementById("site_footer");
   if (!el) return;
@@ -157,32 +158,39 @@ export function renderFooter(data) {
   const L = me.links || {};
   const contact = [
     L.email ? `<li><a href="mailto:${esc(L.email)}">${esc(L.email)}</a></li>` : "",
-    `<li>${esc(me.department.name)}</li>`,
-    `<li>${link(me.institution.url, me.institution.name)}</li>`,
+    `<li>${esc(me.department.name)}, ${esc(me.institution.short)}.</li>`,
+    `<li><a href="cv.html">Curriculum Vitae</a> · <a href="research.html">Research</a></li>`,
   ].join("");
   const ext = [
-    L.github ? `<li>${link(L.github, "GitHub")}</li>` : "",
-    L.linkedin ? `<li>${link(L.linkedin, "LinkedIn")}</li>` : "",
-    L.google_scholar ? `<li>${link(L.google_scholar, "Google Scholar")}</li>` : "",
-    L.dblp ? `<li>${link(L.dblp, "DBLP")}</li>` : "",
-    L.orcid ? `<li>${link(L.orcid, "ORCID")}</li>` : "",
-    me.supervisor ? `<li>${link(me.supervisor.url, `Advisor: ${me.supervisor.name}`)}</li>` : "",
-  ].join("");
+    L.google_scholar ? link(L.google_scholar, "Google Scholar") : "",
+    L.orcid ? link(L.orcid, "ORCID") : "",
+    L.dblp ? link(L.dblp, "DBLP") : "",
+    L.github ? link(L.github, "GitHub") : "",
+    L.linkedin ? link(L.linkedin, "LinkedIn") : "",
+    `<a href="publications.html">Publications</a>`,
+    `<a href="teaching.html">Teaching</a>`,
+    `<a href="talks.html">Talks</a>`,
+    `<a href="timeline.html">Timeline</a>`,
+    `<a href="simulators.html">Simulators</a>`,
+    `<a href="visualizations.html">Visualizations</a>`,
+    `<a href="mobility-matters.html" title="A Living Survey of Open Problems on Autonomous Agents, Robots and Particles">Mobility Matters</a>`,
+    me.research_notes?.url ? `<a href="${esc(me.research_notes.url)}" target="_blank" rel="noopener noreferrer" title="${esc(me.research_notes.title)}">Research Notes</a>` : "",
+    me.supervisor ? `<a href="${esc(me.supervisor.url)}" target="_blank" rel="noopener noreferrer">Supervisor</a>` : "",
+  ].filter(Boolean).map((a) => `<li>${a}</li>`).join("");
   const rel = relativeTime(data.last_updated);
   el.innerHTML = `
     <div class="page-shell">
       <div class="footer-grid">
         <div>
-          <div class="footer-name">${esc(me.name)}</div>
-          <div>${esc(me.position)} · ${esc(me.department.short)} · ${esc(me.institution.short)}</div>
+          <h2 class="footer-name">${esc(me.name)}</h2>
+          <p>${esc(me.position)}, ${esc(me.department.name)}</p>
+          <p>${esc(me.institution.name)}</p>
         </div>
-        <div><h2>Contact</h2><ul>${contact}</ul></div>
-        <div><h2>Links</h2><ul>${ext}</ul></div>
+        <div><h3>Contact</h3><ul>${contact}</ul></div>
+        <div><h3>Links</h3><ul class="footer-links">${ext}</ul></div>
       </div>
-      <div class="footer-base">
-        <span>© ${new Date().getFullYear()} ${esc(me.name)}</span>
-        <span>Last updated ${esc(shortDate(data.last_updated))}${rel ? ` (${esc(rel)})` : ""}</span>
-      </div>
+      <p class="footer-base">© ${new Date().getFullYear()} ${esc(me.name)}. Academic homepage. Last updated
+        <time title="${esc(rel || "")}">${esc(shortDate(data.last_updated))}</time>.</p>
     </div>`;
 }
 
@@ -197,7 +205,7 @@ export function buildSearchIndex(data) {
   (data.talks || []).forEach((t) => add("Talk", t.title, `${t.event || ""} ${t.place || ""}`, "talks.html"));
   [...(data.current_teaching || []), ...(data.teaching || [])].forEach((t) => add("Teaching", t.course, `${t.institution} ${t.duration}`, "teaching.html"));
   data.news.forEach((n) => add("News", n.title, n.date, "timeline.html"));
-  add("Survey", "Mobility Matters", data.about_me.mobility_matters?.description, "research.html#mobility-matters");
+  add("Survey", "Mobility Matters", data.about_me.mobility_matters?.description, "mobility-matters.html");
   return items;
 }
 

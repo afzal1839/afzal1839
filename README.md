@@ -25,7 +25,7 @@ Almost everything lives in **`data.json`**. Edit it and push; no build step is n
 | `publications` | Publications page, home research cards, CV, timeline, site search |
 | `talks` | Talks page, home "Recent talks" (hidden while empty), CV, timeline |
 | `teaching`, `current_teaching` | Teaching page, home, CV, timeline |
-| `simulators`, `group_simulators` | Simulator cards on home (first four) and the Simulators page |
+| `simulators` | One list, in the format of the group's site: `name`, `description`, `url`, `source_url`, and `featured_on_homepage` (home cards). Our own labs add `id`, `lab` and `notes` and run in the page; the group's simulators add `by`, `by_url` and an optional `embed_url` and run in a frame from their own site; `embed: false` lists an entry without a frame |
 | `outreach` | Home "Outreach" section, hidden while empty: `[{ "title", "role", "description", "url" }]` |
 | `blog` | Home "From the blog" section, hidden while `url` is empty: `{ "title", "url", "posts": [{ "title", "url", "date" }] }` |
 | `projects`, `skills`, `awards`, `fellowships` | Home and CV |
@@ -70,8 +70,9 @@ To show a paper on a home research card, add its exact title to that theme's `se
 
 - `index.html`, `research.html`, `publications.html`, `talks.html`, `simulators.html`,
   `teaching.html`, `timeline.html`, `cv.html`: page skeletons (same nav bar in each)
-- `visualizations.html`: step-by-step graph algorithms (linked from Simulators)
-- `mobility-matters.html`: a guide to the Mobility Matters atlas (all models, 64 problems, open problems, overviews, simulators, citation and references). Its data is `assets/data/mobility-matters.json`; the home page first row is built from the same file.
+- `simulator.html?run=dispersion|faults|gathering`: one of our labs full screen ("Open full screen ↗")
+- `visualizations.html`: the six categories of the group's visualizations page: traversal, shortest paths, spanning trees, online algorithms, distributed agents, tools and slides
+- `mobility-matters.html`: a guide to the Mobility Matters atlas (all models, 64 problems, open problems, overviews, simulators, citation and references). Its data is `assets/data/mobility-matters.json`; the home page's Mobility Matters block takes its citation from the same file.
 
 - `data.json`: all content
 - `assets/site.css`: styles (colours are CSS variables at the top; dark mode via `html.dark`)
@@ -84,6 +85,8 @@ To show a paper on a home research card, add its exact title to that theme's `se
 - `assets/sim/faults-engine.js`, `assets/sim/faults-lab.js`: Fault-Tolerant Dispersion (crash and Byzantine agents)
 - `assets/sim/gathering.js`: the Gathering in the Plane simulator (with crashed and Byzantine robots)
 - `assets/sim/graph-algos.js`: DFS, BFS, Dijkstra, Prim and Kruskal for the visualizations page
+- `assets/sim/online-algos.js`: the k-server problem (Greedy, Double Coverage, exact offline optimum) and the ski rental problem
+- `assets/sim/grid-agents.js`: agents dispersing on a grid, round by round
 - `afzal-ali.jpg`, `favicon.svg`
 
 ### Refreshing the Mobility Matters data

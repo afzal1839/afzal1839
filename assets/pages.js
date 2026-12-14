@@ -77,20 +77,6 @@ function entry({ title, when, sub, text, url }) {
 const allTeaching = (data) => [...(data.current_teaching || []), ...(data.teaching || [])];
 
 // ---------- reusable blocks ----------
-function mobilityMattersTheorem(mm) {
-  return `
-    <div class="theorem">
-      <div class="theorem-head"><b>${esc(mm.label)}.</b> ${esc(mm.title)}</div>
-      <p class="theorem-sub">Maintained by ${link(mm.maintainer.url, mm.maintainer.name)} · ${mm.stats.problems} problems, ${mm.stats.open_questions} open questions</p>
-      <p>${esc(mm.description)}</p>
-      <div class="actions">
-        ${link(mm.url, "Open the atlas", "btn btn-primary")}
-        ${link(mm.pdf, "PDF", "btn btn-quiet")}
-        ${link(mm.source_url, "Source on GitHub", "btn btn-quiet")}
-      </div>
-    </div>`;
-}
-
 function talkCard(t) {
   const links = Object.entries(t.links || {}).map(([k, u]) => link(u, k[0].toUpperCase() + k.slice(1))).join(" · ");
   return `<article class="surface-card talk-card">
@@ -102,13 +88,44 @@ function talkCard(t) {
   </article>`;
 }
 
-function simCard(s, own = true) {
+// Home page card, as on the group's site: name, one line, source.
+function simCard(s) {
   return `<article class="surface-card surface-card-hover sim-card">
-    <span class="eyebrow">${esc(own ? (s.tags || []).join(" · ") : "Group simulator")}</span>
     <h3>${link(s.url, s.name)}</h3>
     <p>${esc(s.description)}</p>
-    <div class="links">${own ? link(s.url, "Open simulator →") : `${link(s.url, "Open ↗")}${s.source_url ? link(s.source_url, "Source") : ""}`}</div>
+    ${s.by ? `<p class="sim-by">By ${link(s.by_url, s.by)}</p>` : ""}
+    ${s.source_url ? `<p class="links">${link(s.source_url, "Source code")}</p>` : ""}
   </article>`;
+}
+
+// Our own labs run in the page; the group's simulators run in a frame from their own site.
+const LABS = {
+  dispersion: ["./sim/dispersion-lab.js", "initDispersionLab"],
+  faults: ["./sim/faults-lab.js", "initFaultsLab"],
+  gathering: ["./sim/gathering.js", "initGathering"],
+};
+async function startLab(id, el) {
+  const [path, fn] = LABS[id] || [];
+  if (!path || !el) return;
+  (await import(path))[fn](el);
+}
+
+function simArticle(s) {
+  const own = Boolean(s.lab);
+  const links = [
+    own ? `<a class="meta-link" href="${esc(s.url)}" target="_blank" rel="noopener">Open full screen ↗</a>` : link(s.url, "Open full screen ↗", "meta-link"),
+    s.source_url ? link(s.source_url, "Source code", "meta-link") : "",
+  ].filter(Boolean).join("");
+  const frame = s.embed === false ? ""
+    : own ? `<div class="sim-embed sim-embed-own"><div id="lab_${esc(s.id)}"></div></div>`
+    : `<div class="sim-embed"><iframe src="${esc(s.embed_url || s.url)}" title="${esc(s.name)} simulator" loading="lazy" allow="fullscreen"></iframe></div>`;
+  return `
+    <article class="sim-article" id="${esc(s.id)}">
+      <div class="sim-article-head"><h3>${esc(s.name)}</h3><p class="sim-article-links">${links}</p></div>
+      <p class="sim-article-desc">${esc(s.description)}${s.by ? ` <span class="sim-by">By ${link(s.by_url, s.by)}.</span>` : ""}</p>
+      ${frame}
+      ${s.notes ? `<details class="sim-notes"><summary>How it works</summary>${s.notes}</details>` : ""}
+    </article>`;
 }
 
 // ---------- Mobility Matters (catalogue built by tools/mm-extract.py from the atlas, CC BY 4.0) ----------
@@ -144,39 +161,39 @@ function mmBibtex(src) {
 }`;
 }
 
-function renderMMFirstRow(mm, data) {
-  const el = $("#mobility-matters");
-  if (!el) return;
-  const src = mm.source, me = data.about_me.mobility_matters;
-  const byId = Object.fromEntries(mm.problems.map((p) => [p.id, p]));
-  el.innerHTML = `
-    <div class="mm-row-head">
-      <div>
-        <span class="eyebrow">Featured · the atlas of our research group</span>
-        <h2 id="mm_home_title" class="mm-row-title"><a href="mobility-matters.html">${esc(src.title)}</a></h2>
-        <p class="mm-row-sub">${esc(src.subtitle)}</p>
-        <p class="theorem-sub">Maintained by ${link(src.author_url, `Dr. ${src.author}`)} · version of ${mmVersion(src)} · ${esc(src.tagline)}</p>
+// The first row of the home page, as on the group's site: Mobility Matters and my research,
+// each a theorem-like block with a title, an italic subtitle, a paragraph and its actions.
+function featuredMM(me, mm) {
+  const src = mm?.source, s = mm?.stats || me.stats;
+  const stats = [[s.problems, "problems"], [s.settings, "settings"], [s.open_questions ?? s.open, "open questions"], [s.papers, "papers"]]
+    .map(([n, l]) => `<span><b>${n}</b> ${l}</span>`).join("");
+  return `
+    <div class="theorem featured-block">
+      <h2 class="featured-title">${link(me.url, me.label)}</h2>
+      <p class="featured-text"><em>${esc(me.title)}.</em> ${esc(me.description)}</p>
+      <p class="featured-stats">${stats}</p>
+      <div class="featured-actions">
+        ${link(me.url, "Open the survey →", "btn btn-primary")}
+        ${link(me.pdf, "Book (PDF)", "btn btn-quiet")}
+        <a class="btn btn-quiet" href="mobility-matters.html">All ${s.problems} problems</a>
+        ${link(me.source_url, "Contribute on GitHub", "meta-link")}
       </div>
-      <div class="actions mm-row-actions">
-        <a class="btn btn-primary" href="mobility-matters.html">Explore all ${mm.stats.problems} problems</a>
-        ${link(src.url, "Open the atlas ↗", "btn btn-quiet")}
-        ${link(src.pdf, "Book (PDF)", "btn btn-quiet")}
-        ${link(src.repo, "Source", "btn btn-quiet")}
+      ${src ? `<p class="featured-cite"><b>Cite:</b> ${mmCitation(src)}. ${link(src.license_url, src.license)}. <a href="mobility-matters.html#cite">BibTeX →</a></p>` : ""}
+    </div>`;
+}
+
+function featuredResearch(data) {
+  const rn = data.about_me.research_notes;
+  return `
+    <div class="theorem featured-block">
+      <h2 class="featured-title"><a href="research.html">Research</a></h2>
+      <p class="featured-text"><em>Weighted Dispersion of Mobile Agents.</em> ${esc(data.current_research.split(". ").slice(0, 2).join(". "))}.</p>
+      <div class="featured-actions">
+        <a class="btn btn-primary" href="research.html">Read more →</a>
+        <a class="btn btn-quiet" href="simulators.html#dispersion">Try the simulator</a>
+        ${link(rn.url, "Group research notes", "meta-link")}
       </div>
-    </div>
-    <p class="lede">${esc(me.description)}</p>
-    ${mmStats(mm.stats)}
-    <div class="mm-row-models">${mm.models.map((m, i) => `
-      <div class="mm-row-model model-${i + 1}">
-        <h3>${link(m.url, m.name)} <span class="muted small">${m.problems.length}</span></h3>
-        <ul class="mm-chips">${m.problems.map((id) => `<li><a href="mobility-matters.html#p-${id}">${esc(byId[id].name)}</a></li>`).join("")}</ul>
-      </div>`).join("")}
-    </div>
-    <div class="mm-row-open">
-      <h3>The ten most consequential open problems</h3>
-      <ol>${mm.priorities.map((p, i) => `<li><a href="mobility-matters.html#open-${i + 1}">${esc(p.title)}</a></li>`).join("")}</ol>
-    </div>
-    <p class="mm-cite-line"><b>Cite:</b> ${mmCitation(src)}. Text and data ${link(src.license_url, src.license)}; this summary is adapted from the atlas. <a href="mobility-matters.html#cite">BibTeX and references →</a></p>`;
+    </div>`;
 }
 
 async function renderMobilityMatters(data) {
@@ -305,29 +322,12 @@ async function renderHome(data) {
   const me = data.about_me;
   set("#links", socialLinks(me.links));
 
-  try { renderMMFirstRow(await loadMM(), data); typeset($("#mobility-matters")); }
-  catch (err) { console.warn(err); set("#mobility-matters", mobilityMattersTheorem(me.mobility_matters)); }
+  // First row, as on the group's site: two featured projects, each a theorem-like block.
+  let mmData = null;
+  try { mmData = await loadMM(); } catch (err) { console.warn(err); }
+  set("#featured", featuredMM(me.mobility_matters, mmData) + featuredResearch(data));
 
-  const rn = me.research_notes;
-  set("#featured", `
-    <div class="theorem">
-      <div class="theorem-head"><b>${esc(rn.title)}.</b></div>
-      <p class="theorem-sub">By ${link(me.supervisor.url, me.supervisor.name)}</p>
-      <p>${esc(rn.description)}</p>
-      <div class="actions">${link(rn.url, "Read the notes", "btn btn-primary")}${link(rn.source_url, "Source", "btn btn-quiet")}</div>
-    </div>
-    <div class="theorem">
-      <div class="theorem-head"><b>Current research.</b> Weighted Dispersion</div>
-      <p class="theorem-sub">Spreading mobile agents over a weighted graph</p>
-      <p>${esc(data.current_research.split(". ").slice(0, 2).join(". "))}.</p>
-      <div class="actions">
-        ${link("research.html#current", "Research", "btn btn-primary")}
-        ${link("simulators.html#dispersion", "Try the simulator", "btn btn-quiet")}
-      </div>
-    </div>`);
-
-  set("#about_body", me.short_bio.map((p) => `<p>${linkify(p, me.bio_links)}</p>`).join("") +
-    `<ul class="chips" aria-label="Research interests">${data.research_interests.map((r) => `<li class="chip">${esc(r)}</li>`).join("")}</ul>`);
+  set("#about_body", me.short_bio.map((p) => `<p>${linkify(p, me.bio_links)}</p>`).join(""));
 
   const news = [...data.news].sort((a, b) => sortKey(b.date) - sortKey(a.date)).slice(0, 6);
   set("#news_list", news.map((n) => `
@@ -341,9 +341,9 @@ async function renderHome(data) {
       const v = venueOf(p);
       return `<li>${link(`publications.html#pub-${p._i}`, p.title)}<br><b>${esc(v.short.toUpperCase())}${p.type === "submitted" ? "" : ` ${esc(p.year)}`}</b></li>`;
     }).join("")}</ul>` : `<ul class="theme-papers"><li class="muted">Papers in preparation.</li></ul>`;
-    return `<article class="surface-card theme-card">
+    return `<article class="surface-card theme-card" id="theme-${data.research_themes.indexOf(t) + 1}">
       <span class="eyebrow">${esc(t.status || "")}</span>
-      <h3>${esc(t.title)}</h3>
+      <h3><span class="light-dot" aria-hidden="true"></span>${esc(t.title)}</h3>
       <p>${esc(t.description)}</p>
       ${list}
       ${t.mm ? `<a class="more" href="${mmLink(t.mm)}" target="_blank" rel="noopener noreferrer">In Mobility Matters ↗</a>` : ""}
@@ -351,11 +351,13 @@ async function renderHome(data) {
   }).join(""));
   setupSearch(data, $("#site_search_input"), $("#site_search_results"));
 
-  set("#awards_list", data.awards.slice(0, 4).map((a) => `<li>${esc(a)}</li>`).join(""));
-  set("#fellowships", (data.fellowships || []).map((f) => `
-    <div class="fellow"><div class="agency">${esc(f.agency)} · ${esc(f.year)}</div><div class="entry-title">${esc(f.title)}</div><div class="entry-sub">${esc(f.description)}</div></div>`).join(""));
+  set("#awards_list", data.awards.slice(0, 5).map((a) => `<li>${esc(a)}</li>`).join(""));
+  const fellowships = data.fellowships || [];
+  if (fellowships.length) set("#fellowships_list", `<ul class="grant-list">${fellowships.map((f) => `
+    <li><p class="grant-meta">${esc(f.agency)} · ${esc(f.year)}</p><p class="entry-title">${esc(f.title)}</p><p class="entry-sub">${esc(f.description)}</p></li>`).join("")}</ul>`);
+  else hideSection("#fellowships_list");
 
-  set("#sims_grid", data.simulators.slice(0, 4).map((s) => simCard(s)).join(""));
+  set("#sims_grid", data.simulators.filter((s) => s.featured_on_homepage !== false).map((s) => simCard(s)).join(""));
 
   const outreach = data.outreach || [];
   if (outreach.length) set("#outreach_list", outreach.map((o) => `
@@ -363,6 +365,7 @@ async function renderHome(data) {
     ${o.description ? `<p>${esc(o.description)}</p>` : ""}</div>`).join(""));
   else hideSection("#outreach_list");
   const blog = data.blog || {};
+  if (blog.url) $("#blog_link")?.setAttribute("href", blog.url);
   if (blog.url) set("#blog_body", (blog.posts || []).length
     ? `<ul class="ruled-list">${blog.posts.slice(0, 3).map((p) => `<li>${link(p.url, p.title)} <span class="muted small">${shortDate(p.date)}</span></li>`).join("")}</ul>`
     : `<p>Read the latest posts on ${link(blog.url, blog.title || "my blog")}.</p>`);
@@ -370,16 +373,6 @@ async function renderHome(data) {
 
   const talks = [...(data.talks || [])].sort((a, b) => sortKey(b.date) - sortKey(a.date)).slice(0, 3);
   if (talks.length) set("#talks_grid", talks.map(talkCard).join("")); else hideSection("#talks_grid");
-
-  set("#projects_grid", data.projects.map((p) => `
-    <article class="surface-card project-card">
-      <span class="eyebrow">${esc(p.type)}</span>
-      <h3>${p.url ? link(p.url, p.title) : esc(p.title)}</h3>
-      <p>${esc(p.description)}</p>
-      <ul class="chips">${p.tags.map((t) => `<li class="tag">${esc(t)}</li>`).join("")}</ul>
-    </article>`).join(""));
-
-  set("#teaching_list", allTeaching(data).slice(0, 4).map((t) => entry({ title: t.course, when: t.duration, sub: `${t.role || "Instructor"} · ${t.institution}`, url: t.url })).join(""));
 
   const fig = $("#figure1");
   if (fig) (await import("./figure.js")).initFigure(fig);
@@ -514,35 +507,66 @@ function wireFullscreen() {
 }
 
 async function renderSimulators(data) {
-  set("#group_sims", data.group_simulators.map((s) => simCard(s, false)).join(""));
-  wireFullscreen();
-  const lab = $("#dispersion_lab"), flt = $("#faults_lab"), gat = $("#gathering_sim");
-  const [d, f, g] = await Promise.all([
-    lab && import("./sim/dispersion-lab.js"), flt && import("./sim/faults-lab.js"), gat && import("./sim/gathering.js"),
-  ]);
-  d?.initDispersionLab(lab);
-  f?.initFaultsLab(flt);
-  g?.initGathering(gat);
-  // the labs change height as they build; land on the section the link pointed to
+  set("#simulators_grid", data.simulators.map(simArticle).join(""));
+  await Promise.all(data.simulators.filter((s) => s.lab).map((s) => startLab(s.lab, $(`#lab_${s.id}`))));
+  // the labs change height as they build; land on the simulator the link pointed to
   const target = location.hash && document.getElementById(location.hash.slice(1));
   if (target) requestAnimationFrame(() => target.scrollIntoView());
 }
 
+// One of our labs on a page of its own (simulator.html?run=<id>), the "open full screen" view.
+async function renderSimulator(data) {
+  const id = new URLSearchParams(location.search).get("run");
+  const s = data.simulators.find((x) => x.lab && x.id === id) || data.simulators.find((x) => x.lab);
+  document.title = `${s.name} · Afzal Ali`;
+  set("#run_title", esc(s.name));
+  set("#run_desc", esc(s.description));
+  set("#run_links", [
+    `<a class="meta-link" href="simulators.html#${esc(s.id)}">All simulators</a>`,
+    s.source_url ? link(s.source_url, "Source code", "meta-link") : "",
+  ].join(""));
+  set("#run_notes", s.notes ? `<details class="sim-notes"><summary>How it works</summary>${s.notes}</details>` : "");
+  await startLab(s.lab, $("#run_lab"));
+}
+
 // ---------- algorithm visualizations ----------
+// Graph algorithms share one player; the online and agent demos each have their own section.
+const VIZ_PLAYERS = {
+  kserver: ["./sim/online-algos.js", "initKServer", "#kserver_root"],
+  skirental: ["./sim/online-algos.js", "initSkiRental", "#skirental_root"],
+  grid: ["./sim/grid-agents.js", "initGridAgents", "#grid_root"],
+};
 async function renderVisualizations() {
   wireFullscreen();
   const { initVisualizer, VIZ } = await import("./sim/graph-algos.js");
+  const started = new Set();
+  let graph = null;
   const pick = (a) => document.querySelectorAll("[data-viz]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.viz === a)));
-  const first = VIZ[location.hash.slice(1)] ? location.hash.slice(1) : "dfs";
-  const player = initVisualizer($("#viz_player"), first);
-  pick(first);
+
+  async function show(a, scroll) {
+    const which = VIZ_PLAYERS[a] ? a : "graph";
+    document.querySelectorAll(".viz-player").forEach((s) => { s.hidden = s.dataset.player !== which; });
+    if (which === "graph") {
+      if (!graph) graph = initVisualizer($("#viz_player"), VIZ[a] ? a : "dfs");
+      else if (VIZ[a]) graph.select(a);
+    } else if (!started.has(a)) {
+      started.add(a);
+      const [path, fn, root] = VIZ_PLAYERS[a];
+      (await import(path))[fn]($(root));
+    }
+    pick(a);
+    const section = document.querySelector(`.viz-player[data-player="${which}"]`);
+    if (scroll) section.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const fromHash = location.hash.slice(1);
+  const first = VIZ[fromHash] || VIZ_PLAYERS[fromHash] ? fromHash : "dfs";
+  await show(first, Boolean(VIZ[fromHash] || VIZ_PLAYERS[fromHash]));
   document.querySelector(".viz-cats")?.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-viz]");
+    const b = e.target.closest("button[data-viz]");
     if (!b) return;
-    player.select(b.dataset.viz);
-    pick(b.dataset.viz);
     history.replaceState(null, "", `#${b.dataset.viz}`);
-    $("#player").scrollIntoView({ behavior: "smooth", block: "start" });
+    show(b.dataset.viz, true);
   });
   $("#viz_player select[data-k=alg]")?.addEventListener("change", (e) => pick(e.target.value));
 }
@@ -646,6 +670,6 @@ function renderCV(data) {
 // ---------- dispatch ----------
 const PAGES = {
   home: renderHome, research: renderResearch, "mobility-matters": renderMobilityMatters, publications: renderPublications, talks: renderTalks,
-  simulators: renderSimulators, visualizations: renderVisualizations, teaching: renderTeaching, timeline: renderTimeline, cv: renderCV,
+  simulators: renderSimulators, simulator: renderSimulator, visualizations: renderVisualizations, teaching: renderTeaching, timeline: renderTimeline, cv: renderCV,
 };
 boot(async (data) => { indexPubs(data); await (PAGES[document.body.dataset.page] || renderHome)(data); });

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Algorithm Visualizations · Afzal Ali</title>
-  <meta name="description" content="Step-by-step visualizations of graph algorithms: depth-first search, breadth-first search, Dijkstra's shortest paths, and Prim's and Kruskal's minimum spanning trees.">
+  <meta name="description" content="Step-by-step visualizations: depth-first and breadth-first search, Dijkstra's shortest paths, Prim's and Kruskal's minimum spanning trees, the k-server and ski rental problems, and agents dispersing on a grid.">
   <meta name="theme-color" content="#115e59">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/font/Serif/cmun-serif.css">
@@ -13,7 +13,7 @@
   <script type="module" src="assets/pages.js"></script>
 </head>
 <body data-page="visualizations">
-  <a class="skip-link" href="#player">Skip to content</a>
+  <a class="skip-link" href="#visualization-list">Skip to content</a>
 
   <nav class="site-nav" aria-label="Main">
     <div class="page-shell">
@@ -40,52 +40,98 @@
   <header class="site-band">
     <div class="page-shell band-inner">
       <h1 class="band-title">Algorithm Visualizations</h1>
-      <p class="band-sub">Classic graph algorithms, one step at a time: the building blocks that mobile-agent algorithms run in a distributed way.</p>
+      <p class="band-sub">Graph algorithms, online algorithms and mobile agents, one step at a time.</p>
     </div>
   </header>
 
   <main class="page-shell">
-    <section class="surface-panel">
-      <div class="panel-header"><h2>Choose an algorithm</h2><a class="more-link" href="simulators.html">← All simulators</a></div>
+    <nav class="viz-jump" aria-label="Categories">
+      <a href="#traversal">Traversal</a><a href="#shortest-paths">Shortest Paths</a><a href="#mst">Spanning Trees</a><a href="#online">Online</a><a href="#distributed">Distributed</a><a href="#tools">Tools &amp; Slides</a>
+    </nav>
+
+    <section id="visualization-list" class="surface-panel">
+      <div class="panel-header"><h2>Algorithm Visualizations</h2><a class="more-link" href="simulators.html">← All simulators</a></div>
       <div class="panel-body">
         <div class="viz-cats">
-          <div class="viz-cat">
-            <h3>Graph traversal</h3>
-            <p class="small muted">Systematic ways to visit every node.</p>
+          <div class="viz-cat" id="traversal">
+            <h3>Graph Traversal</h3>
+            <p class="small muted">Systematic ways to visit every vertex of a graph.</p>
             <button type="button" class="surface-card surface-card-hover viz-card" data-viz="dfs">
-              <span class="eyebrow">Stack</span><b>Depth-first search</b>
-              <span class="small">Go as deep as possible, then backtrack. The traversal behind rooted dispersion.</span>
+              <span class="eyebrow">Stack</span><b>Depth-First Search</b>
+              <span class="small">Step through stack-driven graph exploration and discovery order. The traversal behind rooted dispersion.</span>
             </button>
             <button type="button" class="surface-card surface-card-hover viz-card" data-viz="bfs">
-              <span class="eyebrow">Queue</span><b>Breadth-first search</b>
-              <span class="small">Visit nodes layer by layer; gives hop distances from the start.</span>
+              <span class="eyebrow">Queue</span><b>Breadth-First Search</b>
+              <span class="small">Watch queue-based layer expansion from a source vertex; gives hop distances from the start.</span>
             </button>
           </div>
-          <div class="viz-cat">
-            <h3>Shortest paths</h3>
-            <p class="small muted">Cheapest routes in a weighted graph.</p>
+          <div class="viz-cat" id="shortest-paths">
+            <h3>Shortest Paths</h3>
+            <p class="small muted">Cheapest routes through a weighted graph.</p>
             <button type="button" class="surface-card surface-card-hover viz-card" data-viz="dijkstra">
-              <span class="eyebrow">Greedy</span><b>Dijkstra's algorithm</b>
-              <span class="small">Settle the closest node, relax its edges, repeat. The cost model behind weighted dispersion.</span>
+              <span class="eyebrow">Greedy</span><b>Dijkstra's Algorithm</b>
+              <span class="small">Track tentative distances and settled vertices in a weighted graph. The cost model behind weighted dispersion.</span>
             </button>
           </div>
-          <div class="viz-cat">
-            <h3>Minimum spanning trees</h3>
-            <p class="small muted">Two greedy routes to the cheapest tree.</p>
+          <div class="viz-cat" id="mst">
+            <h3>Minimum Spanning Trees</h3>
+            <p class="small muted">Two greedy routes to the same cheapest spanning tree.</p>
             <button type="button" class="surface-card surface-card-hover viz-card" data-viz="prim">
-              <span class="eyebrow">Grow</span><b>Prim's algorithm</b>
-              <span class="small">Grow one tree by always adding the cheapest edge leaving it.</span>
+              <span class="eyebrow">Grow</span><b>Prim's Algorithm</b>
+              <span class="small">Build a minimum spanning tree by growing it from one vertex, always adding the cheapest edge leaving it.</span>
             </button>
             <button type="button" class="surface-card surface-card-hover viz-card" data-viz="kruskal">
-              <span class="eyebrow">Merge</span><b>Kruskal's algorithm</b>
-              <span class="small">Scan edges by weight and keep each one that does not close a cycle.</span>
+              <span class="eyebrow">Merge</span><b>Kruskal's Algorithm</b>
+              <span class="small">Sort edges, skip the ones that close a cycle, and assemble the tree step by step.</span>
             </button>
           </div>
+          <div class="viz-cat" id="online">
+            <h3>Online Algorithms</h3>
+            <p class="small muted">Decisions made without seeing the future, measured against the offline optimum.</p>
+            <button type="button" class="surface-card surface-card-hover viz-card" data-viz="kserver">
+              <span class="eyebrow">Competitive analysis</span><b>The k-Server Problem</b>
+              <span class="small">Race Greedy against Double Coverage and the offline optimum on a line.</span>
+            </button>
+            <button type="button" class="surface-card surface-card-hover viz-card" data-viz="skirental">
+              <span class="eyebrow">Rent or buy</span><b>The Ski Rental Problem</b>
+              <span class="small">Watch the break-even rule hit its worst case of 2 − 1/B on exactly the day it buys.</span>
+            </button>
+          </div>
+          <div class="viz-cat" id="distributed">
+            <h3>Distributed &amp; Mobile Agents</h3>
+            <p class="small muted">Many agents, local information, no central controller.</p>
+            <button type="button" class="surface-card surface-card-hover viz-card" data-viz="grid">
+              <span class="eyebrow">Simulation</span><b>Grid Agent Simulation</b>
+              <span class="small">Distribute agents on a grid and step through settling and movement, round by round.</span>
+            </button>
+            <a class="surface-card surface-card-hover viz-card" href="simulators.html#dispersion">
+              <span class="eyebrow">Simulator</span><b>Dispersion Lab →</b>
+              <span class="small">The same problem on any graph: rooted or multi-source, with weighted edges.</span>
+            </a>
+          </div>
+          <div class="viz-cat" id="tools">
+            <h3>Tools &amp; Slides</h3>
+            <p class="small muted">Lecture decks and an editor for building your own examples, by
+              <a href="https://debasishpattanayak.com/visualizations/" target="_blank" rel="noopener noreferrer">Dr. Debasish Pattanayak</a>.</p>
+            <a class="surface-card surface-card-hover viz-card" href="https://debasishpattanayak.com/visualizations/graphalgos.html" target="_blank" rel="noopener noreferrer">
+              <span class="eyebrow">Slides</span><b>Graph Algorithms Lecture ↗</b>
+              <span class="small">Reveal.js slides with embedded visual walkthroughs.</span>
+            </a>
+            <a class="surface-card surface-card-hover viz-card" href="https://debasishpattanayak.com/visualizations/viz.html" target="_blank" rel="noopener noreferrer">
+              <span class="eyebrow">Tool</span><b>Interactive Graph Editor ↗</b>
+              <span class="small">Build and style custom graphs: nodes, edges, port numbers, colours.</span>
+            </a>
+            <a class="surface-card surface-card-hover viz-card" href="https://debasishpattanayak.com/visualizations/seedgrant.html" target="_blank" rel="noopener noreferrer">
+              <span class="eyebrow">Slides</span><b>Schedulers Galore ↗</b>
+              <span class="small">Research proposal on mobile robot coordination under sequential schedulers.</span>
+            </a>
+          </div>
         </div>
+        <p class="small muted viz-footnote">Looking for the mobile-robot model simulators (CCM, LCM, SILBOT, MobileAutomata)? They live on the <a href="simulators.html">Simulators</a> page.</p>
       </div>
     </section>
 
-    <section id="player" class="surface-panel sim-section">
+    <section id="player" class="surface-panel sim-section viz-player" data-player="graph">
       <div class="panel-header">
         <h2>Step through it</h2>
         <span class="sim-links">
@@ -101,6 +147,80 @@
           <a href="https://debasishpattanayak.com/mobility-matters/problem/bfs-agents/" target="_blank" rel="noopener noreferrer">BFS by agents</a> and
           <a href="https://debasishpattanayak.com/mobility-matters/problem/mst-agents/" target="_blank" rel="noopener noreferrer">MST by agents</a>
           for the distributed versions of these problems.</p>
+      </div>
+    </section>
+
+    <section id="kserver" class="surface-panel sim-section viz-player" data-player="kserver" hidden>
+      <div class="panel-header">
+        <h2>The k-Server Problem</h2>
+        <span class="sim-links">
+          <button type="button" class="linkish" data-fullscreen>Full screen ⤢</button>
+          <a href="https://github.com/afzal1839/afzal1839/blob/main/assets/sim/online-algos.js" target="_blank" rel="noopener noreferrer">Source code</a>
+        </span>
+      </div>
+      <div class="panel-body">
+        <p class="lede">k servers stand on the integer points 0–20 of a line. Requests arrive one at a time, and each must be served by moving some server onto the requested point; the cost is the total distance the servers move.
+          An online algorithm has to pick the server now, without seeing the requests still to come.</p>
+        <div class="theorem online-theory">
+          <div class="theorem-head"><b>Competitive ratio.</b></div>
+          <p>An online algorithm ALG is <i>c-competitive</i> if, for every request sequence σ, it pays at most a factor c more than the offline optimum OPT, which knows σ in advance:</p>
+          <p class="online-formula">ALG(σ) ≤ c · OPT(σ) + b</p>
+          <p class="small">The constant b absorbs the starting positions, so c is the price of not knowing the future; c = 1 would mean matching the optimum.</p>
+          <ul class="online-facts"><li>No deterministic algorithm beats c = k</li><li>Double Coverage on a line: c = k, optimal</li><li class="bad">Greedy: no finite c</li></ul>
+        </div>
+        <div id="kserver_root" class="online-root"></div>
+        <div class="online-notes">
+          <p><b>Greedy</b> moves the nearest server. The <i>Adversarial</i> sequence alternates between two points that lie close to one server, while another server waits far away. Greedy shuttles the nearby server back and forth forever, so its cost keeps growing while OPT pays once to bring the second server over and then nothing more. No constant c can bound the ratio.</p>
+          <p><b>Double Coverage</b> moves the two servers on either side of the request towards it at the same speed, until one of them arrives; if all servers are on one side, only the nearest moves. Paying for two servers looks wasteful, but it pulls idle servers towards where the requests are, and on a line this makes it k-competitive (Chrobak, Karloff, Payne and Vishwanathan, 1991), the best any deterministic algorithm can do.</p>
+          <p><b>The offline optimum</b> shown here is exact: for the requests seen so far it is recomputed at every step by dynamic programming over server positions, so the ratios are the true ones. Because it may change its whole plan when a new request arrives, its servers can jump between steps.
+            The <i>k-server conjecture</i> (Manasse, McGeoch and Sleator, 1988) says some deterministic algorithm is k-competitive in every metric space; the best known bound, 2k − 1, is for the work function algorithm (Koutsoupias and Papadimitriou, 1995).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skirental" class="surface-panel sim-section viz-player" data-player="skirental" hidden>
+      <div class="panel-header">
+        <h2>The Ski Rental Problem</h2>
+        <span class="sim-links">
+          <button type="button" class="linkish" data-fullscreen>Full screen ⤢</button>
+          <a href="https://github.com/afzal1839/afzal1839/blob/main/assets/sim/online-algos.js" target="_blank" rel="noopener noreferrer">Source code</a>
+        </span>
+      </div>
+      <div class="panel-body">
+        <p class="lede">You ski for a number of days that nobody tells you in advance. Each morning you either rent skis for 1, or buy a pair for B and ski for free from then on, and any evening the season may end.
+          Rent for too long and you overpay; buy too early and the season ends the next day.</p>
+        <div class="theorem online-theory">
+          <div class="theorem-head"><b>Competitive ratio.</b></div>
+          <p>Here the input σ is the length d of the season, and the optimum in hindsight is easy: OPT(d) = min(d, B), renting all season if it is short and buying on day 1 if it is long. An algorithm is c-competitive if</p>
+          <p class="online-formula">ALG(d) ≤ c · OPT(d) + b &nbsp; for every d.</p>
+          <ul class="online-facts"><li>Rent, then buy on day B: c = 2 − 1/B, optimal</li><li>No deterministic algorithm beats it</li><li>Randomized: c = e/(e − 1) ≈ 1.58</li></ul>
+        </div>
+        <div id="skirental_root" class="online-root"></div>
+        <div class="online-notes">
+          <p>Every deterministic strategy is “rent until day j − 1, buy on day j” for some j. Buying early risks paying B for a season of one day; buying late means renting after owning had become cheaper. The two risks balance at j = B.</p>
+          <p><b>Why 2 − 1/B.</b> Rent on days 1 to B − 1 and buy on day B. If the season ends before day B you paid exactly what OPT paid. Otherwise you paid (B − 1) + B = 2B − 1 while OPT paid B, a ratio of (2B − 1)/B = 2 − 1/B. The worst case is a season that ends on day B itself: the day you buy.</p>
+          <p><b>No deterministic strategy does better.</b> An adversary that ends the season on the day you buy forces the ratio in the bottom chart, which is smallest at j = B. Choosing the buying day at random takes that aim away and lowers the expected ratio to e/(e − 1) (Karlin, Manasse, McGeoch and Owicki, 1990).
+            The same rent-or-buy trade-off appears in snoopy caching, TCP acknowledgement delay and spin-or-block locks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="grid" class="surface-panel sim-section viz-player" data-player="grid" hidden>
+      <div class="panel-header">
+        <h2>Grid Agent Simulation</h2>
+        <span class="sim-links">
+          <button type="button" class="linkish" data-fullscreen>Full screen ⤢</button>
+          <a href="https://github.com/afzal1839/afzal1839/blob/main/assets/sim/grid-agents.js" target="_blank" rel="noopener noreferrer">Source code</a>
+        </span>
+      </div>
+      <div class="panel-body">
+        <p class="lede">Agents on a 10 × 10 grid move in synchronous rounds and must end with one agent per node: <i>dispersion</i>.
+          In each round, on every node without a settled agent the agent with the smallest ID settles; every other agent looks at the four neighbouring nodes and moves to one of those without a settled agent, picked at random, or to any neighbour if all of them are taken.</p>
+        <div id="grid_root" class="online-root"></div>
+        <p class="small muted" style="margin-top:1rem">Start from a single node to see the rooted version, where the agents fan out from one point, or from random nodes to see collisions resolved locally.
+          The agents use no map and no memory of where they have been, so the last few can wander for a while; the algorithms in
+          <a href="https://debasishpattanayak.com/mobility-matters/problem/dispersion/" target="_blank" rel="noopener noreferrer">Mobility Matters: Dispersion</a>
+          use depth-first traversal to finish in a guaranteed number of rounds, as in the <a href="simulators.html#dispersion">Dispersion Lab</a>.</p>
       </div>
     </section>
   </main>

@@ -83,11 +83,13 @@ export function initFigure(root) {
   const tabs = root.querySelector("[data-fig-tabs]");
   const pauseBtn = root.querySelector("[data-fig-pause]");
   const newBtn = root.querySelector("[data-fig-new]");
+  const openLink = root.querySelector("[data-fig-open]");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let mode = 0, sim, theme = readTheme(canvas), auto = true, paused = false, visible = true;
+  // The runs change on their own until the visitor picks one; they wait while the pointer is on the figure.
+  let mode = 0, sim, theme = readTheme(canvas), auto = true, paused = false, visible = true, hovering = false;
   let last = 0, holdUntil = 0, W = 0, H = 0;
   const driver = () => DRIVERS[MODES[mode].kind];
 
@@ -99,6 +101,7 @@ export function initFigure(root) {
     sim = driver().make(m, 1 + Math.floor(Math.random() * 1e6));
     holdUntil = 0;
     caption.innerHTML = `<b>Figure 1:</b> <i>${m.title}</i> ${m.text}`;
+    if (openLink) openLink.href = `simulators.html#${m.kind}`;
     tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", String(j === mode)));
     if (reduced) driver().end(sim);
     render();
@@ -111,7 +114,8 @@ export function initFigure(root) {
     if (paused || !visible || document.hidden || reduced) return;
     if (driver().done(sim)) {
       if (!holdUntil) holdUntil = now + HOLD_MS;
-      if (now >= holdUntil) start(auto ? (mode + 1) % MODES.length : mode);
+      if (hovering) holdUntil = Math.max(holdUntil, now + 600);
+      else if (now >= holdUntil) start(auto ? (mode + 1) % MODES.length : mode);
       return;
     }
     driver().step(sim, dt, MODES[mode]);
@@ -132,6 +136,8 @@ export function initFigure(root) {
     pauseBtn.setAttribute("aria-pressed", String(paused));
   });
   newBtn?.addEventListener("click", () => start(mode));
+  root.addEventListener("pointerenter", () => { hovering = true; });
+  root.addEventListener("pointerleave", () => { hovering = false; });
   if (reduced && pauseBtn) pauseBtn.hidden = true;
 
   new MutationObserver(() => { theme = readTheme(canvas); render(); })
