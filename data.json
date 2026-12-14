@@ -1,0 +1,234 @@
+{
+  "last_updated": "15 December 2026",
+  "about_me": {
+    "name": "Afzal Ali",
+    "position": "Ph.D. Scholar",
+    "picture": "afzal-ali.jpg",
+    "department": { "name": "Department of Computer Science and Engineering", "short": "CSE", "url": "https://cse.iiti.ac.in/" },
+    "institution": { "name": "Indian Institute of Technology Indore", "short": "IIT Indore", "url": "https://www.iiti.ac.in/" },
+    "supervisor": { "name": "Dr. Debasish Pattanayak", "url": "https://debasishpattanayak.com/" },
+    "tagline": "I study how teams of simple mobile agents can spread out over a network, one agent per node, when each agent sees only its surroundings and every edge has a cost to traverse, and how quickly and cheaply this can be done.",
+    "short_bio": [
+      "I am a Ph.D. scholar in the Department of Computer Science and Engineering at the Indian Institute of Technology Indore, where I joined in January 2026 under the supervision of Dr. Debasish Pattanayak. My research is on distributed algorithms for mobile agents and mobile robots: how memory-limited entities that see only their surroundings can coordinate to explore, disperse and gather on graphs. My current focus is weighted dispersion, where edges have lengths and the cost that matters is the distance the agents travel.",
+      "Before my Ph.D., I completed my M.Tech. in Computer Science and Engineering (Advanced Computing) at Maulana Azad National Institute of Technology, Bhopal, where my thesis with Dr. Nilay Khare was on differentially private k-means clustering, and my B.Tech. in Computer Science and Engineering at Dr. Ambedkar Institute of Technology, Kanpur. I taught Data Structures and Algorithms and Deep Learning as an Assistant Professor at NMIMS (MPSTME, Shirpur), and assisted the Data Structures and Algorithms laboratory at MANIT."
+    ],
+    "bio_links": {
+      "Dr. Debasish Pattanayak": "https://debasishpattanayak.com/",
+      "Indian Institute of Technology Indore": "https://www.iiti.ac.in/",
+      "Maulana Azad National Institute of Technology, Bhopal": "https://www.manit.ac.in/",
+      "Department of Computer Science and Engineering": "https://cse.iiti.ac.in/",
+      "weighted dispersion": "research.html#current",
+      "distributed algorithms for mobile agents and mobile robots": "research.html"
+    },
+    "links": {
+      "email": "phd2501201004@iiti.ac.in",
+      "google_scholar": "",
+      "orcid": "",
+      "dblp": "",
+      "github": "https://github.com/afzal1839",
+      "linkedin": "https://www.linkedin.com/in/afzal-ali-7ab200204/"
+    },
+    "mobility_matters": {
+      "label": "Mobility Matters",
+      "title": "A Living Survey of Open Problems on Autonomous Agents, Robots and Particles",
+      "url": "https://debasishpattanayak.com/mobility-matters/",
+      "pdf": "https://debasishpattanayak.com/mobility-matters/mobility-matters.pdf",
+      "source_url": "https://github.com/drdebmath/mobility-matters",
+      "maintainer": { "name": "Dr. Debasish Pattanayak", "url": "https://debasishpattanayak.com/" },
+      "description": "A public atlas of research problems in distributed computing by mobile entities: agents on graphs, robots in the plane, geometric search, and programmable matter. Each problem is mapped across its model settings, with the known results, the papers behind them, and what is still open. It is maintained by my supervisor, and it is the map my own work starts from.",
+      "stats": { "as_of": "9 December 2026", "problems": 64, "settings": 463, "open_questions": 349, "papers": 780, "simulations": 24 },
+      "models": [
+        { "name": "Mobile agents on graphs", "text": "Memory-bounded agents move along the edges of a port-labelled graph. Exploration, rendezvous, gathering, dispersion, black hole search and more.", "problems": 28 },
+        { "name": "Mobile robots in the plane", "text": "Anonymous point robots repeat Look-Compute-Move cycles. Pattern formation, gathering, convergence, flocking and more.", "problems": 16 },
+        { "name": "Search in geometric domains", "text": "Unit-speed robots search a line, rays, a disk or a polygon for a hidden target or exit. Linear search, evacuation, patrolling.", "problems": 6 },
+        { "name": "Programmable matter", "text": "Constant-memory particles on the triangular lattice expand and contract to form shapes and elect leaders.", "problems": 14 }
+      ],
+      "links": [
+        { "label": "Explore by assumptions", "url": "https://debasishpattanayak.com/mobility-matters/#/explore" },
+        { "label": "Open questions", "url": "https://debasishpattanayak.com/mobility-matters/open/" },
+        { "label": "Timeline", "url": "https://debasishpattanayak.com/mobility-matters/timeline/" },
+        { "label": "References", "url": "https://debasishpattanayak.com/mobility-matters/references/" }
+      ]
+    },
+    "research_notes": {
+      "label": "Research Notes",
+      "title": "Research Notes in Look-Compute-Move",
+      "url": "https://debasishpattanayak.com/Research/",
+      "source_url": "https://github.com/drdebmath/Research",
+      "description": "Our group's notes on distributed algorithms for robots and agents that move, on graphs and in the plane. Each entry has an explainer, the paper, and where it helps, a simulator that runs in the browser."
+    }
+  },
+
+  "news": [
+    { "date": "15 December 2026", "title": "Launched this website, with interactive simulators for dispersion of mobile agents and gathering of robots.", "url": "simulators.html" },
+    { "date": "2 January 2026", "timeline": false, "title": "Joined the Ph.D. programme in Computer Science and Engineering at IIT Indore, under the supervision of Dr. Debasish Pattanayak." },
+    { "date": "December 2025", "title": "Received the offer of admission to the Ph.D. programme in CSE at IIT Indore." },
+    { "date": "2025", "timeline": false, "title": "Joined NMIMS (MPSTME, Shirpur) as an Assistant Professor, teaching Data Structures and Algorithms and Deep Learning." },
+    { "date": "July 2025", "timeline": false, "title": "Completed M.Tech. in Computer Science and Engineering (Advanced Computing) at MANIT Bhopal, CGPA 8.73/10, with a thesis on privacy budget allocation for differentially private k-means." },
+    { "date": "2025", "title": "Paper on privacy mechanisms, from k-anonymity to differential privacy, accepted at ICIDS (Springer proceedings).", "url": "publications.html" },
+    { "date": "August 2024", "timeline": false, "title": "Started as Teaching Assistant for the Data Structures and Algorithms Laboratory at MANIT Bhopal." },
+    { "date": "August 2023", "timeline": false, "title": "Completed B.Tech. in Computer Science and Engineering at Dr. Ambedkar Institute of Technology, Kanpur." },
+    { "date": "2023", "title": "Qualified GATE 2023 in Computer Science and Information Technology (also qualified in 2022)." }
+  ],
+
+  "education": [
+    { "degree": "Ph.D.", "field": "Computer Science and Engineering", "institution": "Indian Institute of Technology Indore", "url": "https://www.iiti.ac.in/", "start": "January 2026", "end": "", "note": "Distributed algorithms for mobile agents · Advisor: Dr. Debasish Pattanayak" },
+    { "degree": "M.Tech.", "field": "Computer Science and Engineering (Advanced Computing)", "institution": "Maulana Azad National Institute of Technology, Bhopal", "url": "https://www.manit.ac.in/", "start": "September 2023", "end": "July 2025", "note": "CGPA 8.73 / 10 · Thesis: Optimizing K-Means Clustering with Privacy Budget Allocation Based on Variance and Sensitivity · Advisor: Dr. Nilay Khare", "coursework": ["Advanced Data Structures and Algorithms", "Machine Learning", "Deep Learning", "Soft Computing", "Probability and Applied Statistics"] },
+    { "degree": "B.Tech.", "field": "Computer Science and Engineering", "institution": "Dr. Ambedkar Institute of Technology, Kanpur", "url": "", "start": "August 2019", "end": "August 2023", "note": "CGPA 8.4 / 10", "coursework": ["Algorithms and Data Structures", "Database Management Systems", "Operating Systems", "Computer Networks", "Cloud Computing"] }
+  ],
+
+  "positions": [
+    { "title": "Ph.D. Scholar", "timeline": false, "institution": "Indian Institute of Technology Indore · Department of CSE", "start": "January 2026", "end": "", "description": "Doctoral research on distributed algorithms for mobile agents, with a focus on weighted dispersion." },
+    { "title": "Assistant Professor", "institution": "NMIMS · MPSTME, Shirpur", "start": "2025", "end": "2025", "description": "Taught Data Structures and Algorithms (theory and laboratory) and Deep Learning." },
+    { "title": "Teaching Assistant, Data Structures and Algorithms Lab", "institution": "Maulana Azad National Institute of Technology, Bhopal", "start": "August 2024", "end": "July 2025", "description": "Mentored undergraduate students on core data structures and algorithms in the laboratory." },
+    { "title": "Coding Instructor, C Programming and Data Structures", "institution": "ByteCode, Kanpur", "start": "February 2023", "end": "June 2023", "description": "Taught C programming and data structures with customised lessons and practice problems." },
+    { "title": "Student Intern", "institution": "Siemens Digital Industries Software", "start": "2022", "end": "2023", "description": "Software testing and development with Java, Cucumber and Selenium." }
+  ],
+
+  "responsibilities": [
+    { "role": "Placement Coordinator", "org": "Training and Placement Cell, Dr. Ambedkar Institute of Technology, Kanpur", "duration": "" },
+    { "role": "Class Representative", "org": "B.Tech. Computer Science and Engineering, Dr. Ambedkar Institute of Technology, Kanpur", "duration": "Sep 2021 – Jun 2023" }
+  ],
+
+  "research_interests": [
+    "Distributed algorithms",
+    "Mobile agents and robots",
+    "Dispersion",
+    "Weighted dispersion",
+    "Gathering and rendezvous",
+    "Graph exploration",
+    "Graph algorithms",
+    "Data privacy (M.Tech.)"
+  ],
+
+  "current_research": "Dispersion asks k mobile agents, starting at arbitrary nodes of an anonymous port-labelled graph, to reach a configuration with at most one agent per node. Classical work measures rounds and memory. In weighted dispersion the edges have lengths, so an agent that crosses a long edge pays for it, and the natural objectives become the total and the maximum distance travelled. I study algorithms and lower bounds for this setting: how much the weights change the picture, which classical techniques (depth-first traversal, merging groups, sibling exploration) survive, and what the agents must know about the weights in advance.",
+
+  "research_themes": [
+    { "title": "Weighted Dispersion", "status": "Current Ph.D. focus", "description": "Dispersing agents on graphs whose edges have lengths, minimising the total or maximum distance travelled rather than only the number of rounds.", "mm": "problem/dispersion/", "selected_papers": [] },
+    { "title": "Exploration, Gathering & Rendezvous", "status": "Related problems", "description": "Visiting every node, meeting at one node, and two agents finding each other: the coordination tasks that dispersion algorithms build on.", "mm": "problem/gathering-graphs/", "selected_papers": [] },
+    { "title": "Mobile Robots in the Plane", "status": "Model", "description": "Anonymous robots in Look-Compute-Move cycles with limited visibility, memory and synchrony, and what they can and cannot solve.", "mm": "problem/gathering/", "selected_papers": [] },
+    { "title": "Data Privacy", "status": "M.Tech. research", "description": "Differential privacy for data analysis: variance- and sensitivity-aware privacy budgets for k-means, and a survey from k-anonymity to differential privacy.", "mm": "", "selected_papers": [
+      "Optimizing K-Means Clustering with Privacy Budget Allocation Based on Variance and Sensitivity",
+      "Advanced Privacy Mechanisms: From K-Anonymity to Differential Privacy in Real-World Applications"
+    ] }
+  ],
+
+  "problems": [
+    { "name": "Dispersion", "text": "k agents start on the nodes of an anonymous graph; they must end with at most one agent per node. Measured in rounds, memory per agent, and in the weighted case, distance travelled.", "mm": "problem/dispersion/" },
+    { "name": "Graph exploration", "text": "A single agent must visit every node of an unknown graph. The basic subroutine behind dispersion, gathering and map construction.", "mm": "problem/exploration/" },
+    { "name": "Gathering on graphs", "text": "All agents must meet at a single node that is not known in advance, despite anonymity and symmetry.", "mm": "problem/gathering-graphs/" },
+    { "name": "Rendezvous", "text": "Two agents must meet. Simple to state, and a test bed for symmetry breaking with labels, clocks and memory.", "mm": "problem/rendezvous/" },
+    { "name": "Online exploration of weighted graphs", "text": "Explore a weighted graph while it is revealed, competing against the best tour in hindsight. Close in spirit to weighted dispersion.", "mm": "problem/online-exploration/" },
+    { "name": "Gathering and convergence in the plane", "text": "Oblivious robots in Look-Compute-Move cycles must meet at one point, or get arbitrarily close, under different schedulers.", "mm": "problem/convergence/" }
+  ],
+
+  "why_distributed": [
+    { "title": "Scale", "text": "Swarms of robots, software agents in networks and particles cannot be run by one central controller." },
+    { "title": "Locality", "text": "Each entity sees only its neighbourhood. The question is what can be computed from local views alone." },
+    { "title": "Robustness", "text": "Entities crash, behave maliciously or meet dangerous nodes. Good algorithms keep working when parts fail." },
+    { "title": "Asynchrony", "text": "Entities move at unpredictable speeds and times. Correctness must hold for every schedule an adversary can pick." }
+  ],
+
+  "recommended_books": [
+    { "title": "Distributed Computing by Mobile Entities", "authors": "Paola Flocchini, Giuseppe Prencipe, Nicola Santoro (Eds.)", "publisher": "Springer, 2019", "description": "The standard reference on mobile robots, mobile agents and programmable particles.", "link": "https://doi.org/10.1007/978-3-030-11072-7", "link_label": "Springer" },
+    { "title": "Distributed Algorithms 2020", "authors": "Juho Hirvonen, Jukka Suomela", "publisher": "Free online book", "description": "A modern, free introduction to distributed graph algorithms: port numbering, LOCAL and CONGEST.", "link": "https://jukkasuomela.fi/da2020/", "link_label": "Read online" },
+    { "title": "Distributed Computing: A Locality-Sensitive Approach", "authors": "David Peleg", "publisher": "SIAM, 2000", "description": "The classic text on locality in network algorithms.", "link": "https://doi.org/10.1137/1.9780898719772", "link_label": "SIAM" },
+    { "title": "Distributed Computing: Principles, Algorithms, and Systems", "authors": "Ajay D. Kshemkalyani, Mukesh Singhal", "publisher": "Cambridge University Press, 2008", "description": "A broad textbook on the fundamentals: time, global state, mutual exclusion, consensus.", "link": "https://doi.org/10.1017/CBO9780511805318", "link_label": "Cambridge" }
+  ],
+
+  "publications": [
+    {
+      "title": "Optimizing K-Means Clustering with Privacy Budget Allocation Based on Variance and Sensitivity",
+      "authors": ["Afzal Ali", "Nilay Khare"],
+      "type": "submitted",
+      "venue": "Under review",
+      "year": 2025,
+      "status": "Under review",
+      "keywords": ["Differential privacy", "Clustering"],
+      "abstract": "A privacy budget allocation for differentially private k-means that spends more of the budget on features with higher variance and lower sensitivity, using the Laplace mechanism. Compared with uniform allocation, it better preserves cluster cohesion and separation; experiments on healthcare datasets show strong privacy guarantees with little loss in clustering utility."
+    },
+    {
+      "title": "Advanced Privacy Mechanisms: From K-Anonymity to Differential Privacy in Real-World Applications",
+      "authors": ["Afzal Ali", "Sreemoyee Biswas", "Nilay Khare", "Mansi Gyanchandani"],
+      "type": "conference",
+      "conference": { "short": "ICIDS", "full": "ICIDS (Springer, Scopus-indexed proceedings)" },
+      "year": 2025,
+      "status": "Accepted",
+      "keywords": ["Data privacy", "Differential privacy", "Survey"],
+      "abstract": "A review of privacy-preserving data publishing, from k-anonymity through l-diversity and t-closeness to differential privacy. It identifies why classical anonymisation breaks on dynamic, continuously updated datasets, surveys algorithms that make anonymisation more efficient (such as flexible partitioning and probabilistic structures like Cuckoo filters), and discusses the privacy-utility trade-off in sensitive domains such as healthcare and finance."
+    },
+    {
+      "title": "Optimizing K-Means Clustering with Privacy Budget Allocation Based on Variance and Sensitivity",
+      "authors": ["Afzal Ali"],
+      "type": "thesis",
+      "venue": "M.Tech. thesis, MANIT Bhopal (advisor: Dr. Nilay Khare)",
+      "venue_short": "M.Tech.",
+      "year": 2025,
+      "keywords": ["Differential privacy", "Clustering"],
+      "abstract": "This thesis introduces a privacy-preserving budget allocation mechanism for k-means clustering grounded in variance and sensitivity analysis. Differential privacy via the Laplace mechanism injects controlled noise, and the budget is distributed across features to favour those with higher variance and lower sensitivity, balancing utility and privacy better than uniform allocation."
+    }
+  ],
+
+  "common_authors": {
+    "Debasish Pattanayak": { "url": "https://debasishpattanayak.com/" },
+    "Nilay Khare": { "url": "" },
+    "Sreemoyee Biswas": { "url": "" },
+    "Mansi Gyanchandani": { "url": "" }
+  },
+
+  "talks": [],
+  "homepage_talks": [],
+
+  "teaching": [
+    { "course": "IC151 (teaching assistant)", "role": "Teaching Assistant", "institution": "IIT Indore", "duration": "Jul-Nov 2026", "description": "Laboratory and assignment support for the course." },
+    { "course": "Data Structures and Algorithms", "role": "Instructor", "institution": "NMIMS · MPSTME, Shirpur", "duration": "2025", "description": "Lectures for undergraduate engineering students." },
+    { "course": "Data Structures and Algorithms Laboratory", "role": "Instructor", "institution": "NMIMS · MPSTME, Shirpur", "duration": "2025", "description": "Laboratory instruction and mentoring." },
+    { "course": "Deep Learning", "role": "Instructor", "institution": "NMIMS · MPSTME, Shirpur", "duration": "2025", "description": "Course instruction and student support." },
+    { "course": "Data Structures and Algorithms Laboratory", "role": "Teaching Assistant", "institution": "MANIT Bhopal", "duration": "Aug 2024 - Jul 2025", "description": "Mentored undergraduates on core data structures and algorithms." },
+    { "course": "C Programming and Data Structures", "role": "Coding Instructor", "institution": "ByteCode, Kanpur", "duration": "Feb-Jun 2023", "description": "Taught C programming and data structures with customised lessons and exercises." }
+  ],
+  "current_teaching": [],
+
+  "simulators": [
+    { "name": "Dispersion Lab", "id": "dispersion", "description": "Mobile agents disperse over a graph by depth-first traversal. Choose the graph family, the number of agents and sources, and switch edge weights on to see distance as the cost.", "url": "simulators.html#dispersion", "tags": ["Agents on graphs", "Weighted"] },
+    { "name": "Fault-Tolerant Dispersion", "id": "faults", "description": "Dispersion when some agents crash or are Byzantine. Compare an algorithm that trusts settled agents with one whose agents carry their own state, and measure success rates over random graphs.", "url": "simulators.html#faults", "tags": ["Crash faults", "Byzantine"] },
+    { "name": "Gathering in the Plane", "id": "gathering", "description": "Oblivious robots repeat Look-Compute-Move cycles and move towards the centre of gravity or the centre of the smallest enclosing circle, under FSYNC, SSYNC or ASYNC schedulers, with crashed or Byzantine robots.", "url": "simulators.html#gathering", "tags": ["Robots in the plane", "LCM"] },
+    { "name": "Algorithm Visualizations", "id": "visualizations", "description": "Depth-first and breadth-first search, Dijkstra's shortest paths, and Prim's and Kruskal's minimum spanning trees, one step at a time.", "url": "visualizations.html", "tags": ["Graph algorithms", "Step by step"] }
+  ],
+
+  "outreach": [],
+  "blog": { "title": "", "url": "", "posts": [] },
+  "group_simulators": [
+    { "name": "LCM Model", "description": "The classic Look-Compute-Move model, with circle formation and other algorithms.", "url": "https://debasishpattanayak.com/LCMmodel/", "source_url": "https://github.com/drdebmath/LCMmodel" },
+    { "name": "CCM Model", "description": "The coordinated concurrent movement model.", "url": "https://debasishpattanayak.com/CCMModel/", "source_url": "https://github.com/drdebmath/CCMModel" },
+    { "name": "Black Hole Search", "description": "Black hole search with Byzantine agents.", "url": "https://debasishpattanayak.com/BlackHoleSearch/", "source_url": "https://github.com/drdebmath/BlackHoleSearch" },
+    { "name": "SILBOT", "description": "The SILBOT mobile robot model.", "url": "https://debasishpattanayak.com/SILBOT/", "source_url": "https://github.com/drdebmath/SILBOT" }
+  ],
+
+  "projects": [
+    { "title": "Distributed Algorithms & Mobile Agents", "type": "Research", "description": "Ongoing Ph.D. work on dispersion and related coordination problems, with browser simulators for the algorithms.", "tags": ["Distributed computing", "Mobile agents", "Graphs"], "url": "simulators.html" },
+    { "title": "Differentially Private Clustering", "type": "Data privacy", "description": "Laplace-mechanism differential privacy on a raw dataset, then k-means, DBSCAN and hierarchical clustering on raw and private data, compared with the Silhouette score.", "tags": ["Python", "Differential privacy", "Clustering"], "url": "" },
+    { "title": "Stock Market Prediction", "type": "Machine learning", "description": "LSTM networks and linear and decision-tree regression for time-series prediction of stock prices.", "tags": ["Python", "LSTM", "Regression"], "url": "" },
+    { "title": "Breast Cancer Detection", "type": "Machine learning", "description": "A comparison of support vector, decision tree, k-nearest-neighbour and naive Bayes classifiers.", "tags": ["SVC", "KNN", "Naive Bayes"], "url": "" },
+    { "title": "Sales Dashboard and Forecasting", "type": "Data visualisation", "description": "An interactive Power BI dashboard of sales KPIs with filtering, and a 15-day time-series sales forecast.", "tags": ["Power BI", "Time series"], "url": "" }
+  ],
+
+  "skills": {
+    "Programming": ["C", "C++", "Java", "Python", "SQL", "HTML/CSS"],
+    "Libraries": ["NumPy", "Pandas", "Matplotlib"],
+    "Tools": ["LaTeX", "VS Code", "Jupyter", "Google Colab", "Power BI", "Selenium", "Cucumber"],
+    "Concepts": ["Data structures and algorithms", "Operating systems", "Computer networks", "DBMS", "Machine learning", "OOP"]
+  },
+
+  "awards": [
+    "Qualified GATE 2023 in Computer Science and Information Technology.",
+    "Qualified GATE 2022 in Computer Science and Information Technology.",
+    "Second rank in the college hackathon, Dr. Ambedkar Institute of Technology, Kanpur.",
+    "Coding Ninjas certificates in Operating Systems and Computer Networks.",
+    "Solved more than 400 data structures and algorithms problems on LeetCode, Coding Ninjas and GeeksforGeeks."
+  ],
+
+  "fellowships": [
+    { "title": "Institute Teaching Assistantship", "agency": "IIT Indore", "year": "2026", "description": "Full-time Ph.D. admission under the institute's Teaching Assistantship category." }
+  ]
+}

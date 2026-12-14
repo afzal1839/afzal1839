@@ -1,23 +1,96 @@
-# Afzal Ali — Academic Website
+# Afzal Ali — academic website
 
-Personal academic website for **Afzal Ali**, Ph.D. Scholar in Computer Science and Engineering at IIT Indore.
+Personal academic website of **Afzal Ali**, Ph.D. scholar in Computer Science and Engineering at IIT Indore.
+Live at <https://afzal1839.github.io/afzal1839/> (GitHub Pages, `main` branch, repository root).
 
-## Local preview
+The design follows the "first page of a paper" style: Computer Modern type, ruled sections,
+theorem-style callouts, a graph-paper band, and an animated **Figure 1** showing mobile agents
+dispersing over a graph.
 
-Open `index.html` in a browser, or serve the folder with any simple static web server.
+## Updating the content
 
-## GitHub Pages
+Almost everything lives in **`data.json`**. Edit it and push; no build step is needed.
 
-This repository is intended to be published as a GitHub Pages user site from the `main` branch and repository root.
+| Key | What it controls |
+|---|---|
+| `last_updated` | Footer "Last updated" date |
+| `about_me` | Name, position, bio paragraphs (`short_bio`), phrases auto-linked in the bio (`bio_links`), profile links (`links`: email, scholar, orcid, dblp, github, linkedin; empty ones are hidden) |
+| `about_me.mobility_matters` | The Mobility Matters callout (home) and panel (Research): description, stats, the four models, links |
+| `about_me.research_notes` | Research Notes callout on the Research page |
+| `news` | Home page news (newest 6 shown). Add `"timeline": false` to keep an item off the timeline |
+| `education`, `positions`, `responsibilities` | CV and timeline |
+| `research_interests`, `current_research` | Chips on About/Research/CV and the current-research text |
+| `research_themes` | The four research cards on the home page; `selected_papers` lists paper titles, `mm` a Mobility Matters path |
+| `problems`, `why_distributed`, `recommended_books` | Research page |
+| `publications` | Publications page, home research cards, CV, timeline, site search |
+| `talks` | Talks page, home "Recent talks" (hidden while empty), CV, timeline |
+| `teaching`, `current_teaching` | Teaching page, home, CV, timeline |
+| `simulators`, `group_simulators` | Simulator cards on home (first four) and the Simulators page |
+| `outreach` | Home "Outreach" section, hidden while empty: `[{ "title", "role", "description", "url" }]` |
+| `blog` | Home "From the blog" section, hidden while `url` is empty: `{ "title", "url", "posts": [{ "title", "url", "date" }] }` |
+| `projects`, `skills`, `awards`, `fellowships` | Home and CV |
+| `common_authors` | Co-author name → homepage link |
 
-Expected URL:
+Dates may be written as `"2025"`, `"January 2026"` or `"15 January 2026"`.
 
-`https://afzal1839.github.io/`
+To add Google Scholar, ORCID or DBLP, paste the full profile URL into `about_me.links.scholar`,
+`about_me.links.orcid` or `about_me.links.dblp`. The icon then appears in the header and the link in the footer.
+
+### Adding a publication
+
+```json
+{
+  "title": "Paper title",
+  "authors": ["Afzal Ali", "Debasish Pattanayak"],
+  "type": "conference",
+  "conference": { "short": "ICDCN", "full": "International Conference on Distributed Computing and Networking" },
+  "year": 2027,
+  "date": "2 October 2026",
+  "status": "Accepted",
+  "keywords": ["Dispersion", "Weighted graphs"],
+  "doi": "10.1145/xxxxxxx",
+  "arxiv": "https://arxiv.org/abs/xxxx.xxxxx",
+  "abstract": "One-paragraph abstract."
+}
+```
+
+Use `"type": "journal"` with `"journal": { "short": …, "full": … }` for journal papers. Other types:
+`workshop`, `submitted` (shown as "Under review"), `preprint`, `poster`, `thesis`. Optional extra
+fields: `award`, `pdf`, `slides`, `code`, `url`, `venue_short`. Your own name is bolded automatically.
+To show a paper on a home research card, add its exact title to that theme's `selected_papers`.
+
+### Adding a talk
+
+```json
+{ "title": "Talk title", "event": "Workshop name", "place": "IIT Indore", "date": "10 October 2026",
+  "links": { "slides": "https://…", "video": "https://…" } }
+```
 
 ## Files
 
-- `index.html` — website structure and content
-- `style.css` — responsive design and styling
-- `script.js` — mobile navigation and active-section navigation
-- `favicon.svg` — site icon
-- `assets/afzal-ali.jpg` — profile image
+- `index.html`, `research.html`, `publications.html`, `talks.html`, `simulators.html`,
+  `teaching.html`, `timeline.html`, `cv.html`: page skeletons (same nav bar in each)
+- `visualizations.html`: step-by-step graph algorithms (linked from Simulators)
+- `data.json`: all content
+- `assets/site.css`: styles (colours are CSS variables at the top; dark mode via `html.dark`)
+- `assets/shared.js`: data loading, dark mode, footer, icons, date helpers, site search
+- `assets/pages.js`: renders each page from `data.json`
+- `assets/figure.js`: the Figure 1 animation (eight sub-figures: dispersion, faults, gathering)
+- `assets/sim/dispersion-engine.js`: graph generators and the dispersion algorithms (DFS-based, nearest empty node)
+- `assets/sim/dispersion-view.js`: canvas drawing shared by Figure 1 and the lab
+- `assets/sim/dispersion-lab.js`: the Dispersion Lab on the Simulators page
+- `assets/sim/faults-engine.js`, `assets/sim/faults-lab.js`: Fault-Tolerant Dispersion (crash and Byzantine agents)
+- `assets/sim/gathering.js`: the Gathering in the Plane simulator (with crashed and Byzantine robots)
+- `assets/sim/graph-algos.js`: DFS, BFS, Dijkstra, Prim and Kruskal for the visualizations page
+- `afzal-ali.jpg`, `favicon.svg`
+
+## Local preview
+
+The pages load `data.json` with `fetch`, so open them through a local web server instead of
+double-clicking the file:
+
+```
+python -m http.server 8000
+```
+
+then visit <http://localhost:8000/>.
