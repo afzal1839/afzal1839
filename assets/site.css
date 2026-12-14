@@ -514,3 +514,78 @@ html.dark .fellow .agency { color: #6ee7b7; }
 .viz-order { margin: .6rem 0 0; }
 .viz-count { min-width: 6.5rem; }
 .viz-hint { margin: .4rem 0 0; }
+
+/* ---------- Mobility Matters: home first row ---------- */
+.mm-first-row { margin-top: 2.2rem; border: 1px solid var(--rule); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 1.2rem 1.3rem 1rem; background: var(--bg); }
+.mm-first-row:empty { display: none; }
+.mm-row-head { display: flex; flex-wrap: wrap; gap: .8rem 2rem; justify-content: space-between; align-items: flex-start; }
+.mm-row-title { font-size: 1.9rem; margin: .15rem 0 0; }
+.mm-row-title a { color: inherit; text-decoration: none; }
+.mm-row-title a:hover { color: var(--link); }
+.mm-row-sub { font-style: italic; margin: .1rem 0 .2rem; font-size: 1.08rem; }
+.mm-row-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.mm-first-row .lede { margin: .9rem 0 0; }
+.mm-stats-8 { display: grid; gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1rem 0; }
+@media (min-width: 640px) { .mm-stats-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .mm-stats-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.mm-row-models { display: grid; gap: 1rem 1.4rem; }
+@media (min-width: 768px) { .mm-row-models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .mm-row-models { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mm-row-model { border-top: 3px solid var(--c1); padding-top: .5rem; }
+.mm-row-model.model-2, .model-card:nth-child(2) { border-top-color: var(--c2); }
+.mm-row-model.model-3, .model-card:nth-child(3) { border-top-color: var(--c3); }
+.mm-row-model.model-4, .model-card:nth-child(4) { border-top-color: var(--c4); }
+.mm-row-model h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+.mm-chips { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; margin: .4rem 0 0; padding: 0; }
+.mm-chips a { display: inline-block; border: 1px solid var(--rule); border-radius: 4px; padding: .05rem .55rem; font-size: .8rem; text-decoration: none; color: var(--ink, inherit); }
+.mm-chips a:hover { border-color: var(--link); color: var(--link); }
+.mm-row-open { margin-top: 1.2rem; }
+.mm-row-open h3 { font-size: 1.05rem; }
+.mm-row-open ol { margin: .4rem 0 0; padding-left: 1.4rem; columns: 1; font-size: .95rem; }
+@media (min-width: 768px) { .mm-row-open ol { columns: 2; column-gap: 2rem; } }
+.mm-row-open li { break-inside: avoid; margin-bottom: .2rem; }
+.mm-cite-line { margin: 1.1rem 0 0; padding-top: .7rem; border-top: 1px solid var(--rule); font-size: .86rem; color: var(--faint); }
+.mm-cite-line b { color: inherit; }
+
+/* ---------- Mobility Matters page ---------- */
+.mm-byline { font-size: .95rem; }
+.mm-byline a { color: var(--accent-soft); }
+.mm-toc { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; padding: 1rem 0 0; font-size: .92rem; }
+.mm-axes { margin-top: .6rem; font-size: .88rem; }
+.mm-axes summary { cursor: pointer; color: var(--link); }
+.mm-axes .chips { margin-top: .4rem; }
+.mm-filters { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin-bottom: .4rem; }
+.mm-search input { width: min(26rem, 100%); padding: .4rem .7rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--bg); color: inherit; font: inherit; }
+.mm-search { flex: 1 1 18rem; }
+.mm-family { margin-top: 1.6rem; }
+.mm-family > h3 { font-size: 1.25rem; border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
+.mm-family > p { margin: .35rem 0 .3rem; }
+.mm-problem { padding: .75rem 0; border-bottom: 1px dotted var(--rule); scroll-margin-top: 4rem; }
+.mm-problem:target { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.mm-problem-head { display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; justify-content: space-between; }
+.mm-problem h4 { font-size: 1.08rem; margin: 0; }
+.mm-problem p { margin: .3rem 0 0; }
+.mm-problem-meta { font-size: .84rem; color: var(--faint); }
+.model-tag-1 { border-color: var(--c1); color: var(--c1); }
+.model-tag-2 { border-color: var(--c2); color: var(--c2); }
+.model-tag-3 { border-color: var(--c3); color: var(--c3); }
+.model-tag-4 { border-color: var(--c4); color: var(--c4); }
+.mm-priorities { padding-left: 1.6rem; margin: 0; }
+.mm-priorities > li { padding: .8rem 0; border-bottom: 1px dotted var(--rule); scroll-margin-top: 4rem; }
+.mm-priorities > li:target { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.mm-priorities h3 { font-size: 1.12rem; }
+.mm-priorities p { margin: .35rem 0; }
+.mm-priorities details { font-size: .92rem; margin: .3rem 0; }
+.mm-priorities summary { cursor: pointer; color: var(--link); }
+.mm-cite-block { border-left: 4px solid var(--accent); padding: .4rem 0 .4rem 1rem; margin: .5rem 0 .8rem; }
+.mm-bibtex { position: relative; }
+.mm-bibtex button { position: absolute; top: .4rem; right: .4rem; font-size: .8rem; padding: .2rem .6rem; }
+.mm-bibtex pre { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius); padding: .8rem 1rem; font-size: .8rem; line-height: 1.45; background: color-mix(in srgb, var(--rule) 18%, transparent); }
+#mm_cite h3 { font-size: 1.1rem; margin-top: 1.3rem; }
+.mm-refs { font-size: .88rem; padding-left: 1.6rem; }
+.mm-refs li { margin-bottom: .3rem; }
+.katex { font-size: 1.02em; }
+#mm_cite, .mm-cite-line, .mm-refs { overflow-wrap: anywhere; }
+.mm-bibtex { max-width: 100%; min-width: 0; }
+.mm-bibtex pre { max-width: 100%; white-space: pre; }
+.mm-bibtex button { position: static; margin: .2rem 0 .4rem; }

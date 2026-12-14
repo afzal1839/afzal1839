@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobility Matters · Afzal Ali</title>
+  <meta name="description" content="A guide to Mobility Matters, the living survey of open problems on autonomous agents, robots and particles by Debasish Pattanayak: all four models, 64 problems, the most consequential open problems and the overviews, with citations.">
+  <meta name="theme-color" content="#115e59">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/font/Serif/cmun-serif.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>(function(){try{var s=localStorage.getItem("darkMode");var d=s===null?matchMedia("(prefers-color-scheme: dark)").matches:s==="true";if(d)document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="assets/pages.js"></script>
+</head>
+<body data-page="mobility-matters">
+  <a class="skip-link" href="#overview">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="page-shell">
+      <div class="nav-scroll">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="research.html">Research</a></li>
+          <li><a class="nav-link nav-link-active" aria-current="page" href="mobility-matters.html">Mobility Matters</a></li>
+          <li><a class="nav-link" href="publications.html">Publications</a></li>
+          <li><a class="nav-link" href="talks.html">Talks</a></li>
+          <li><a class="nav-link" href="simulators.html">Simulators</a></li>
+          <li><a class="nav-link" href="teaching.html">Teaching</a></li>
+          <li><a class="nav-link" href="timeline.html">Timeline</a></li>
+          <li><a class="nav-link" href="cv.html">CV</a></li>
+        </ul>
+      </div>
+      <button id="darkModeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <header class="site-band">
+    <div class="page-shell band-inner">
+      <h1 class="band-title">Mobility Matters</h1>
+      <p class="band-sub" id="mm_subtitle">A Living Survey of Open Problems on Autonomous Agents, Robots and Particles</p>
+      <p class="band-sub mm-byline" id="mm_byline"></p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <nav class="mm-toc" aria-label="On this page">
+      <a href="#overview">Overview</a><a href="#models">Models</a><a href="#problems">All problems</a><a href="#open">Open problems</a><a href="#overviews">Overviews</a><a href="#tools">Simulators</a><a href="#cite">Cite &amp; references</a>
+    </nav>
+
+    <section id="overview" class="surface-panel">
+      <div class="panel-header"><h2>What the atlas is</h2><span class="eyebrow" id="mm_version"></span></div>
+      <div class="panel-body" id="mm_overview"></div>
+    </section>
+
+    <section id="models" class="surface-panel">
+      <div class="panel-header"><h2>Four models</h2><span class="eyebrow">Who moves, and where</span></div>
+      <div class="panel-body"><div id="mm_models" class="card-grid card-grid-4"></div></div>
+    </section>
+
+    <section id="problems" class="surface-panel">
+      <div class="panel-header"><h2>All problems</h2><span class="eyebrow" id="mm_problem_count"></span></div>
+      <div class="panel-body">
+        <div class="mm-filters">
+          <label class="mm-search"><span class="sr-only">Search problems</span>
+            <input id="mm_q" type="search" placeholder="Search problems, e.g. dispersion, black hole, amoebot…" autocomplete="off"></label>
+          <div id="mm_model_filter" class="chips" role="group" aria-label="Filter by model"></div>
+        </div>
+        <p class="small muted" id="mm_shown"></p>
+        <div id="mm_families"></div>
+      </div>
+    </section>
+
+    <section id="open" class="surface-panel">
+      <div class="panel-header"><h2>The ten most consequential open problems</h2><a class="more-link" id="mm_open_link" target="_blank" rel="noopener noreferrer">All open questions ↗</a></div>
+      <div class="panel-body">
+        <p class="lede" id="mm_priorities_intro"></p>
+        <ol id="mm_priorities" class="mm-priorities"></ol>
+      </div>
+    </section>
+
+    <section id="overviews" class="surface-panel">
+      <div class="panel-header"><h2>Overviews across problems</h2><span class="eyebrow">Themes that cut across the models</span></div>
+      <div class="panel-body"><div id="mm_overviews" class="card-grid card-grid-3"></div></div>
+    </section>
+
+    <section id="tools" class="surface-panel">
+      <div class="panel-header"><h2>Simulators used in the atlas</h2><a class="more-link" href="simulators.html">My simulators →</a></div>
+      <div class="panel-body">
+        <div id="mm_sims" class="card-grid card-grid-3"></div>
+        <p class="small muted" id="mm_community" style="margin-top:1rem"></p>
+      </div>
+    </section>
+
+    <section id="cite" class="surface-panel">
+      <div class="panel-header"><h2>How to cite, and references</h2></div>
+      <div class="panel-body" id="mm_cite"></div>
+    </section>
+  </main>
+
+  <footer id="site_footer" class="site-footer"></footer>
+  <button id="goToTop" class="go-top" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>

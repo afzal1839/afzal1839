@@ -71,6 +71,8 @@ To show a paper on a home research card, add its exact title to that theme's `se
 - `index.html`, `research.html`, `publications.html`, `talks.html`, `simulators.html`,
   `teaching.html`, `timeline.html`, `cv.html`: page skeletons (same nav bar in each)
 - `visualizations.html`: step-by-step graph algorithms (linked from Simulators)
+- `mobility-matters.html`: a guide to the Mobility Matters atlas (all models, 64 problems, open problems, overviews, simulators, citation and references). Its data is `assets/data/mobility-matters.json`; the home page first row is built from the same file.
+
 - `data.json`: all content
 - `assets/site.css`: styles (colours are CSS variables at the top; dark mode via `html.dark`)
 - `assets/shared.js`: data loading, dark mode, footer, icons, date helpers, site search
@@ -83,6 +85,18 @@ To show a paper on a home research card, add its exact title to that theme's `se
 - `assets/sim/gathering.js`: the Gathering in the Plane simulator (with crashed and Byzantine robots)
 - `assets/sim/graph-algos.js`: DFS, BFS, Dijkstra, Prim and Kruskal for the visualizations page
 - `afzal-ali.jpg`, `favicon.svg`
+
+### Refreshing the Mobility Matters data
+
+The atlas content is (c) Debasish Pattanayak under CC BY 4.0. To pick up a new version:
+
+```
+git clone --depth 1 https://github.com/drdebmath/mobility-matters ../mm-repo
+python -I tools/mm-extract.py ../mm-repo/data assets/data/mobility-matters.json
+```
+
+The script prints the totals (problems, settings, open questions, papers) so you can check them against the atlas home page. The citation and licence notes on the page update from the same data.
+
 
 ## Local preview
 

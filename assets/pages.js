@@ -111,12 +111,211 @@ function simCard(s, own = true) {
   </article>`;
 }
 
+// ---------- Mobility Matters (catalogue built by tools/mm-extract.py from the atlas, CC BY 4.0) ----------
+async function loadMM() {
+  const res = await fetch("assets/data/mobility-matters.json", { cache: "no-cache" });
+  if (!res.ok) throw new Error(`mobility-matters.json: HTTP ${res.status}`);
+  return res.json();
+}
+
+// Render $…$ maths with KaTeX once its deferred scripts have loaded.
+function typeset(el) {
+  if (!el) return;
+  const run = () => window.renderMathInElement?.(el, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });
+  if (window.renderMathInElement) run(); else window.addEventListener("load", run, { once: true });
+}
+
+const MM_STATS = [["problems", "Problems"], ["settings", "Settings"], ["open_questions", "Open questions"], ["papers", "Papers"], ["simulations", "Simulations"], ["overviews", "Overviews"], ["families", "Families"], ["models", "Models"]];
+const mmStats = (s) => `<div class="mm-stats mm-stats-8">${MM_STATS.map(([k, l]) => `<div class="stat"><span>${l}</span><b>${s[k]}</b></div>`).join("")}</div>`;
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const mmVersion = (src) => { const [y, m, d] = src.version.split("-").map(Number); return shortDate(`${d} ${MONTHS[m - 1]} ${y}`); };
+
+function mmCitation(src) {
+  return `${esc(src.author)} (${src.year}). <i>${esc(src.title)}: ${esc(src.subtitle)}</i>. Version ${esc(src.version)}. ${link(src.url, src.url)}`;
+}
+function mmBibtex(src) {
+  return `@misc{Pattanayak${src.year}MobilityMatters,
+  author       = {${src.author}},
+  title        = {{${src.title}}: {${src.subtitle}}},
+  year         = {${src.year}},
+  version      = {${src.version}},
+  howpublished = {\\url{${src.url}}},
+  note         = {Living survey; licensed under CC BY 4.0}
+}`;
+}
+
+function renderMMFirstRow(mm, data) {
+  const el = $("#mobility-matters");
+  if (!el) return;
+  const src = mm.source, me = data.about_me.mobility_matters;
+  const byId = Object.fromEntries(mm.problems.map((p) => [p.id, p]));
+  el.innerHTML = `
+    <div class="mm-row-head">
+      <div>
+        <span class="eyebrow">Featured · the atlas of our research group</span>
+        <h2 id="mm_home_title" class="mm-row-title"><a href="mobility-matters.html">${esc(src.title)}</a></h2>
+        <p class="mm-row-sub">${esc(src.subtitle)}</p>
+        <p class="theorem-sub">Maintained by ${link(src.author_url, `Dr. ${src.author}`)} · version of ${mmVersion(src)} · ${esc(src.tagline)}</p>
+      </div>
+      <div class="actions mm-row-actions">
+        <a class="btn btn-primary" href="mobility-matters.html">Explore all ${mm.stats.problems} problems</a>
+        ${link(src.url, "Open the atlas ↗", "btn btn-quiet")}
+        ${link(src.pdf, "Book (PDF)", "btn btn-quiet")}
+        ${link(src.repo, "Source", "btn btn-quiet")}
+      </div>
+    </div>
+    <p class="lede">${esc(me.description)}</p>
+    ${mmStats(mm.stats)}
+    <div class="mm-row-models">${mm.models.map((m, i) => `
+      <div class="mm-row-model model-${i + 1}">
+        <h3>${link(m.url, m.name)} <span class="muted small">${m.problems.length}</span></h3>
+        <ul class="mm-chips">${m.problems.map((id) => `<li><a href="mobility-matters.html#p-${id}">${esc(byId[id].name)}</a></li>`).join("")}</ul>
+      </div>`).join("")}
+    </div>
+    <div class="mm-row-open">
+      <h3>The ten most consequential open problems</h3>
+      <ol>${mm.priorities.map((p, i) => `<li><a href="mobility-matters.html#open-${i + 1}">${esc(p.title)}</a></li>`).join("")}</ol>
+    </div>
+    <p class="mm-cite-line"><b>Cite:</b> ${mmCitation(src)}. Text and data ${link(src.license_url, src.license)}; this summary is adapted from the atlas. <a href="mobility-matters.html#cite">BibTeX and references →</a></p>`;
+}
+
+async function renderMobilityMatters(data) {
+  const mm = await loadMM();
+  const src = mm.source;
+  const byId = Object.fromEntries(mm.problems.map((p) => [p.id, p]));
+  const model = Object.fromEntries(mm.models.map((m, i) => [m.id, { ...m, n: i + 1 }]));
+  const pchips = (ids) => `<ul class="mm-chips">${ids.map((id) => `<li><a href="#p-${id}">${esc(byId[id].name)}</a></li>`).join("")}</ul>`;
+
+  set("#mm_byline", `Maintained by ${link(src.author_url, `Dr. ${src.author}`)} · version of ${mmVersion(src)} · text and data ${link(src.license_url, src.license)}`);
+  set("#mm_version", `Version ${esc(src.version)}`);
+  set("#mm_overview", `
+    <p class="lede">${mm.abstract}</p>
+    <div class="theorem"><div class="theorem-head"><b>How it is organised.</b></div><p>${mm.intro}</p></div>
+    ${mmStats(mm.stats)}
+    <div class="actions" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem">
+      ${link(src.url, "Open the atlas ↗", "btn btn-primary")}${link(src.pdf, "Book (PDF)", "btn btn-quiet")}${link(src.repo, "Source on GitHub", "btn btn-quiet")}${link(src.pages.open, "Open questions", "btn btn-quiet")}${link(src.pages.references, "All references", "btn btn-quiet")}
+    </div>`);
+
+  set("#mm_models", mm.models.map((m, i) => `
+    <article class="surface-card theme-card model-card">
+      <span class="eyebrow">Model ${i + 1} · ${m.problems.length} problems</span>
+      <h3>${link(m.url, m.name)}</h3>
+      <p>${m.summary}</p>
+      <details class="mm-axes"><summary>${m.axes.length} assumption axes</summary><ul class="chips">${m.axes.map((a) => `<li class="chip">${esc(a)}</li>`).join("")}</ul></details>
+    </article>`).join(""));
+
+  // problems, grouped by family, with search and model filter
+  set("#mm_problem_count", `${mm.problems.length} problems in ${mm.families.length} families`);
+  let activeModel = "all";
+  set("#mm_model_filter", [["all", "All models"], ...mm.models.map((m) => [m.id, m.name])].map(([id, name]) =>
+    `<button type="button" class="filter-chip" data-model="${id}" aria-pressed="${id === "all"}">${esc(name)}</button>`).join(""));
+  set("#mm_families", mm.families.map((f) => `
+    <section class="mm-family" data-family="${f.id}">
+      <h3>${esc(f.name)} <span class="muted small">(${f.problems.length})</span></h3>
+      <p class="small muted">${f.summary}</p>
+      ${f.problems.map((id) => {
+        const p = byId[id], m = model[p.model];
+        const meta = [
+          p.origin ? `posed ${p.year} in ${link(p.origin.url, p.origin.cite)}` : p.year ? `posed ${p.year}` : "",
+          `${p.settings} settings`, `${p.open} open questions`, `${p.references} papers`,
+          p.simulations ? `${p.simulations} simulation${p.simulations === 1 ? "" : "s"}` : "",
+          p.derived_from ? `derived from <a href="#p-${p.derived_from.id}">${esc(p.derived_from.name)}</a>` : "",
+        ].filter(Boolean).join(" · ");
+        return `<article class="mm-problem" id="p-${p.id}" data-model="${p.model}">
+          <div class="mm-problem-head"><h4>${link(p.url, p.name)}</h4><span class="tag model-tag-${m.n}">${esc(m.name)}</span></div>
+          <p>${p.summary}</p>
+          <p class="mm-problem-meta">${meta}</p>
+        </article>`;
+      }).join("")}
+    </section>`).join(""));
+  const plain = new Map([...document.querySelectorAll(".mm-problem")].map((a) => [a, a.textContent.toLowerCase()]));
+  function filter() {
+    const q = $("#mm_q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    plain.forEach((text, a) => {
+      const ok = (activeModel === "all" || a.dataset.model === activeModel) && q.every((w) => text.includes(w));
+      a.hidden = !ok; if (ok) shown++;
+    });
+    document.querySelectorAll(".mm-family").forEach((f) => { f.hidden = !f.querySelector(".mm-problem:not([hidden])"); });
+    set("#mm_shown", shown === mm.problems.length ? "" : `${shown} of ${mm.problems.length} problems shown`);
+  }
+  $("#mm_q").addEventListener("input", filter);
+  $("#mm_model_filter").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-model]");
+    if (!b) return;
+    activeModel = b.dataset.model;
+    document.querySelectorAll("#mm_model_filter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    filter();
+  });
+
+  set("#mm_priorities_intro", mm.priorities_intro);
+  $("#mm_open_link").href = src.pages.open;
+  set("#mm_priorities", mm.priorities.map((p, i) => `
+    <li id="open-${i + 1}">
+      <h3>${esc(p.title)}</h3>
+      <p>${p.question}</p>
+      ${p.why ? `<details><summary>Why it matters</summary><p>${p.why}</p></details>` : ""}
+      ${pchips(p.problems)}
+    </li>`).join(""));
+
+  set("#mm_overviews", mm.overviews.map((o) => `
+    <article class="surface-card theme-card">
+      <h3>${link(o.url, o.title)}</h3>
+      <p>${o.summary}</p>
+      ${pchips(o.problems)}
+    </article>`).join(""));
+
+  set("#mm_sims", mm.simulators.map((s) => `
+    <article class="surface-card sim-card">
+      <h3>${link(s.url, s.name)}</h3>
+      <p class="small">${s.about}</p>
+      ${s.repo ? `<div class="links">${link(s.repo, "Source")}</div>` : ""}
+    </article>`).join(""));
+  set("#mm_community", (mm.community || []).length ? `Community: ${mm.community.map((c) => link(c.url, c.name)).join(", ")}.` : "");
+
+  set("#mm_cite", `
+    <h3>Cite the atlas</h3>
+    <p class="mm-cite-block">${mmCitation(src)}</p>
+    <div class="mm-bibtex"><button type="button" class="btn btn-quiet" id="mm_copy">Copy BibTeX</button><pre><code id="mm_bib">${esc(mmBibtex(src))}</code></pre></div>
+    <p class="small">The atlas asks: <i>if you use it, cite it as above; for a result, cite the paper the atlas gives for it.</i>
+      Its own citation page: ${link(src.pages.cite, src.pages.cite)}.</p>
+    <h3>Licence and changes</h3>
+    <p class="small">The text and data on this page come from <i>${esc(src.title)}</i>, © ${src.year} ${esc(src.author)}, licensed under
+      ${link(src.license_url, "Creative Commons Attribution 4.0 International (CC BY 4.0)")} (${link(src.license_file, "licence file")}).
+      <b>Changes made:</b> problem, model, family and overview summaries and the open-problem statements were taken from the atlas data (version ${esc(src.version)}),
+      reorganised into one page, their citation keys turned into links, and the counts of settings, open questions, papers and simulations computed from that data.
+      The settings, bounds, results and proofs are in the atlas itself; follow the links. The atlas notes: “${esc(src.ai_disclaimer)}”</p>
+    <h3>Works cited on this page (${mm.cited.length})</h3>
+    <ol class="mm-refs">${mm.cited.map((r) => `
+      <li id="ref-${esc(r.key)}">${esc(r.authors.join(", "))}. ${link(r.url, r.title)}. <i>${esc(r.venue || "")}</i>${r.venue ? ", " : ""}${esc(r.year ?? "")}.</li>`).join("")}
+    </ol>
+    <p class="small muted">The full bibliography of the atlas (${mm.stats.papers} papers) is at ${link(src.pages.references, src.pages.references)}.</p>`);
+  $("#mm_copy").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText($("#mm_bib").textContent); e.target.textContent = "Copied"; }
+    catch { e.target.textContent = "Select and copy the text below"; }
+  });
+
+  typeset($("main"));
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target) requestAnimationFrame(() => target.scrollIntoView());
+}
+
 // ---------- home ----------
 async function renderHome(data) {
   const me = data.about_me;
   set("#links", socialLinks(me.links));
 
-  set("#featured", mobilityMattersTheorem(me.mobility_matters) + `
+  try { renderMMFirstRow(await loadMM(), data); typeset($("#mobility-matters")); }
+  catch (err) { console.warn(err); set("#mobility-matters", mobilityMattersTheorem(me.mobility_matters)); }
+
+  const rn = me.research_notes;
+  set("#featured", `
+    <div class="theorem">
+      <div class="theorem-head"><b>${esc(rn.title)}.</b></div>
+      <p class="theorem-sub">By ${link(me.supervisor.url, me.supervisor.name)}</p>
+      <p>${esc(rn.description)}</p>
+      <div class="actions">${link(rn.url, "Read the notes", "btn btn-primary")}${link(rn.source_url, "Source", "btn btn-quiet")}</div>
+    </div>
     <div class="theorem">
       <div class="theorem-head"><b>Current research.</b> Weighted Dispersion</div>
       <p class="theorem-sub">Spreading mobile agents over a weighted graph</p>
@@ -216,7 +415,8 @@ function renderResearch(data) {
       <article class="surface-card theme-card model-card"><span class="eyebrow">Model ${i + 1} · ${m.problems} problems</span><h3>${esc(m.name)}</h3><p>${esc(m.text)}</p></article>`).join("")}
     </div>
     <div class="actions" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">
-      ${link(mm.url, "Open the atlas", "btn btn-primary")}
+      <a class="btn btn-primary" href="mobility-matters.html">All problems, open questions and references</a>
+      ${link(mm.url, "Open the atlas ↗", "btn btn-quiet")}
       ${link(mm.pdf, "PDF", "btn btn-quiet")}
       ${link(mm.source_url, "Source on GitHub", "btn btn-quiet")}
     </div>
@@ -445,7 +645,7 @@ function renderCV(data) {
 
 // ---------- dispatch ----------
 const PAGES = {
-  home: renderHome, research: renderResearch, publications: renderPublications, talks: renderTalks,
+  home: renderHome, research: renderResearch, "mobility-matters": renderMobilityMatters, publications: renderPublications, talks: renderTalks,
   simulators: renderSimulators, visualizations: renderVisualizations, teaching: renderTeaching, timeline: renderTimeline, cv: renderCV,
 };
 boot(async (data) => { indexPubs(data); await (PAGES[document.body.dataset.page] || renderHome)(data); });

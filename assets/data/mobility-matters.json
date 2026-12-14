@@ -1,0 +1,2864 @@
+{
+ "source": {
+  "title": "Mobility Matters",
+  "subtitle": "A Living Survey of Open Problems on Autonomous Agents, Robots and Particles",
+  "tagline": "What is known, what is tight, and what is open, under which assumptions.",
+  "author": "Debasish Pattanayak",
+  "author_url": "https://debasishpattanayak.com/",
+  "version": "2026-12-09",
+  "year": 2026,
+  "url": "https://debasishpattanayak.com/mobility-matters/",
+  "pdf": "https://debasishpattanayak.com/mobility-matters/mobility-matters.pdf",
+  "repo": "https://github.com/drdebmath/mobility-matters",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_file": "https://github.com/drdebmath/mobility-matters/blob/main/LICENSE-CONTENT.md",
+  "changelog": "https://github.com/drdebmath/mobility-matters/blob/main/CHANGELOG.md",
+  "ai_disclaimer": "Claude (Anthropic) was used in cataloguing the problems.",
+  "pages": {
+   "open": "https://debasishpattanayak.com/mobility-matters/open/",
+   "references": "https://debasishpattanayak.com/mobility-matters/references/",
+   "cite": "https://debasishpattanayak.com/mobility-matters/cite/",
+   "notation": "https://debasishpattanayak.com/mobility-matters/notation/",
+   "changelog": "https://debasishpattanayak.com/mobility-matters/changelog/"
+  }
+ },
+ "abstract": "Mobility Matters is a living survey of open problems in distributed computing by mobile entities: agents moving on graphs, robots in the plane, robots searching geometric domains, and programmable matter. The settings of each problem form a directed acyclic graph: a setting is a set of assumptions (timing, faults, communication, symmetry breaking, knowledge, and so on), the setting that assumes nothing comes first, and each edge leads to a setting that assumes more, so that algorithms carry over to stronger settings and lower bounds to weaker ones. For every setting the survey records the proven lower bounds and what forces them, the paper that introduced the setting, the current best result, the gap between them, and the open questions, each checked against the cited papers. Every assumption comes with its origin and formal definition, every problem with a plain-language first look, and essays connect the problems across models. The survey is maintained as a website and regenerated as a book from the same data.",
+ "intro": "The problem space is a <b>directed acyclic graph</b>. Independent assumptions, one per axis (the graph or domain, the scheduler, what the entities see, remember and share, the faults), come together to define a problem, and each particular setting appears as a leaf of the graph: a problem solved under one set of assumptions. Results move along the edges: an algorithm for weaker assumptions works under stronger ones, and a lower bound for stronger assumptions holds under weaker ones. Assumption sets also change over time: later work minimises the set a result needs, a stronger assumption subsumes weaker ones, and some assumptions become irrelevant in the presence of better ones. Every setting records the proven lower bounds and what forces them, the paper that introduced it, the current best result, and the gap between them.",
+ "priorities_intro": "A ranking by downstream impact: how many problems and settings a solution would feed, through derived problems, related problems and the carry-over of algorithms and lower bounds; weighed with how long a question has been open and how far apart its bounds are. The ranking is the maintainer's judgement; the counts in the table below are computed from the catalogue.",
+ "stats": {
+  "problems": 64,
+  "settings": 463,
+  "open_questions": 349,
+  "papers": 780,
+  "simulations": 24,
+  "overviews": 11,
+  "families": 6,
+  "models": 4
+ },
+ "models": [
+  {
+   "id": "mobile-agents-on-graphs",
+   "name": "Mobile agents on graphs",
+   "summary": "Memory-bounded agents move along the edges of a port-labelled graph, by default with anonymous nodes; what they can see, remember, say and rely on is fixed by its assumption axes.",
+   "axes": [
+    "Graph dynamics",
+    "Edge direction",
+    "Number of agents",
+    "Identifiers",
+    "Randomness",
+    "Faults",
+    "Communication",
+    "Timing",
+    "Node memory",
+    "Node identifiers",
+    "Topology",
+    "Initial configuration"
+   ],
+   "problems": [
+    "exploration",
+    "collaborative-exploration",
+    "dispersion",
+    "uniform-deployment-graphs",
+    "uniform-deployment-myopic",
+    "treasure-hunt",
+    "rendezvous",
+    "black-hole-search",
+    "gray-hole-exploration",
+    "gathering-graphs",
+    "map-construction",
+    "dynamic-exploration",
+    "leader-election-agents",
+    "mis-agents",
+    "mds-agents",
+    "subgraph-counting-agents",
+    "mst-agents",
+    "bfs-agents",
+    "decontamination",
+    "oblivious-exploration",
+    "exploration-luminous",
+    "exploration-recolourable",
+    "online-exploration",
+    "gathering-oblivious-graphs",
+    "broadcast-agents",
+    "collision-free-exploration",
+    "deciding-agents",
+    "energy-delivery"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/model/mobile-agents-on-graphs/"
+  },
+  {
+   "id": "mobile-robots-in-the-plane",
+   "name": "Mobile robots in the plane",
+   "summary": "Anonymous point robots in the Euclidean plane repeat Look–Compute–Move cycles; what they agree on, remember, see and rely on is fixed by its assumption axes.",
+   "axes": [
+    "Body",
+    "Scheduler",
+    "Lights (persistent memory)",
+    "Agreement on coordinates",
+    "Movement",
+    "Multiplicity detection",
+    "Visibility",
+    "Opacity",
+    "View",
+    "Faults",
+    "Randomness",
+    "Identifiers"
+   ],
+   "problems": [
+    "pattern-formation",
+    "gathering",
+    "circle-formation",
+    "uniform-circle-formation",
+    "convergence",
+    "scattering",
+    "leader-election-plane",
+    "universal-pattern-formation",
+    "pattern-sequences",
+    "near-gathering",
+    "mutual-visibility",
+    "k-grouping",
+    "separation",
+    "flocking",
+    "ring-deployment",
+    "partitioning-plane"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/model/mobile-robots-in-the-plane/"
+  },
+  {
+   "id": "search-in-geometric-domains",
+   "name": "Search in geometric domains",
+   "summary": "Robots with unit speed move continuously in a known domain (a line, rays, a disk, a polygon) to find a target or an exit whose position is unknown.",
+   "axes": [
+    "Communication",
+    "Faults",
+    "Speeds",
+    "Randomness"
+   ],
+   "problems": [
+    "linear-search",
+    "evacuation",
+    "patrolling",
+    "chauffeuring",
+    "segment-search",
+    "moving-target-search"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/model/search-in-geometric-domains/"
+  },
+  {
+   "id": "programmable-matter",
+   "name": "Programmable matter",
+   "summary": "Many tiny particles with constant memory occupy nodes of the triangular lattice, move by expanding and contracting, and must self-organise into a shape or elect a leader.",
+   "axes": [
+    "Orientation",
+    "Scheduler",
+    "Communication",
+    "Memory",
+    "Randomness",
+    "Initial shape",
+    "Connectivity during execution"
+   ],
+   "problems": [
+    "leader-election-amoebots",
+    "shape-formation-amoebots",
+    "coating-amoebots",
+    "compression-amoebots",
+    "convex-hull-amoebots",
+    "scattering-amoebots",
+    "black-hole-search-amoebots",
+    "separation-amoebots",
+    "alignment-amoebots",
+    "bridging-amoebots",
+    "energy-distribution-amoebots",
+    "hybrid-shape-formation",
+    "hybrid-maintenance",
+    "centralised-transformations"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/model/programmable-matter/"
+  }
+ ],
+ "families": [
+  {
+   "id": "exploration",
+   "name": "Exploration",
+   "summary": "Visit every node of an unknown graph: one agent with as little memory or as few markers as possible, or a team as fast as possible. Treasure hunt and rendezvous are subproblems of exploration; dispersion is derived from collaborative exploration.",
+   "problems": [
+    "exploration",
+    "collaborative-exploration",
+    "collision-free-exploration",
+    "dispersion",
+    "uniform-deployment-graphs",
+    "uniform-deployment-myopic",
+    "treasure-hunt",
+    "rendezvous",
+    "black-hole-search",
+    "gray-hole-exploration",
+    "gathering-graphs",
+    "gathering-oblivious-graphs",
+    "map-construction",
+    "dynamic-exploration",
+    "broadcast-agents",
+    "energy-delivery",
+    "oblivious-exploration",
+    "exploration-luminous",
+    "exploration-recolourable",
+    "decontamination",
+    "online-exploration"
+   ]
+  },
+  {
+   "id": "agent-computing",
+   "name": "Computing with agents",
+   "summary": "Agents solve graph problems on the anonymous graph they move in: leader election, independent sets, dominating sets, spanning trees, subgraph counts, and decisions about the graph itself. Most algorithms first disperse the agents, so that every node has an agent to compute for it.",
+   "problems": [
+    "leader-election-agents",
+    "mis-agents",
+    "mds-agents",
+    "subgraph-counting-agents",
+    "mst-agents",
+    "bfs-agents",
+    "deciding-agents"
+   ]
+  },
+  {
+   "id": "pattern-formation",
+   "name": "Formation problems",
+   "summary": "Form a geometric pattern from a starting configuration. Gathering (one point, through k-grouping), circle formation and uniform circle formation are special cases; convergence is gathering's relaxation.",
+   "problems": [
+    "pattern-formation",
+    "gathering",
+    "circle-formation",
+    "uniform-circle-formation",
+    "universal-pattern-formation",
+    "pattern-sequences",
+    "mutual-visibility",
+    "k-grouping",
+    "near-gathering",
+    "convergence",
+    "partitioning-plane"
+   ]
+  },
+  {
+   "id": "symmetry-breaking",
+   "name": "Symmetry breaking and spreading",
+   "summary": "Tasks whose difficulty is breaking the symmetry of anonymous robots: electing a leader, scattering from shared points, and separating by colour.",
+   "problems": [
+    "leader-election-plane",
+    "scattering",
+    "separation",
+    "ring-deployment",
+    "flocking"
+   ]
+  },
+  {
+   "id": "search-evacuation",
+   "name": "Search, evacuation and patrolling",
+   "summary": "Find a target, or get every robot out through an exit, at an unknown point of a known continuous domain. Evacuation builds on linear search (the cow-path problem).",
+   "problems": [
+    "linear-search",
+    "moving-target-search",
+    "evacuation",
+    "chauffeuring",
+    "segment-search",
+    "patrolling"
+   ]
+  },
+  {
+   "id": "programmable-matter",
+   "name": "Self-organising particle systems",
+   "summary": "Leader election, shape formation, coating, scattering, black hole search, stochastic tasks (compression, separation, alignment, bridging), energy distribution, hybrid and centralised reconfiguration.",
+   "problems": [
+    "leader-election-amoebots",
+    "shape-formation-amoebots",
+    "coating-amoebots",
+    "compression-amoebots",
+    "convex-hull-amoebots",
+    "scattering-amoebots",
+    "black-hole-search-amoebots",
+    "separation-amoebots",
+    "alignment-amoebots",
+    "bridging-amoebots",
+    "energy-distribution-amoebots",
+    "hybrid-shape-formation",
+    "hybrid-maintenance",
+    "centralised-transformations"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "exploration",
+   "name": "Graph exploration by a single agent",
+   "model": "mobile-agents-on-graphs",
+   "summary": "One agent starts at a node of an unknown anonymous graph and must visit every node; how much memory does it need, which pebbles or knowledge make it possible, and how fast can it be?",
+   "year": 1951,
+   "origin": {
+    "cite": "Shannon 1951",
+    "url": "https://www.technologyreview.com/2019/08/21/133555/of-mice-men-and-computers/",
+    "title": "Presentation of a maze-solving machine"
+   },
+   "derived_from": null,
+   "settings": 18,
+   "open": 19,
+   "references": 67,
+   "simulations": 2,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/exploration/"
+  },
+  {
+   "id": "collaborative-exploration",
+   "name": "Collaborative exploration",
+   "model": "mobile-agents-on-graphs",
+   "summary": "$k$ agents start together at the root of an unknown graph and must visit all its nodes; how much faster than one agent can a team be?",
+   "year": 2004,
+   "origin": {
+    "cite": "Fraigniaud et al. 2006",
+    "url": "https://doi.org/10.1002/net.20127",
+    "title": "Collective tree exploration"
+   },
+   "derived_from": null,
+   "settings": 12,
+   "open": 9,
+   "references": 27,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/collaborative-exploration/"
+  },
+  {
+   "id": "dispersion",
+   "name": "Dispersion",
+   "model": "mobile-agents-on-graphs",
+   "summary": "Spread $k \\le n$ agents over the nodes of an $n$-node anonymous graph so that no node hosts more than one agent, as fast as possible and with as little memory per agent as possible.",
+   "year": 2018,
+   "origin": {
+    "cite": "Augustine and Moses 2018",
+    "url": "https://doi.org/10.1145/3154273.3154293",
+    "title": "Dispersion of Mobile Robots: A Study of Memory-Time Trade-offs"
+   },
+   "derived_from": {
+    "id": "collaborative-exploration",
+    "name": "Collaborative exploration"
+   },
+   "settings": 25,
+   "open": 55,
+   "references": 40,
+   "simulations": 3,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/dispersion/"
+  },
+  {
+   "id": "uniform-deployment-graphs",
+   "name": "Uniform deployment on graphs",
+   "model": "mobile-agents-on-graphs",
+   "summary": "Spread $k \\le n$ agents that start on distinct nodes of an $n$-node graph so that they end evenly spread, on a ring every two consecutive agents at distance $\\lfloor n/k\\rfloor$ or $\\lceil n/k\\rceil$, and stop.",
+   "year": 2016,
+   "origin": {
+    "cite": "Shibata et al. 2018",
+    "url": "https://doi.org/10.1016/j.jpdc.2018.03.008",
+    "title": "Uniform deployment of mobile agents in asynchronous rings"
+   },
+   "derived_from": null,
+   "settings": 3,
+   "open": 2,
+   "references": 5,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/uniform-deployment-graphs/"
+  },
+  {
+   "id": "uniform-deployment-myopic",
+   "name": "Uniform deployment of myopic luminous robots",
+   "model": "mobile-agents-on-graphs",
+   "summary": "$k$ myopic robots with lights start on distinct nodes of an $n$-node ring and must become evenly spread, every two adjacent robots $\\lfloor n/k\\rfloor$ or $\\lceil n/k\\rceil$ edges apart, and then stop moving. Without a common sense of direction, with visibility range $\\varphi &lt; \\lfloor n/k\\rfloor$, or with explicit termination this is impossible; otherwise 20 colours suffice under SSYNC.",
+   "year": 2026,
+   "origin": {
+    "cite": "Shibata et al. 2026",
+    "url": "https://doi.org/10.1007/978-3-032-26465-7_27",
+    "title": "Uniform Deployment of Myopic Luminous Robots in Rings"
+   },
+   "derived_from": {
+    "id": "uniform-deployment-graphs",
+    "name": "Uniform deployment on graphs"
+   },
+   "settings": 3,
+   "open": 5,
+   "references": 5,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/uniform-deployment-myopic/"
+  },
+  {
+   "id": "treasure-hunt",
+   "name": "Treasure hunt",
+   "model": "mobile-agents-on-graphs",
+   "summary": "One agent must find a static treasure at an unknown node; the cost should depend on how far the treasure is, not on the size of the graph.",
+   "year": 2007,
+   "origin": {
+    "cite": "Ta-Shma and Zwick 2014",
+    "url": "https://doi.org/10.1145/2601068",
+    "title": "Deterministic rendezvous, treasure hunts, and strongly universal exploration sequences"
+   },
+   "derived_from": {
+    "id": "exploration",
+    "name": "Graph exploration by a single agent"
+   },
+   "settings": 7,
+   "open": 8,
+   "references": 24,
+   "simulations": 1,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/treasure-hunt/"
+  },
+  {
+   "id": "rendezvous",
+   "name": "Rendezvous",
+   "model": "mobile-agents-on-graphs",
+   "summary": "Two agents start at different nodes of an unknown graph and must meet; how long does it take, and how much memory or symmetry breaking does it need?",
+   "year": 2003,
+   "origin": {
+    "cite": "Dessmark et al. 2006",
+    "url": "https://doi.org/10.1007/s00453-006-0074-2",
+    "title": "Deterministic rendezvous in graphs"
+   },
+   "derived_from": {
+    "id": "exploration",
+    "name": "Graph exploration by a single agent"
+   },
+   "settings": 11,
+   "open": 10,
+   "references": 46,
+   "simulations": 1,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/rendezvous/"
+  },
+  {
+   "id": "pattern-formation",
+   "name": "Pattern formation",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots start at distinct points and must form a given geometric pattern, up to similarity; which patterns are formable, and from which initial configurations?",
+   "year": 1999,
+   "origin": {
+    "cite": "Suzuki and Yamashita 1999",
+    "url": "https://doi.org/10.1137/S009753979628292X",
+    "title": "Distributed anonymous mobile robots: formation of geometric patterns"
+   },
+   "derived_from": null,
+   "settings": 12,
+   "open": 4,
+   "references": 38,
+   "simulations": 1,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/pattern-formation/"
+  },
+  {
+   "id": "gathering",
+   "name": "Gathering",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots must meet at a single point that is not fixed in advance, and stay there.",
+   "year": 1999,
+   "origin": {
+    "cite": "Suzuki and Yamashita 1999",
+    "url": "https://doi.org/10.1137/S009753979628292X",
+    "title": "Distributed anonymous mobile robots: formation of geometric patterns"
+   },
+   "derived_from": {
+    "id": "k-grouping",
+    "name": "k-grouping"
+   },
+   "settings": 39,
+   "open": 29,
+   "references": 61,
+   "simulations": 1,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/gathering/"
+  },
+  {
+   "id": "circle-formation",
+   "name": "Circle formation",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots must reach positions on a common circle.",
+   "year": 2002,
+   "origin": {
+    "cite": "Défago and Konagaya 2002",
+    "url": "https://doi.org/10.1145/584490.584509",
+    "title": "Circle formation for oblivious anonymous mobile robots with no common sense of orientation"
+   },
+   "derived_from": {
+    "id": "pattern-formation",
+    "name": "Pattern formation"
+   },
+   "settings": 2,
+   "open": 0,
+   "references": 6,
+   "simulations": 1,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/circle-formation/"
+  },
+  {
+   "id": "uniform-circle-formation",
+   "name": "Uniform circle formation",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots must form a regular $n$-gon: a circle with equal spacing.",
+   "year": 2006,
+   "origin": {
+    "cite": "Dieudonné et al. 2008",
+    "url": "https://doi.org/10.1145/1452001.1452006",
+    "title": "Circle formation of weak mobile robots"
+   },
+   "derived_from": {
+    "id": "pattern-formation",
+    "name": "Pattern formation"
+   },
+   "settings": 6,
+   "open": 3,
+   "references": 14,
+   "simulations": 1,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/uniform-circle-formation/"
+  },
+  {
+   "id": "convergence",
+   "name": "Convergence",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots must get arbitrarily close to a common point; they need not ever meet.",
+   "year": 1999,
+   "origin": {
+    "cite": "Suzuki and Yamashita 1999",
+    "url": "https://doi.org/10.1137/S009753979628292X",
+    "title": "Distributed anonymous mobile robots: formation of geometric patterns"
+   },
+   "derived_from": null,
+   "settings": 3,
+   "open": 2,
+   "references": 13,
+   "simulations": 2,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/convergence/"
+  },
+  {
+   "id": "linear-search",
+   "name": "Linear search (cow path)",
+   "model": "search-in-geometric-domains",
+   "summary": "A robot on a line (or on $m$ rays from a point) must find a target at unknown distance; how small can the competitive ratio be?",
+   "year": 1964,
+   "origin": {
+    "cite": "Beck 1964",
+    "url": "https://doi.org/10.1007/BF02759737",
+    "title": "On the linear search problem"
+   },
+   "derived_from": null,
+   "settings": 10,
+   "open": 6,
+   "references": 25,
+   "simulations": 2,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/linear-search/"
+  },
+  {
+   "id": "evacuation",
+   "name": "Evacuation",
+   "model": "search-in-geometric-domains",
+   "summary": "Robots start at the centre of a disk (or a polygon) and must all leave through an exit at an unknown point of the boundary, as fast as possible.",
+   "year": 2014,
+   "origin": {
+    "cite": "Czyzowicz et al. 2014",
+    "url": "https://doi.org/10.1007/978-3-662-45174-8_9",
+    "title": "Evacuating Robots via Unknown Exit in a Disk"
+   },
+   "derived_from": {
+    "id": "linear-search",
+    "name": "Linear search (cow path)"
+   },
+   "settings": 43,
+   "open": 26,
+   "references": 65,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/evacuation/"
+  },
+  {
+   "id": "black-hole-search",
+   "name": "Black hole search",
+   "model": "mobile-agents-on-graphs",
+   "summary": "A black hole destroys every agent that enters it, without trace; a team must locate it, losing as few agents as possible.",
+   "year": 2001,
+   "origin": {
+    "cite": "Dobrev et al. 2007",
+    "url": "https://doi.org/10.1007/s00453-006-1232-z",
+    "title": "Mobile Search for a Black Hole in an Anonymous Ring"
+   },
+   "derived_from": {
+    "id": "collaborative-exploration",
+    "name": "Collaborative exploration"
+   },
+   "settings": 14,
+   "open": 6,
+   "references": 26,
+   "simulations": 3,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/black-hole-search/"
+  },
+  {
+   "id": "gray-hole-exploration",
+   "name": "Perpetual exploration with a gray hole",
+   "model": "mobile-agents-on-graphs",
+   "summary": "A gray hole is a node that destroys the agents on it only in rounds chosen by an adversary, so it may never be found; a team of agents must still visit every safe node infinitely often.",
+   "year": 2024,
+   "origin": {
+    "cite": "Goswami et al. 2024",
+    "url": "https://doi.org/10.4230/LIPIcs.OPODIS.2024.17",
+    "title": "Perpetual Exploration of a Ring in Presence of Byzantine Black Hole"
+   },
+   "derived_from": {
+    "id": "black-hole-search",
+    "name": "Black hole search"
+   },
+   "settings": 15,
+   "open": 10,
+   "references": 5,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/gray-hole-exploration/"
+  },
+  {
+   "id": "gathering-graphs",
+   "name": "Gathering in graphs",
+   "model": "mobile-agents-on-graphs",
+   "summary": "Several agents must all meet at one node of an unknown graph, possibly despite faulty agents.",
+   "year": 2012,
+   "origin": {
+    "cite": "Dieudonné et al. 2014",
+    "url": "https://doi.org/10.1145/2629656",
+    "title": "Gathering Despite Mischief"
+   },
+   "derived_from": {
+    "id": "rendezvous",
+    "name": "Rendezvous"
+   },
+   "settings": 5,
+   "open": 4,
+   "references": 32,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/gathering-graphs/"
+  },
+  {
+   "id": "map-construction",
+   "name": "Map construction",
+   "model": "mobile-agents-on-graphs",
+   "summary": "Agents must not only visit every node but output a map of the anonymous graph, up to isomorphism.",
+   "year": 1991,
+   "origin": {
+    "cite": "Dudek et al. 1991",
+    "url": "https://doi.org/10.1109/70.105395",
+    "title": "Robotic exploration as graph construction"
+   },
+   "derived_from": {
+    "id": "exploration",
+    "name": "Graph exploration by a single agent"
+   },
+   "settings": 3,
+   "open": 0,
+   "references": 14,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/map-construction/"
+  },
+  {
+   "id": "dynamic-exploration",
+   "name": "Exploration of dynamic graphs by teams",
+   "model": "mobile-agents-on-graphs",
+   "summary": "An adversary changes the graph over time; how many agents are needed to explore it?",
+   "year": 2016,
+   "origin": {
+    "cite": "Luna et al. 2020",
+    "url": "https://doi.org/10.1007/s00446-018-0339-1",
+    "title": "Distributed exploration of dynamic rings"
+   },
+   "derived_from": {
+    "id": "collaborative-exploration",
+    "name": "Collaborative exploration"
+   },
+   "settings": 3,
+   "open": 2,
+   "references": 16,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/dynamic-exploration/"
+  },
+  {
+   "id": "leader-election-agents",
+   "name": "Leader election by agents",
+   "model": "mobile-agents-on-graphs",
+   "summary": "$n$ agents in an anonymous graph must elect one leader; how fast, and with how little memory?",
+   "year": 2024,
+   "origin": {
+    "cite": "Kshemkalyani et al. 2024",
+    "url": "https://doi.org/10.4230/LIPIcs.DISC.2024.50",
+    "title": "Brief Announcement: Agent-Based Leader Election, MST, and Beyond"
+   },
+   "derived_from": null,
+   "settings": 2,
+   "open": 0,
+   "references": 11,
+   "simulations": 1,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/leader-election-agents/"
+  },
+  {
+   "id": "mis-agents",
+   "name": "Maximal independent set by agents",
+   "model": "mobile-agents-on-graphs",
+   "summary": "$n$ agents in an anonymous graph must mark a maximal independent set of nodes.",
+   "year": 2024,
+   "origin": {
+    "cite": "Pattanayak et al. 2024",
+    "url": "https://doi.org/10.1145/3631461.3631543",
+    "title": "Maximal Independent Set via Mobile Agents"
+   },
+   "derived_from": null,
+   "settings": 3,
+   "open": 0,
+   "references": 9,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/mis-agents/"
+  },
+  {
+   "id": "mds-agents",
+   "name": "Minimal dominating set by agents",
+   "model": "mobile-agents-on-graphs",
+   "summary": "$n$ agents in an anonymous graph must mark a minimal dominating set.",
+   "year": 2023,
+   "origin": {
+    "cite": "Chand et al. 2023",
+    "url": "https://doi.org/10.1007/978-3-031-48882-5_10",
+    "title": "Run for Cover: Dominating Set via Mobile Agents"
+   },
+   "derived_from": null,
+   "settings": 1,
+   "open": 0,
+   "references": 7,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/mds-agents/"
+  },
+  {
+   "id": "scattering",
+   "name": "Scattering",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots that may start at shared points must move to pairwise distinct points.",
+   "year": 2009,
+   "origin": {
+    "cite": "Dieudonné and Petit 2009",
+    "url": "https://doi.org/10.1142/S0129626409000146",
+    "title": "Scatter of robots"
+   },
+   "derived_from": null,
+   "settings": 6,
+   "open": 3,
+   "references": 7,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/scattering/"
+  },
+  {
+   "id": "leader-election-plane",
+   "name": "Leader election in the plane",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Anonymous robots must agree on one of them, using only their positions.",
+   "year": 2007,
+   "origin": {
+    "cite": "Dieudonné et al. 2013",
+    "url": "https://doi.org/10.1016/j.tcs.2013.07.033",
+    "title": "Deterministic geoleader election in disoriented anonymous systems"
+   },
+   "derived_from": null,
+   "settings": 2,
+   "open": 0,
+   "references": 4,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/leader-election-plane/"
+  },
+  {
+   "id": "universal-pattern-formation",
+   "name": "Universal pattern formation",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots must be able to form any pattern from any initial configuration, not only the ones symmetry allows.",
+   "year": 2025,
+   "origin": {
+    "cite": "Flocchini et al. 2026",
+    "url": "https://doi.org/10.1007/s00446-026-00504-3",
+    "title": "Universal pattern formation by oblivious robots under sequential schedulers"
+   },
+   "derived_from": {
+    "id": "pattern-formation",
+    "name": "Pattern formation"
+   },
+   "settings": 1,
+   "open": 0,
+   "references": 2,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/universal-pattern-formation/"
+  },
+  {
+   "id": "pattern-sequences",
+   "name": "Pattern sequences",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots must form a given sequence of patterns, one after the other, forever.",
+   "year": 2010,
+   "origin": {
+    "cite": "Das et al. 2015",
+    "url": "https://doi.org/10.1007/s00446-014-0220-9",
+    "title": "Forming sequences of geometric patterns with oblivious mobile robots"
+   },
+   "derived_from": {
+    "id": "pattern-formation",
+    "name": "Pattern formation"
+   },
+   "settings": 3,
+   "open": 3,
+   "references": 4,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/pattern-sequences/"
+  },
+  {
+   "id": "near-gathering",
+   "name": "Near-gathering",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots must get within a small distance of each other without ever colliding.",
+   "year": 2012,
+   "origin": {
+    "cite": "Pagli et al. 2015",
+    "url": "https://doi.org/10.1007/s00446-015-0248-5",
+    "title": "Getting close without touching: near-gathering for autonomous mobile robots"
+   },
+   "derived_from": {
+    "id": "gathering",
+    "name": "Gathering"
+   },
+   "settings": 2,
+   "open": 2,
+   "references": 6,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/near-gathering/"
+  },
+  {
+   "id": "mutual-visibility",
+   "name": "Mutual visibility",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Opaque robots must reach positions where no three are collinear, so that every robot sees every other.",
+   "year": 2014,
+   "origin": {
+    "cite": "Luna et al. 2017",
+    "url": "https://doi.org/10.1016/j.ic.2016.09.005",
+    "title": "Mutual visibility by luminous robots without collisions"
+   },
+   "derived_from": {
+    "id": "pattern-formation",
+    "name": "Pattern formation"
+   },
+   "settings": 13,
+   "open": 15,
+   "references": 26,
+   "simulations": 1,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/mutual-visibility/"
+  },
+  {
+   "id": "k-grouping",
+   "name": "k-grouping",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots must form $k$ distinct groups, each group at its own point.",
+   "year": 2007,
+   "origin": {
+    "cite": "Efrima and Peleg 2009",
+    "url": "https://doi.org/10.1016/j.tcs.2008.04.042",
+    "title": "Distributed algorithms for partitioning a swarm of autonomous mobile robots"
+   },
+   "derived_from": {
+    "id": "pattern-formation",
+    "name": "Pattern formation"
+   },
+   "settings": 3,
+   "open": 1,
+   "references": 2,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/k-grouping/"
+  },
+  {
+   "id": "separation",
+   "name": "Separation",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots of different (hidden) colours must separate so that each colour class occupies its own region.",
+   "year": 2023,
+   "origin": {
+    "cite": "Seike and Yamauchi 2023",
+    "url": "https://doi.org/10.1007/978-3-031-44274-2_24",
+    "title": "Separation of Unconscious Colored Robots"
+   },
+   "derived_from": null,
+   "settings": 2,
+   "open": 0,
+   "references": 3,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/separation/"
+  },
+  {
+   "id": "subgraph-counting-agents",
+   "name": "Triangle and butterfly counting by agents",
+   "model": "mobile-agents-on-graphs",
+   "summary": "$n$ agents in an anonymous graph must count small subgraphs (triangles; butterflies in bipartite graphs) at every node.",
+   "year": 2024,
+   "origin": {
+    "cite": "Chand et al. 2026",
+    "url": "https://doi.org/10.1109/TON.2026.3734259",
+    "title": "Agent-Based Triangle Counting: Unlocking Truss Decomposition, Triangle Centrality, and Local Clustering Coefficient"
+   },
+   "derived_from": null,
+   "settings": 2,
+   "open": 0,
+   "references": 6,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/subgraph-counting-agents/"
+  },
+  {
+   "id": "mst-agents",
+   "name": "Minimum spanning tree by agents",
+   "model": "mobile-agents-on-graphs",
+   "summary": "$n$ agents in an anonymous weighted graph must build a minimum spanning tree.",
+   "year": 2024,
+   "origin": {
+    "cite": "Kshemkalyani et al. 2024",
+    "url": "https://doi.org/10.4230/LIPIcs.DISC.2024.50",
+    "title": "Brief Announcement: Agent-Based Leader Election, MST, and Beyond"
+   },
+   "derived_from": null,
+   "settings": 2,
+   "open": 1,
+   "references": 8,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/mst-agents/"
+  },
+  {
+   "id": "bfs-agents",
+   "name": "BFS tree by agents",
+   "model": "mobile-agents-on-graphs",
+   "summary": "$n$ agents in an anonymous graph must build a breadth-first spanning tree, without being told the root.",
+   "year": 2025,
+   "origin": {
+    "cite": "Chand et al. 2025",
+    "url": "https://doi.org/10.1007/978-3-032-11127-2_11",
+    "title": "Computing Tree Structures in Anonymous Graphs via Mobile Agents"
+   },
+   "derived_from": null,
+   "settings": 1,
+   "open": 0,
+   "references": 5,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/bfs-agents/"
+  },
+  {
+   "id": "leader-election-amoebots",
+   "name": "Leader election in programmable matter",
+   "model": "programmable-matter",
+   "summary": "Anonymous constant-memory particles must elect exactly one leader, which most shape-formation algorithms need first.",
+   "year": 2015,
+   "origin": {
+    "cite": "Derakhshandeh et al. 2015",
+    "url": "https://doi.org/10.1007/978-3-319-21999-8_8",
+    "title": "Leader Election and Shape Formation with Self-organizing Programmable Matter"
+   },
+   "derived_from": null,
+   "settings": 14,
+   "open": 9,
+   "references": 17,
+   "simulations": 2,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/leader-election-amoebots/"
+  },
+  {
+   "id": "shape-formation-amoebots",
+   "name": "Shape formation in programmable matter",
+   "model": "programmable-matter",
+   "summary": "Particles must rearrange into a target shape (a line, a triangle, any shape built from triangles).",
+   "year": 2015,
+   "origin": {
+    "cite": "Derakhshandeh et al. 2015",
+    "url": "https://doi.org/10.1007/978-3-319-21999-8_8",
+    "title": "Leader Election and Shape Formation with Self-organizing Programmable Matter"
+   },
+   "derived_from": null,
+   "settings": 4,
+   "open": 3,
+   "references": 18,
+   "simulations": 2,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/shape-formation-amoebots/"
+  },
+  {
+   "id": "coating-amoebots",
+   "name": "Coating",
+   "model": "programmable-matter",
+   "summary": "Particles must cover a fixed object as uniformly as possible: in layers, each filled before the next.",
+   "year": 2014,
+   "origin": {
+    "cite": "Derakhshandeh et al. 2017",
+    "url": "https://doi.org/10.1016/j.tcs.2016.02.039",
+    "title": "Universal coating for programmable matter"
+   },
+   "derived_from": null,
+   "settings": 2,
+   "open": 2,
+   "references": 4,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/coating-amoebots/"
+  },
+  {
+   "id": "compression-amoebots",
+   "name": "Compression",
+   "model": "programmable-matter",
+   "summary": "Particles following a local stochastic rule must gather into a configuration with small perimeter.",
+   "year": 2016,
+   "origin": {
+    "cite": "Cannon et al. 2016",
+    "url": "https://doi.org/10.1145/2933057.2933107",
+    "title": "A Markov Chain Algorithm for Compression in Self-Organizing Particle Systems"
+   },
+   "derived_from": null,
+   "settings": 1,
+   "open": 1,
+   "references": 2,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/compression-amoebots/"
+  },
+  {
+   "id": "convex-hull-amoebots",
+   "name": "Convex hull formation",
+   "model": "programmable-matter",
+   "summary": "Particles must enclose an object in its convex hull, sensing only locally.",
+   "year": 2018,
+   "origin": {
+    "cite": "Daymude et al. 2020",
+    "url": "https://doi.org/10.1145/3369740.3372916",
+    "title": "Convex Hull Formation for Programmable Matter"
+   },
+   "derived_from": null,
+   "settings": 1,
+   "open": 0,
+   "references": 1,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/convex-hull-amoebots/"
+  },
+  {
+   "id": "patrolling",
+   "name": "Patrolling",
+   "model": "search-in-geometric-domains",
+   "summary": "Robots move forever so that no point of a fence (a segment, a circle, or the edges of a graph) stays unvisited for long.",
+   "year": 2011,
+   "origin": {
+    "cite": "Czyzowicz et al. 2011",
+    "url": "https://doi.org/10.1007/978-3-642-23719-5_59",
+    "title": "Boundary Patrolling by Mobile Agents with Distinct Maximal Speeds"
+   },
+   "derived_from": null,
+   "settings": 4,
+   "open": 6,
+   "references": 15,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/patrolling/"
+  },
+  {
+   "id": "decontamination",
+   "name": "Network decontamination",
+   "model": "mobile-agents-on-graphs",
+   "summary": "A team of agents must clean a contaminated network, or equivalently capture an invisible, arbitrarily fast intruder, using as few agents as possible.",
+   "year": 2002,
+   "origin": {
+    "cite": "Barrière et al. 2002",
+    "url": "https://doi.org/10.1145/564870.564906",
+    "title": "Capture of an intruder by mobile agents"
+   },
+   "derived_from": null,
+   "settings": 4,
+   "open": 1,
+   "references": 12,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/decontamination/"
+  },
+  {
+   "id": "oblivious-exploration",
+   "name": "Exploration by oblivious robots",
+   "model": "mobile-agents-on-graphs",
+   "summary": "Oblivious Look–Compute–Move robots that see all robots must visit every node of a ring or grid and stop, or keep visiting every node forever without two robots ever meeting; how many robots are needed?",
+   "year": 2007,
+   "origin": {
+    "cite": "Flocchini et al. 2013",
+    "url": "https://doi.org/10.1007/s00453-011-9611-5",
+    "title": "Computing Without Communicating: Ring Exploration by Asynchronous Oblivious Robots"
+   },
+   "derived_from": {
+    "id": "exploration",
+    "name": "Graph exploration by a single agent"
+   },
+   "settings": 5,
+   "open": 8,
+   "references": 19,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/oblivious-exploration/"
+  },
+  {
+   "id": "exploration-luminous",
+   "name": "Exploration by luminous robots",
+   "model": "mobile-agents-on-graphs",
+   "summary": "Myopic Look–Compute–Move robots with a light of a few colours must visit every node of a ring, grid, torus or infinite grid, and stop or keep visiting; how many robots and colours are needed?",
+   "year": 2018,
+   "origin": {
+    "cite": "Ooshita and Tixeuil 2022",
+    "url": "https://doi.org/10.1016/j.ic.2021.104702",
+    "title": "Ring exploration with myopic luminous robots"
+   },
+   "derived_from": {
+    "id": "oblivious-exploration",
+    "name": "Exploration by oblivious robots"
+   },
+   "settings": 38,
+   "open": 20,
+   "references": 32,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/exploration-luminous/"
+  },
+  {
+   "id": "exploration-recolourable",
+   "name": "Exploration of recolourable graphs",
+   "model": "mobile-agents-on-graphs",
+   "summary": "A single agent with little or no memory must visit every node of an anonymous graph whose nodes carry colours it can read and rewrite; how many colours are needed, and how much does it help to recolour, to see neighbours or to have port numbers?",
+   "year": 2023,
+   "origin": {
+    "cite": "Böckenhauer et al. 2023",
+    "url": "https://doi.org/10.1007/978-3-031-32733-9_11",
+    "title": "Zero-Memory Graph Exploration with Unknown Inports"
+   },
+   "derived_from": {
+    "id": "exploration",
+    "name": "Graph exploration by a single agent"
+   },
+   "settings": 10,
+   "open": 12,
+   "references": 29,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/exploration-recolourable/"
+  },
+  {
+   "id": "flocking",
+   "name": "Flocking",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots must move together as a group, following a leader while roughly keeping a formation.",
+   "year": 2004,
+   "origin": {
+    "cite": "Gervasi and Prencipe 2004",
+    "url": "https://doi.org/10.1016/j.dam.2003.11.010",
+    "title": "Coordination without communication: the case of the flocking problem"
+   },
+   "derived_from": null,
+   "settings": 1,
+   "open": 0,
+   "references": 1,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/flocking/"
+  },
+  {
+   "id": "ring-deployment",
+   "name": "Uniform deployment on a ring",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots on a circle must spread out to equal spacing.",
+   "year": 2006,
+   "origin": {
+    "cite": "Flocchini et al. 2008",
+    "url": "https://doi.org/10.1016/j.tcs.2008.03.006",
+    "title": "Self-deployment of mobile sensors on a ring"
+   },
+   "derived_from": null,
+   "settings": 1,
+   "open": 1,
+   "references": 3,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/ring-deployment/"
+  },
+  {
+   "id": "chauffeuring",
+   "name": "Chauffeuring a crashed robot",
+   "model": "search-in-geometric-domains",
+   "summary": "An active robot must find a crashed robot inside a disk and carry it, at reduced speed, to one of $e$ exits on the boundary.",
+   "year": 2019,
+   "origin": {
+    "cite": "Pattanayak et al. 2019",
+    "url": "https://doi.org/10.1007/978-3-030-34405-4_10",
+    "title": "Chauffeuring a Crashed Robot from a Disk"
+   },
+   "derived_from": {
+    "id": "evacuation",
+    "name": "Evacuation"
+   },
+   "settings": 3,
+   "open": 0,
+   "references": 3,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/chauffeuring/"
+  },
+  {
+   "id": "segment-search",
+   "name": "Search with segment visibility",
+   "model": "search-in-geometric-domains",
+   "summary": "Robots search the plane for a point that they see when it lies on the segment joining two of them.",
+   "year": 2026,
+   "origin": {
+    "cite": "Kranakis 2026",
+    "url": "https://arxiv.org/abs/2611.03161",
+    "title": "Searching the Plane in the Segment Visibility Model"
+   },
+   "derived_from": null,
+   "settings": 5,
+   "open": 4,
+   "references": 6,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/segment-search/"
+  },
+  {
+   "id": "partitioning-plane",
+   "name": "Partitioning",
+   "model": "mobile-robots-in-the-plane",
+   "summary": "Robots must partition themselves into $k$ groups of exactly $n/k$ robots each, each group at its own point.",
+   "year": 2021,
+   "origin": {
+    "cite": "Bhagat et al. 2021",
+    "url": "https://doi.org/10.3390/a14020062",
+    "title": "k-Circle Formation and k-epf by Asynchronous Robots"
+   },
+   "derived_from": {
+    "id": "pattern-formation",
+    "name": "Pattern formation"
+   },
+   "settings": 1,
+   "open": 1,
+   "references": 5,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/partitioning-plane/"
+  },
+  {
+   "id": "scattering-amoebots",
+   "name": "Scattering of particles",
+   "model": "programmable-matter",
+   "summary": "Particles must reach a configuration in which no two particles occupy neighbouring nodes.",
+   "year": 2023,
+   "origin": {
+    "cite": "Navarra et al. 2025",
+    "url": "https://doi.org/10.1016/j.jpdc.2025.105129",
+    "title": "Line formation and scattering in silent programmable matter"
+   },
+   "derived_from": null,
+   "settings": 2,
+   "open": 3,
+   "references": 1,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/scattering-amoebots/"
+  },
+  {
+   "id": "black-hole-search-amoebots",
+   "name": "Black hole search by particles",
+   "model": "programmable-matter",
+   "summary": "Particles in a convex area of the triangular lattice must find the black hole, a node that destroys every particle that moves onto it, exactly or up to a small candidate set, while at least one particle survives.",
+   "year": 2026,
+   "origin": {
+    "cite": "Luna et al. 2026",
+    "url": "https://arxiv.org/abs/2611.12170",
+    "title": "Optimal Proximity Black Hole Search with Programmable Matter"
+   },
+   "derived_from": null,
+   "settings": 2,
+   "open": 3,
+   "references": 7,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/black-hole-search-amoebots/"
+  },
+  {
+   "id": "separation-amoebots",
+   "name": "Separation of coloured particles",
+   "model": "programmable-matter",
+   "summary": "Particles of two colours, following a local stochastic rule, must cluster by colour (or mix).",
+   "year": 2018,
+   "origin": {
+    "cite": "Cannon et al. 2019",
+    "url": "https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2019.54",
+    "title": "A Local Stochastic Algorithm for Separation in Heterogeneous Self-Organizing Particle Systems"
+   },
+   "derived_from": {
+    "id": "compression-amoebots",
+    "name": "Compression"
+   },
+   "settings": 1,
+   "open": 1,
+   "references": 2,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/separation-amoebots/"
+  },
+  {
+   "id": "alignment-amoebots",
+   "name": "Alignment",
+   "model": "programmable-matter",
+   "summary": "Oriented particles, following a local stochastic rule, must align their orientations.",
+   "year": 2022,
+   "origin": {
+    "cite": "Kedia et al. 2022",
+    "url": "https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2022.14",
+    "title": "Local Stochastic Algorithms for Alignment in Self-Organizing Particle Systems"
+   },
+   "derived_from": {
+    "id": "compression-amoebots",
+    "name": "Compression"
+   },
+   "settings": 1,
+   "open": 0,
+   "references": 1,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/alignment-amoebots/"
+  },
+  {
+   "id": "bridging-amoebots",
+   "name": "Bridging",
+   "model": "programmable-matter",
+   "summary": "Particles moving between two sites must build a bridge across a gap that balances path length against bridge cost.",
+   "year": 2017,
+   "origin": {
+    "cite": "Arroyo et al. 2018",
+    "url": "https://doi.org/10.1007/s11047-018-9714-x",
+    "title": "A stochastic approach to shortcut bridging in programmable matter"
+   },
+   "derived_from": {
+    "id": "compression-amoebots",
+    "name": "Compression"
+   },
+   "settings": 1,
+   "open": 0,
+   "references": 2,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/bridging-amoebots/"
+  },
+  {
+   "id": "energy-distribution-amoebots",
+   "name": "Energy distribution",
+   "model": "programmable-matter",
+   "summary": "Only some particles reach the energy source; particles must share energy so that every action is paid for.",
+   "year": 2020,
+   "origin": {
+    "cite": "Daymude et al. 2021",
+    "url": "https://doi.org/10.1145/3427796.3427835",
+    "title": "Bio-Inspired Energy Distribution for Programmable Matter"
+   },
+   "derived_from": null,
+   "settings": 1,
+   "open": 0,
+   "references": 2,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/energy-distribution-amoebots/"
+  },
+  {
+   "id": "hybrid-shape-formation",
+   "name": "Shape formation by hybrid programmable matter",
+   "model": "programmable-matter",
+   "summary": "One finite-automaton agent rearranges passive tiles into a target shape.",
+   "year": 2017,
+   "origin": {
+    "cite": "Gmyr et al. 2020",
+    "url": "https://doi.org/10.1007/s11047-019-09774-2",
+    "title": "Forming tile shapes with simple robots"
+   },
+   "derived_from": null,
+   "settings": 2,
+   "open": 0,
+   "references": 8,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/hybrid-shape-formation/"
+  },
+  {
+   "id": "hybrid-maintenance",
+   "name": "Dynamic structure maintenance by hybrid programmable matter",
+   "model": "programmable-matter",
+   "summary": "Agents that carry passive tiles keep the working tiles connected and in shape (a line or a tree) forever, while any tile may fail at any time.",
+   "year": 2022,
+   "origin": {
+    "cite": "Nokhanji et al. 2023",
+    "url": "https://doi.org/10.15803/ijnc.13.1_18",
+    "title": "Dynamic Line Maintenance by Hybrid Programmable Matter"
+   },
+   "derived_from": null,
+   "settings": 4,
+   "open": 5,
+   "references": 4,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/hybrid-maintenance/"
+  },
+  {
+   "id": "centralised-transformations",
+   "name": "Centralised transformations of modular robots",
+   "model": "programmable-matter",
+   "summary": "A centralised algorithm must transform one connected shape of $n$ modules on the square grid into another using local moves.",
+   "year": 2017,
+   "origin": {
+    "cite": "Michail et al. 2019",
+    "url": "https://doi.org/10.1016/j.jcss.2018.12.001",
+    "title": "On the transformation capability of feasible mechanisms for programmable matter"
+   },
+   "derived_from": null,
+   "settings": 2,
+   "open": 3,
+   "references": 15,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/centralised-transformations/"
+  },
+  {
+   "id": "online-exploration",
+   "name": "Online exploration of weighted graphs",
+   "model": "mobile-agents-on-graphs",
+   "summary": "One agent must visit every node of an unknown weighted graph and return to its start node, learning the edges at each node only when it gets there; how close to a shortest tour can its cost be?",
+   "year": 1993,
+   "origin": {
+    "cite": "Kalyanasundaram and Pruhs 1994",
+    "url": "https://doi.org/10.1016/0304-3975(94)90155-4",
+    "title": "Constructing competitive tours from local information"
+   },
+   "derived_from": {
+    "id": "exploration",
+    "name": "Graph exploration by a single agent"
+   },
+   "settings": 7,
+   "open": 8,
+   "references": 15,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/online-exploration/"
+  },
+  {
+   "id": "gathering-oblivious-graphs",
+   "name": "Gathering by oblivious robots on graphs",
+   "model": "mobile-agents-on-graphs",
+   "summary": "Oblivious Look–Compute–Move robots must all reach one node of a graph and stay there; which starts can be gathered depends on the symmetries of the graph, on multiplicity detection and on the scheduler.",
+   "year": 2006,
+   "origin": {
+    "cite": "Klasing et al. 2008",
+    "url": "https://doi.org/10.1016/j.tcs.2007.09.032",
+    "title": "Gathering asynchronous oblivious mobile robots in a ring"
+   },
+   "derived_from": {
+    "id": "gathering-graphs",
+    "name": "Gathering in graphs"
+   },
+   "settings": 12,
+   "open": 5,
+   "references": 27,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/gathering-oblivious-graphs/"
+  },
+  {
+   "id": "broadcast-agents",
+   "name": "Broadcast by agents in dynamic graphs",
+   "model": "mobile-agents-on-graphs",
+   "summary": "One agent holds a message; an adversary changes the graph every round, keeping it connected. How many agents are needed so that the message always reaches every agent?",
+   "year": 2020,
+   "origin": {
+    "cite": "Das et al. 2026",
+    "url": "https://doi.org/10.1016/j.dam.2025.08.031",
+    "title": "On the Broadcast problem for mobile agents in dynamic networks"
+   },
+   "derived_from": null,
+   "settings": 7,
+   "open": 5,
+   "references": 3,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/broadcast-agents/"
+  },
+  {
+   "id": "moving-target-search",
+   "name": "Search for a moving target",
+   "model": "search-in-geometric-domains",
+   "summary": "A target starts at unknown distance $d$ from the origin of a line (or of $m$ rays) and moves at constant speed $u$; how fast can robots capture it, depending on what they know about $d$ and $u$?",
+   "year": 2003,
+   "origin": {
+    "cite": "Alpern and Gal 2003",
+    "url": "https://doi.org/10.1007/b100809",
+    "title": "The Theory of Search Games and Rendezvous"
+   },
+   "derived_from": {
+    "id": "linear-search",
+    "name": "Linear search (cow path)"
+   },
+   "settings": 28,
+   "open": 6,
+   "references": 10,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/moving-target-search/"
+  },
+  {
+   "id": "collision-free-exploration",
+   "name": "Collision-free exploration",
+   "model": "mobile-agents-on-graphs",
+   "summary": "Agents start at distinct nodes of a graph and must explore it so that no two agents are ever at the same node; how long does it take, and what must the agents sense of each other?",
+   "year": 2012,
+   "origin": {
+    "cite": "Czyzowicz et al. 2017",
+    "url": "https://doi.org/10.1016/j.jcss.2016.11.008",
+    "title": "Collision-free network exploration"
+   },
+   "derived_from": {
+    "id": "exploration",
+    "name": "Graph exploration by a single agent"
+   },
+   "settings": 10,
+   "open": 5,
+   "references": 4,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/collision-free-exploration/"
+  },
+  {
+   "id": "deciding-agents",
+   "name": "Deciding graph properties by mobile agents",
+   "model": "mobile-agents-on-graphs",
+   "summary": "Agents in an anonymous graph must decide together whether their starting configuration has a property, such as \"the graph is a tree\": which properties can they decide, with what help, and with how little memory?",
+   "year": 2010,
+   "origin": {
+    "cite": "Fraigniaud and Pelc 2017",
+    "url": "https://doi.org/10.1016/j.jpdc.2017.04.003",
+    "title": "Decidability classes for mobile agents computing"
+   },
+   "derived_from": null,
+   "settings": 7,
+   "open": 6,
+   "references": 5,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/deciding-agents/"
+  },
+  {
+   "id": "energy-delivery",
+   "name": "Delivery by energy-constrained agents",
+   "model": "mobile-agents-on-graphs",
+   "summary": "Agents with energy budgets, placed in a weighted graph, must carry a message from a source node to a target node, handing it over when they meet: when can a planner find a schedule quickly, and by how much must the budgets grow?",
+   "year": 2013,
+   "origin": {
+    "cite": "Chalopin et al. 2013",
+    "url": "https://doi.org/10.1007/978-3-642-45346-5_9",
+    "title": "Data Delivery by Energy-Constrained Mobile Agents"
+   },
+   "derived_from": null,
+   "settings": 5,
+   "open": 6,
+   "references": 11,
+   "simulations": 0,
+   "url": "https://debasishpattanayak.com/mobility-matters/problem/energy-delivery/"
+  }
+ ],
+ "priorities": [
+  {
+   "title": "Collective exploration of trees",
+   "question": "Is the competitive ratio of collective tree exploration $O(\\log k)$? In its sharpest form: can $n$ agents explore an anonymous tree of height $D$ in $O(D^2)$ rounds with local communication, and is $\\Omega(D^2)$ necessary for every $D$ (<a href=\"https://doi.org/10.1016/j.tcs.2018.03.006\" target=\"_blank\" rel=\"noopener noreferrer\">Disser et al. 2020</a>)? The best peer-reviewed bounds are $\\Omega(\\log k/\\log\\log k)$ (<a href=\"https://doi.org/10.1016/j.tcs.2018.03.006\" target=\"_blank\" rel=\"noopener noreferrer\">Disser et al. 2020</a>) against $O(\\sqrt k)$ (<a href=\"https://doi.org/10.4230/LIPIcs.ITCS.2024.35\" target=\"_blank\" rel=\"noopener noreferrer\">Cosson and Massoulié 2024</a>).<br><br><b>Recent preprint.</b> Cosson and Massoulié give an $O(\\log^2 k)$-competitive algorithm (<a href=\"https://arxiv.org/abs/2609.26789\" target=\"_blank\" rel=\"noopener noreferrer\">Cosson and Massoulié 2026</a>), which would leave a gap of about a factor $\\log k\\log\\log k$.",
+   "why": "Dispersion is derived from it: with $k = n$ every dispersion algorithm explores, and dispersion's $\\Omega(D^2)$ tree bound is borrowed from it (<a href=\"https://doi.org/10.1145/3154273.3154293\" target=\"_blank\" rel=\"noopener noreferrer\">Augustine and Moses 2018</a>). Leader election, independent and dominating sets, spanning and BFS trees by agents all start by dispersing, so their running times inherit any change. Black hole search and dynamic exploration are team exploration under faults.",
+   "problems": [
+    "collaborative-exploration",
+    "dispersion"
+   ]
+  },
+  {
+   "title": "Optimal-time rendezvous of labelled agents",
+   "question": "Find an optimal-time rendezvous algorithm for two labelled agents in arbitrary graphs. The best peer-reviewed bounds are $\\tilde O(n^5\\log\\lambda)$ (<a href=\"https://doi.org/10.1145/2601068\" target=\"_blank\" rel=\"noopener noreferrer\">Ta-Shma and Zwick 2014</a>) against $\\Omega(n^2+\\log\\lambda)$ (<a href=\"https://doi.org/10.1007/s00453-006-0074-2\" target=\"_blank\" rel=\"noopener noreferrer\">Dessmark et al. 2006</a>); the gap has been open since 2006 (<a href=\"https://doi.org/10.1007/978-3-030-11072-7_17\" target=\"_blank\" rel=\"noopener noreferrer\">Pelc 2019</a>).<br><br><b>Recent preprint.</b> Pattanayak narrows the range to $\\Omega(n^4 + n^2\\log\\lambda/\\log n)$ against $O(n^4\\log n + n^2\\log\\lambda)$ (<a href=\"https://arxiv.org/abs/2611.37095\" target=\"_blank\" rel=\"noopener noreferrer\">Pattanayak 2026</a>) (up to a factor $O(\\log n)$ for even $n$ and $n$ divisible by 3, using entry-port feedback and exhaustive local search). Still open: the $\\log n$ factor, polynomial-time local computation, and algorithms without entry-port feedback.",
+   "why": "Rendezvous is the two-agent core of gathering in graphs, and its algorithms rest on the same universal exploration sequences as treasure hunt; a tight bound would sharpen gathering, treasure hunt and leader election by agents.",
+   "problems": [
+    "rendezvous"
+   ]
+  },
+  {
+   "title": "How much memory exploration needs",
+   "question": "Can an agent explore a tree and stop with asymptotically less memory than exploration with return? The bounds are $\\Omega(\\log\\log\\log n)$ (<a href=\"https://doi.org/10.1016/j.jalgor.2003.10.002\" target=\"_blank\" rel=\"noopener noreferrer\">Diks et al. 2004</a>) against $O(\\log n)$ (<a href=\"https://doi.org/10.1145/1921659.1921663\" target=\"_blank\" rel=\"noopener noreferrer\">Ambühl et al. 2011</a>). More broadly: what is the time of memory-optimal exploration?",
+   "why": "Memory lower bounds for agent problems, dispersion among them, come from exploration arguments; exploration is also the oldest question in the area.",
+   "problems": [
+    "exploration"
+   ]
+  },
+  {
+   "title": "Dispersion with optimal memory and termination",
+   "question": "Can $k$ agents disperse in $O(k)$ rounds with $O(\\log k)$ bits, independent of $\\Delta$, and terminate without knowing $k$, $m$ or $\\Delta$? The best algorithm uses $O(\\log(k+\\Delta))$ bits (<a href=\"https://doi.org/10.1145/3694906.3743317\" target=\"_blank\" rel=\"noopener noreferrer\">Kshemkalyani et al. 2025</a>); the lower bound is $\\Omega(\\log k)$ (<a href=\"https://doi.org/10.1145/3154273.3154293\" target=\"_blank\" rel=\"noopener noreferrer\">Augustine and Moses 2018</a>).",
+   "why": "Dispersion is the first step of most agent algorithms and has the most open questions in the atlas; a $\\log\\Delta$ memory lower bound, or its removal, would settle a question shared by all of them.",
+   "problems": [
+    "dispersion"
+   ]
+  },
+  {
+   "title": "The asynchronous landscape of robots in the plane",
+   "question": "Can robots with internal lights meet in ASYNC (<a href=\"https://doi.org/10.1016/j.tcs.2016.01.025\" target=\"_blank\" rel=\"noopener noreferrer\">Flocchini et al. 2016</a>) (<a href=\"https://arxiv.org/abs/2610.09713\" target=\"_blank\" rel=\"noopener noreferrer\">Wada et al. 2026</a>)? Can oblivious robots scatter in ASYNC (<a href=\"https://doi.org/10.1007/978-3-319-49259-9_7\" target=\"_blank\" rel=\"noopener noreferrer\">Bramas and Tixeuil 2016</a>)? Is point convergence with limited visibility solvable in ASYNC without measurement errors (<a href=\"https://doi.org/10.1007/s00446-024-00463-7\" target=\"_blank\" rel=\"noopener noreferrer\">Kirkpatrick et al. 2024</a>)?",
+   "why": "These questions decide where models separate under asynchrony (see the model grid on the plane model page); their answers carry over to every plane problem, and the first would settle five separations that rest on an unproved claim (<a href=\"https://doi.org/10.4230/LIPIcs.OPODIS.2023.28\" target=\"_blank\" rel=\"noopener noreferrer\">Flocchini et al. 2023</a>).",
+   "problems": [
+    "gathering",
+    "scattering",
+    "convergence"
+   ]
+  },
+  {
+   "title": "The time of arbitrary pattern formation",
+   "question": "Bound the number of epochs an arbitrary pattern formation algorithm needs in ASYNC; only solvability is known (<a href=\"https://doi.org/10.1007/s00446-018-0325-7\" target=\"_blank\" rel=\"noopener noreferrer\">Cicerone et al. 2019</a>).",
+   "why": "Pattern formation has the largest family of special cases in the atlas (circle and uniform circle formation, mutual visibility, $k$-grouping, partitioning and more), and a time bound would carry over to them.",
+   "problems": [
+    "pattern-formation"
+   ]
+  },
+  {
+   "title": "How many faults can be tolerated",
+   "question": "\"The maximum number of faults under which a solution is still feasible, for gathering and other tasks, has yet to be established\" (<a href=\"https://doi.org/10.1137/050645221\" target=\"_blank\" rel=\"noopener noreferrer\">Agmon and Peleg 2006</a>), in particular in ASYNC; and polynomial-time Byzantine gathering in graphs with $f$ Byzantine agents and teams of close to $f+1$ good agents (<a href=\"https://doi.org/10.1007/s00446-016-0276-9\" target=\"_blank\" rel=\"noopener noreferrer\">Bouchard et al. 2016</a>).",
+   "why": "Fault thresholds recur across gathering, black hole search, dispersion, evacuation and search; the arguments that bound one usually transfer.",
+   "problems": [
+    "gathering",
+    "gathering-graphs"
+   ]
+  },
+  {
+   "title": "Leader election in programmable matter",
+   "question": "Deterministic leader election without chirality in linear time (the best is $O(L_{out}n^2)$ (<a href=\"https://doi.org/10.4230/LIPIcs.ICALP.2019.140\" target=\"_blank\" rel=\"noopener noreferrer\">Emek et al. 2019</a>)), and in $O(L_{out}+D)$ rounds under weaker schedulers and without disconnection (<a href=\"https://doi.org/10.1145/3465084.3467900\" target=\"_blank\" rel=\"noopener noreferrer\">Dufoulon et al. 2021</a>).",
+   "why": "Shape formation, coating and convex hull formation start by electing a leader, so their deterministic bounds depend on it.",
+   "problems": [
+    "leader-election-amoebots"
+   ]
+  },
+  {
+   "title": "Exact constants for evacuating a disk",
+   "question": "Close the gap for two face-to-face robots: $3+\\pi/6+\\sqrt3 \\approx 5.255$ (<a href=\"https://doi.org/10.23638/DMTCS-22-4-4\" target=\"_blank\" rel=\"noopener noreferrer\">Czyzowicz et al. 2020</a>) against $\\approx 5.6234$ (<a href=\"https://doi.org/10.1007/978-3-030-24922-9_14\" target=\"_blank\" rel=\"noopener noreferrer\">Disser and Schmitt 2019</a>).",
+   "why": "The question is old and well studied; its techniques shape the whole search family, though its reach stays inside it.",
+   "problems": [
+    "evacuation"
+   ]
+  },
+  {
+   "title": "Compression and its mixing time",
+   "question": "What happens for $2.17 \\le \\lambda \\le 2+\\sqrt2$, and how fast does the chain compress (<a href=\"https://doi.org/10.1145/2933057.2933107\" target=\"_blank\" rel=\"noopener noreferrer\">Cannon et al. 2016</a>)?",
+   "why": "Separation, alignment and bridging generalise compression, so an answer, and especially a mixing-time technique, would transfer to all three.",
+   "problems": [
+    "compression-amoebots"
+   ]
+  }
+ ],
+ "overviews": [
+  {
+   "id": "why-move-to-compute",
+   "title": "Why compute by moving",
+   "summary": "The atlas collects four models that grew out of four different wishes: software that travels through a network, swarms of robots that are as weak as possible, searchers that must find something at an unknown place, and matter that reshapes itself. They share an adversary, locality and symmetry; they differ in what they count.",
+   "problems": [
+    "exploration",
+    "collaborative-exploration",
+    "dispersion",
+    "rendezvous",
+    "black-hole-search",
+    "gathering",
+    "pattern-formation",
+    "convergence",
+    "linear-search",
+    "evacuation",
+    "leader-election-amoebots",
+    "shape-formation-amoebots"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/overview/why-move-to-compute/"
+  },
+  {
+   "id": "symmetry-breaking",
+   "title": "Symmetry is the adversary",
+   "summary": "Identical agents running the same deterministic program can be kept in lockstep forever. Across graphs, the plane and programmable matter, the papers break this symmetry with identifiers, with randomness, with asymmetric starts, or with the scheduler, and leader election keeps reappearing as the common core.",
+   "problems": [
+    "rendezvous",
+    "gathering-graphs",
+    "gathering",
+    "scattering",
+    "dispersion",
+    "leader-election-plane",
+    "pattern-formation",
+    "universal-pattern-formation",
+    "leader-election-amoebots",
+    "leader-election-agents"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/overview/symmetry-breaking/"
+  },
+  {
+   "id": "finding-your-way",
+   "title": "Finding your way",
+   "summary": "A single agent in an anonymous graph: how much memory it needs, what a pebble, an advice string or knowledge of n buys, why stopping is harder than exploring, and how treasure hunt asks for exploration only as far as the target. Each line of papers, in its own words, on why the question matters.",
+   "problems": [
+    "exploration",
+    "treasure-hunt",
+    "rendezvous",
+    "collaborative-exploration"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/overview/finding-your-way/"
+  },
+  {
+   "id": "exploration-to-dispersion",
+   "title": "From exploration to dispersion, and beyond",
+   "summary": "How collaborative exploration asks how much a team speeds up a search, how dispersion arose as the case k = n under weaker assumptions, what dispersion gives back to exploration, and why dispersing first has become the standard opening move for computing graph structures with agents.",
+   "problems": [
+    "exploration",
+    "collaborative-exploration",
+    "dispersion",
+    "leader-election-agents",
+    "mis-agents",
+    "mds-agents",
+    "mst-agents",
+    "bfs-agents",
+    "subgraph-counting-agents"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/overview/exploration-to-dispersion/"
+  },
+  {
+   "id": "gathering-across-models",
+   "title": "Meeting at one place",
+   "summary": "Rendezvous and gathering on graphs, gathering and convergence in the plane, and evacuation through an unknown exit all ask entities to end at one point. The papers give the same reasons for meeting, but each model makes a different part of it hard: symmetry and exploration on graphs, capability in the plane, information in continuous search.",
+   "problems": [
+    "rendezvous",
+    "gathering-graphs",
+    "treasure-hunt",
+    "gathering",
+    "convergence",
+    "near-gathering",
+    "evacuation",
+    "linear-search"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/overview/gathering-across-models/"
+  },
+  {
+   "id": "weak-robots",
+   "title": "Weak robots in the plane",
+   "summary": "Why the theory of robots in the plane starts from oblivious, anonymous, disoriented points; how formation problems became its testbed and the scheduler its adversary; and how a light with a few colours turned into memory, communication and a measure.",
+   "problems": [
+    "gathering",
+    "pattern-formation",
+    "leader-election-plane",
+    "circle-formation",
+    "uniform-circle-formation",
+    "mutual-visibility",
+    "pattern-sequences",
+    "universal-pattern-formation"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/overview/weak-robots/"
+  },
+  {
+   "id": "robots-to-particles",
+   "title": "From robots to particles",
+   "summary": "Programmable matter re-asks the questions of robots in the plane on a lattice, with particles that touch, remember a little and stay connected; SILBOT takes memory and messages away again, and the stochastic approach replaces algorithms by a biased local rule.",
+   "problems": [
+    "shape-formation-amoebots",
+    "leader-election-amoebots",
+    "coating-amoebots",
+    "scattering-amoebots",
+    "compression-amoebots",
+    "separation-amoebots",
+    "alignment-amoebots",
+    "bridging-amoebots",
+    "pattern-formation",
+    "leader-election-plane"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/overview/robots-to-particles/"
+  },
+  {
+   "id": "search-to-evacuation",
+   "title": "From the cow path to evacuation",
+   "summary": "The line of work from Bellman's and Beck's linear search problem to group search with faulty robots, evacuation of disks and polygons, priority evacuation, and patrolling by robots with distinct speeds.",
+   "problems": [
+    "linear-search",
+    "evacuation",
+    "patrolling"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/overview/search-to-evacuation/"
+  },
+  {
+   "id": "faults-across-models",
+   "title": "When agents fail",
+   "summary": "A node that destroys visitors, a robot that stops, an agent that lies, a searcher that misses the target: the papers motivate each fault by the hardware or the network, and each kind of fault changes a different measure, from team size to feasibility to an exact constant.",
+   "problems": [
+    "black-hole-search",
+    "gathering-graphs",
+    "gathering",
+    "dispersion",
+    "mutual-visibility",
+    "linear-search",
+    "evacuation"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/overview/faults-across-models/"
+  },
+  {
+   "id": "what-forces-the-bounds",
+   "title": "What forces the bounds",
+   "summary": "Every lower bound in the atlas names the resource the adversary exploits. Read side by side, a few bottlenecks (distance, symmetry, missing information, an adversary that acts) explain most tight results, and the open entries cluster where no bottleneck beyond distance is known.",
+   "problems": [
+    "dispersion",
+    "collaborative-exploration",
+    "exploration",
+    "rendezvous",
+    "treasure-hunt",
+    "black-hole-search",
+    "gathering",
+    "gathering-graphs",
+    "linear-search",
+    "evacuation",
+    "shape-formation-amoebots",
+    "leader-election-amoebots"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/overview/what-forces-the-bounds/"
+  },
+  {
+   "id": "consequential-open-problems",
+   "title": "The most consequential open problems",
+   "summary": "Ten open questions ranked by how far a solution would propagate through the atlas, with the chain of problems each one feeds.",
+   "problems": [
+    "collaborative-exploration",
+    "compression-amoebots",
+    "convergence",
+    "dispersion",
+    "evacuation",
+    "exploration",
+    "gathering",
+    "gathering-graphs",
+    "leader-election-amoebots",
+    "pattern-formation",
+    "rendezvous",
+    "scattering"
+   ],
+   "url": "https://debasishpattanayak.com/mobility-matters/overview/consequential-open-problems/"
+  }
+ ],
+ "simulators": [
+  {
+   "name": "LCM Simulator",
+   "url": "https://debasishpattanayak.com/LCMmodel/",
+   "repo": "https://github.com/drdebmath/LCMmodel",
+   "about": "A simulator of Look–Compute–Move robots in the plane that runs in the browser. Each case below starts one of its algorithms from a fixed starting configuration and seed; the run is the simulator's, not a proof."
+  },
+  {
+   "name": "CCM Simulator",
+   "url": "https://debasishpattanayak.com/CCMModel/",
+   "repo": "https://github.com/drdebmath/CCMModel",
+   "about": "A simulator of mobile agents on graphs (communicate–compute–move) that runs in the browser, with dispersion, rendezvous and leader-election algorithms. Each case below starts one algorithm on a fixed graph and seed; the run is the simulator's, not a proof."
+  },
+  {
+   "name": "Colour Exploration Workbench",
+   "url": "https://debasishpattanayak.com/MobileAutomata/workbench/",
+   "repo": "https://github.com/drdebmath/MobileAutomata",
+   "about": "A workbench for finite-state agents that explore a graph by recolouring vertices: draw a graph, write or pick a rule, and watch it run or search every adversarial execution. Each case below loads one preset; the run is the workbench's, not a proof."
+  },
+  {
+   "name": "DMA Graph Exploration",
+   "url": "https://debasishpattanayak.com/MobileAutomata/dma/",
+   "repo": "https://github.com/drdebmath/MobileAutomata",
+   "about": "A deterministic memoryless automaton with pebbles walking a port-labelled graph, in the browser. Each case below fixes a graph, a strategy and a pebble budget; the run is the simulator's, not a proof."
+  },
+  {
+   "name": "Treasure Hunt Simulator",
+   "url": "https://debasishpattanayak.com/MobileAutomata/treasure/",
+   "repo": "https://github.com/drdebmath/MobileAutomata",
+   "about": "Treasure hunt by one agent on a port-labelled graph, and geometric search on the line and the plane by agents with their own speeds, in the browser. Each case below fixes the instance; the run is the simulator's, not a proof."
+  },
+  {
+   "name": "SILBOT",
+   "url": "https://debasishpattanayak.com/SILBOT/",
+   "repo": "https://github.com/drdebmath/SILBOT",
+   "about": "A 3D programmable-matter simulator: silent particles on a hexagonal close-packed lattice fill a cavity through funnels. Each case below fixes a scenario and a seed; the run is the simulator's, not a proof."
+  },
+  {
+   "name": "SILBOT planar model",
+   "url": "https://debasishpattanayak.com/SILBOT/web/planar.html",
+   "repo": "https://github.com/drdebmath/SILBOT",
+   "about": "The planar model of programmable matter (triangular lattice, 2-hop vision, no common orientation, asynchronous Look and Act) with leader election (LESC) and hole compaction (CHLE). This page has no compact embedded mode, so it is shown whole. Each case below fixes a start shape, a scheduler and a seed; the run is the simulator's, not a proof."
+  },
+  {
+   "name": "Black Hole Search Viewer",
+   "url": "https://debasishpattanayak.com/BlackHoleSearch/",
+   "repo": "https://github.com/drdebmath/BlackHoleSearch",
+   "about": "A viewer for black hole search by mobile agents on rings and general graphs, in the browser. Each case below fixes a graph, a hole and an algorithm; the run is the simulator's, not a proof."
+  },
+  {
+   "name": "Black Hole Search: Divide on a ring",
+   "url": "https://debasishpattanayak.com/BlackHoleSearch/divide.html",
+   "repo": "https://github.com/drdebmath/BlackHoleSearch",
+   "about": "Algorithm Divide of Dobrev, Flocchini, Prencipe and Santoro: two co-located agents search an oriented ring for a black hole with cautious walks. This page has no compact embedded mode, so it is shown whole. Each case below fixes the ring size and the hole; the run is the simulator's, not a proof."
+  }
+ ],
+ "community": [
+  {
+   "name": "Moving and Computing (MAC)",
+   "url": "https://sbrinz.di.unipi.it/MAC/MovingAndComputing/index.html"
+  }
+ ],
+ "cited": [
+  {
+   "key": "Shannon1951Maze",
+   "authors": [
+    "Claude E. Shannon"
+   ],
+   "title": "Presentation of a maze-solving machine",
+   "venue": "Transactions of the 8th Conference on Cybernetics (Macy Conference), pp. 173–180",
+   "year": 1951,
+   "url": "https://www.technologyreview.com/2019/08/21/133555/of-mice-men-and-computers/"
+  },
+  {
+   "key": "Beck1964Linear",
+   "authors": [
+    "Anatole Beck"
+   ],
+   "title": "On the linear search problem",
+   "venue": "Israel Journal of Mathematics 2(4):221–228",
+   "year": 1964,
+   "url": "https://doi.org/10.1007/BF02759737"
+  },
+  {
+   "key": "Dudek1991Robotic",
+   "authors": [
+    "G. Dudek",
+    "M. Jenkin",
+    "E. Milios",
+    "D. Wilkes"
+   ],
+   "title": "Robotic exploration as graph construction",
+   "venue": "IEEE Transactions on Robotics and Automation 7(6):859–865",
+   "year": 1991,
+   "url": "https://doi.org/10.1109/70.105395"
+  },
+  {
+   "key": "Kalyanasundaram1994Constructing",
+   "authors": [
+    "Bala Kalyanasundaram",
+    "Kirk R. Pruhs"
+   ],
+   "title": "Constructing competitive tours from local information",
+   "venue": "Theoretical Computer Science 130(1):125–138",
+   "year": 1994,
+   "url": "https://doi.org/10.1016/0304-3975(94)90155-4"
+  },
+  {
+   "key": "Suzuki1999Formation",
+   "authors": [
+    "Ichiro Suzuki",
+    "Masafumi Yamashita"
+   ],
+   "title": "Distributed anonymous mobile robots: formation of geometric patterns",
+   "venue": "SIAM Journal on Computing 28(4):1347–1363",
+   "year": 1999,
+   "url": "https://doi.org/10.1137/S009753979628292X"
+  },
+  {
+   "key": "Barriere2002Capture",
+   "authors": [
+    "Lali Barrière",
+    "Paola Flocchini",
+    "Pierre Fraigniaud",
+    "Nicola Santoro"
+   ],
+   "title": "Capture of an intruder by mobile agents",
+   "venue": "SPAA 2002, pp. 200–209",
+   "year": 2002,
+   "url": "https://doi.org/10.1145/564870.564906"
+  },
+  {
+   "key": "Defago2002Circle",
+   "authors": [
+    "Xavier Défago",
+    "Akihiko Konagaya"
+   ],
+   "title": "Circle formation for oblivious anonymous mobile robots with no common sense of orientation",
+   "venue": "POMC 2002, pp. 97–104",
+   "year": 2002,
+   "url": "https://doi.org/10.1145/584490.584509"
+  },
+  {
+   "key": "Alpern2003Theory",
+   "authors": [
+    "Steve Alpern",
+    "Shmuel Gal"
+   ],
+   "title": "The Theory of Search Games and Rendezvous",
+   "venue": "International Series in Operations Research & Management Science 55, Kluwer Academic Publishers",
+   "year": 2003,
+   "url": "https://doi.org/10.1007/b100809"
+  },
+  {
+   "key": "Diks2004Tree",
+   "authors": [
+    "Krzysztof Diks",
+    "Pierre Fraigniaud",
+    "Evangelos Kranakis",
+    "Andrzej Pelc"
+   ],
+   "title": "Tree exploration with little memory",
+   "venue": "Journal of Algorithms 51(1):38–63",
+   "year": 2004,
+   "url": "https://doi.org/10.1016/j.jalgor.2003.10.002"
+  },
+  {
+   "key": "Gervasi2004Flocking",
+   "authors": [
+    "Vincenzo Gervasi",
+    "Giuseppe Prencipe"
+   ],
+   "title": "Coordination without communication: the case of the flocking problem",
+   "venue": "Discrete Applied Mathematics 144(3):324–344",
+   "year": 2004,
+   "url": "https://doi.org/10.1016/j.dam.2003.11.010"
+  },
+  {
+   "key": "Agmon2006Fault",
+   "authors": [
+    "Noa Agmon",
+    "David Peleg"
+   ],
+   "title": "Fault-Tolerant Gathering Algorithms for Autonomous Mobile Robots",
+   "venue": "SIAM Journal on Computing 36(1):56–82",
+   "year": 2006,
+   "url": "https://doi.org/10.1137/050645221"
+  },
+  {
+   "key": "Dessmark2006Deterministic",
+   "authors": [
+    "Anders Dessmark",
+    "Pierre Fraigniaud",
+    "Dariusz R. Kowalski",
+    "Andrzej Pelc"
+   ],
+   "title": "Deterministic rendezvous in graphs",
+   "venue": "Algorithmica 46(1):69–96",
+   "year": 2006,
+   "url": "https://doi.org/10.1007/s00453-006-0074-2"
+  },
+  {
+   "key": "Fraigniaud2006Collective",
+   "authors": [
+    "Pierre Fraigniaud",
+    "Leszek Gąsieniec",
+    "Dariusz R. Kowalski",
+    "Andrzej Pelc"
+   ],
+   "title": "Collective tree exploration",
+   "venue": "Networks 48(3):166–177",
+   "year": 2006,
+   "url": "https://doi.org/10.1002/net.20127"
+  },
+  {
+   "key": "Dobrev2007Ring",
+   "authors": [
+    "Stefan Dobrev",
+    "Paola Flocchini",
+    "Giuseppe Prencipe",
+    "Nicola Santoro"
+   ],
+   "title": "Mobile Search for a Black Hole in an Anonymous Ring",
+   "venue": "Algorithmica 48(1):67–90",
+   "year": 2007,
+   "url": "https://doi.org/10.1007/s00453-006-1232-z"
+  },
+  {
+   "key": "Dieudonne2008Circle",
+   "authors": [
+    "Yoann Dieudonné",
+    "Ouiddad Labbani-Igbida",
+    "Franck Petit"
+   ],
+   "title": "Circle formation of weak mobile robots",
+   "venue": "ACM Transactions on Autonomous and Adaptive Systems 3(4), article 16",
+   "year": 2008,
+   "url": "https://doi.org/10.1145/1452001.1452006"
+  },
+  {
+   "key": "Flocchini2008Deployment",
+   "authors": [
+    "Paola Flocchini",
+    "Giuseppe Prencipe",
+    "Nicola Santoro"
+   ],
+   "title": "Self-deployment of mobile sensors on a ring",
+   "venue": "Theoretical Computer Science 402(1):67–80",
+   "year": 2008,
+   "url": "https://doi.org/10.1016/j.tcs.2008.03.006"
+  },
+  {
+   "key": "Klasing2008Ring",
+   "authors": [
+    "Ralf Klasing",
+    "Euripides Markou",
+    "Andrzej Pelc"
+   ],
+   "title": "Gathering asynchronous oblivious mobile robots in a ring",
+   "venue": "Theoretical Computer Science 390(1):27–39",
+   "year": 2008,
+   "url": "https://doi.org/10.1016/j.tcs.2007.09.032"
+  },
+  {
+   "key": "Dieudonne2009Scatter",
+   "authors": [
+    "Yoann Dieudonné",
+    "Franck Petit"
+   ],
+   "title": "Scatter of robots",
+   "venue": "Parallel Processing Letters 19(1):175–184",
+   "year": 2009,
+   "url": "https://doi.org/10.1142/S0129626409000146"
+  },
+  {
+   "key": "Efrima2009Partition",
+   "authors": [
+    "Asaf Efrima",
+    "David Peleg"
+   ],
+   "title": "Distributed algorithms for partitioning a swarm of autonomous mobile robots",
+   "venue": "Theoretical Computer Science 410(14):1355–1368",
+   "year": 2009,
+   "url": "https://doi.org/10.1016/j.tcs.2008.04.042"
+  },
+  {
+   "key": "Ambuhl2011Tree",
+   "authors": [
+    "Christoph Ambühl",
+    "Leszek Gąsieniec",
+    "Andrzej Pelc",
+    "Tomasz Radzik",
+    "Xiaohui Zhang"
+   ],
+   "title": "Tree exploration with logarithmic memory",
+   "venue": "ACM Transactions on Algorithms 7(2), article 17",
+   "year": 2011,
+   "url": "https://doi.org/10.1145/1921659.1921663"
+  },
+  {
+   "key": "Czyzowicz2011Patrolling",
+   "authors": [
+    "Jurek Czyzowicz",
+    "Leszek Gąsieniec",
+    "Adrian Kosowski",
+    "Evangelos Kranakis"
+   ],
+   "title": "Boundary Patrolling by Mobile Agents with Distinct Maximal Speeds",
+   "venue": "ESA 2011, pp. 701–712",
+   "year": 2011,
+   "url": "https://doi.org/10.1007/978-3-642-23719-5_59"
+  },
+  {
+   "key": "Chalopin2013Data",
+   "authors": [
+    "Jérémie Chalopin",
+    "Shantanu Das",
+    "Matúš Mihalák",
+    "Paolo Penna",
+    "Peter Widmayer"
+   ],
+   "title": "Data Delivery by Energy-Constrained Mobile Agents",
+   "venue": "ALGOSENSORS 2013, LNCS, pp. 111–122",
+   "year": 2013,
+   "url": "https://doi.org/10.1007/978-3-642-45346-5_9"
+  },
+  {
+   "key": "Dieudonne2013Geoleader",
+   "authors": [
+    "Yoann Dieudonné",
+    "Florence Levé",
+    "Franck Petit",
+    "Vincent Villain"
+   ],
+   "title": "Deterministic geoleader election in disoriented anonymous systems",
+   "venue": "Theoretical Computer Science 506:43–54",
+   "year": 2013,
+   "url": "https://doi.org/10.1016/j.tcs.2013.07.033"
+  },
+  {
+   "key": "Flocchini2013Ring",
+   "authors": [
+    "Paola Flocchini",
+    "David Ilcinkas",
+    "Andrzej Pelc",
+    "Nicola Santoro"
+   ],
+   "title": "Computing Without Communicating: Ring Exploration by Asynchronous Oblivious Robots",
+   "venue": "Algorithmica 65(3):562–583",
+   "year": 2013,
+   "url": "https://doi.org/10.1007/s00453-011-9611-5"
+  },
+  {
+   "key": "Czyzowicz2014Evacuating",
+   "authors": [
+    "Jurek Czyzowicz",
+    "Leszek Gąsieniec",
+    "Thomas Gorry",
+    "Evangelos Kranakis",
+    "Russell Martin",
+    "Dominik Pajak"
+   ],
+   "title": "Evacuating Robots via Unknown Exit in a Disk",
+   "venue": "DISC 2014, pp. 122–136",
+   "year": 2014,
+   "url": "https://doi.org/10.1007/978-3-662-45174-8_9"
+  },
+  {
+   "key": "Dieudonne2014Mischief",
+   "authors": [
+    "Yoann Dieudonné",
+    "Andrzej Pelc",
+    "David Peleg"
+   ],
+   "title": "Gathering Despite Mischief",
+   "venue": "ACM Transactions on Algorithms 11(1)",
+   "year": 2014,
+   "url": "https://doi.org/10.1145/2629656"
+  },
+  {
+   "key": "TaShma2014Deterministic",
+   "authors": [
+    "Amnon Ta-Shma",
+    "Uri Zwick"
+   ],
+   "title": "Deterministic rendezvous, treasure hunts, and strongly universal exploration sequences",
+   "venue": "ACM Transactions on Algorithms 10(3), article 12",
+   "year": 2014,
+   "url": "https://doi.org/10.1145/2601068"
+  },
+  {
+   "key": "Das2015Sequences",
+   "authors": [
+    "Shantanu Das",
+    "Paola Flocchini",
+    "Nicola Santoro",
+    "Masafumi Yamashita"
+   ],
+   "title": "Forming sequences of geometric patterns with oblivious mobile robots",
+   "venue": "Distributed Computing 28(2):131–145",
+   "year": 2015,
+   "url": "https://doi.org/10.1007/s00446-014-0220-9"
+  },
+  {
+   "key": "Derakhshandeh2015Leader",
+   "authors": [
+    "Zahra Derakhshandeh",
+    "Robert Gmyr",
+    "Thim Strothmann",
+    "Rida Bazzi",
+    "Andréa W. Richa",
+    "Christian Scheideler"
+   ],
+   "title": "Leader Election and Shape Formation with Self-organizing Programmable Matter",
+   "venue": "DNA 21 (2015), pp. 117–132",
+   "year": 2015,
+   "url": "https://doi.org/10.1007/978-3-319-21999-8_8"
+  },
+  {
+   "key": "Pagli2015Near",
+   "authors": [
+    "Linda Pagli",
+    "Giuseppe Prencipe",
+    "Giovanni Viglietta"
+   ],
+   "title": "Getting close without touching: near-gathering for autonomous mobile robots",
+   "venue": "Distributed Computing 28(5):333–349",
+   "year": 2015,
+   "url": "https://doi.org/10.1007/s00446-015-0248-5"
+  },
+  {
+   "key": "Bouchard2016Byzantine",
+   "authors": [
+    "Sébastien Bouchard",
+    "Yoann Dieudonné",
+    "Bertrand Ducourthial"
+   ],
+   "title": "Byzantine gathering in networks",
+   "venue": "Distributed Computing 29(6):435–457",
+   "year": 2016,
+   "url": "https://doi.org/10.1007/s00446-016-0276-9"
+  },
+  {
+   "key": "Bramas2016Probabilistic",
+   "authors": [
+    "Quentin Bramas",
+    "Sébastien Tixeuil"
+   ],
+   "title": "Probabilistic asynchronous arbitrary pattern formation",
+   "venue": "SSS 2016, pp. 88–93",
+   "year": 2016,
+   "url": "https://doi.org/10.1007/978-3-319-49259-9_7"
+  },
+  {
+   "key": "Cannon2016Compression",
+   "authors": [
+    "Sarah Cannon",
+    "Joshua J. Daymude",
+    "Dana Randall",
+    "Andréa W. Richa"
+   ],
+   "title": "A Markov Chain Algorithm for Compression in Self-Organizing Particle Systems",
+   "venue": "PODC 2016, pp. 279–288",
+   "year": 2016,
+   "url": "https://doi.org/10.1145/2933057.2933107"
+  },
+  {
+   "key": "Flocchini2016Constant",
+   "authors": [
+    "Paola Flocchini",
+    "Nicola Santoro",
+    "Giovanni Viglietta",
+    "Masafumi Yamashita"
+   ],
+   "title": "Rendezvous with constant memory",
+   "venue": "Theoretical Computer Science 621:57–72",
+   "year": 2016,
+   "url": "https://doi.org/10.1016/j.tcs.2016.01.025"
+  },
+  {
+   "key": "Czyzowicz2017Collisionfree",
+   "authors": [
+    "Jurek Czyzowicz",
+    "Dariusz Dereniowski",
+    "Leszek Gąsieniec",
+    "Ralf Klasing",
+    "Adrian Kosowski",
+    "Dominik Pająk"
+   ],
+   "title": "Collision-free network exploration",
+   "venue": "Journal of Computer and System Sciences 86:70–81",
+   "year": 2017,
+   "url": "https://doi.org/10.1016/j.jcss.2016.11.008"
+  },
+  {
+   "key": "Derakhshandeh2017Coating",
+   "authors": [
+    "Zahra Derakhshandeh",
+    "Robert Gmyr",
+    "Andréa W. Richa",
+    "Christian Scheideler",
+    "Thim Strothmann"
+   ],
+   "title": "Universal coating for programmable matter",
+   "venue": "Theoretical Computer Science 671:56–68",
+   "year": 2017,
+   "url": "https://doi.org/10.1016/j.tcs.2016.02.039"
+  },
+  {
+   "key": "DiLuna2017Mutual",
+   "authors": [
+    "Giuseppe A. Di Luna",
+    "Paola Flocchini",
+    "Sruti Gan Chaudhuri",
+    "Federico Poloni",
+    "Nicola Santoro",
+    "Giovanni Viglietta"
+   ],
+   "title": "Mutual visibility by luminous robots without collisions",
+   "venue": "Information and Computation 254:392–418",
+   "year": 2017,
+   "url": "https://doi.org/10.1016/j.ic.2016.09.005"
+  },
+  {
+   "key": "Fraigniaud2017Decidability",
+   "authors": [
+    "Pierre Fraigniaud",
+    "Andrzej Pelc"
+   ],
+   "title": "Decidability classes for mobile agents computing",
+   "venue": "Journal of Parallel and Distributed Computing 109:117–128",
+   "year": 2017,
+   "url": "https://doi.org/10.1016/j.jpdc.2017.04.003"
+  },
+  {
+   "key": "AndresArroyo2018Bridging",
+   "authors": [
+    "Marta Andrés Arroyo",
+    "Sarah Cannon",
+    "Joshua J. Daymude",
+    "Dana Randall",
+    "Andréa W. Richa"
+   ],
+   "title": "A stochastic approach to shortcut bridging in programmable matter",
+   "venue": "Natural Computing 17:723–741",
+   "year": 2018,
+   "url": "https://doi.org/10.1007/s11047-018-9714-x"
+  },
+  {
+   "key": "Augustine2018Tradeoffs",
+   "authors": [
+    "John Augustine",
+    "William K. Moses Jr."
+   ],
+   "title": "Dispersion of Mobile Robots: A Study of Memory-Time Trade-offs",
+   "venue": "ICDCN 2018",
+   "year": 2018,
+   "url": "https://doi.org/10.1145/3154273.3154293"
+  },
+  {
+   "key": "Shibata2018Uniform",
+   "authors": [
+    "Masahiro Shibata",
+    "Toshiya Mega",
+    "Fukuhito Ooshita",
+    "Hirotsugu Kakugawa",
+    "Toshimitsu Masuzawa"
+   ],
+   "title": "Uniform deployment of mobile agents in asynchronous rings",
+   "venue": "Journal of Parallel and Distributed Computing 119:92–106",
+   "year": 2018,
+   "url": "https://doi.org/10.1016/j.jpdc.2018.03.008"
+  },
+  {
+   "key": "Cannon2019Separation",
+   "authors": [
+    "Sarah Cannon",
+    "Joshua J. Daymude",
+    "Cem Gökmen",
+    "Dana Randall",
+    "Andréa W. Richa"
+   ],
+   "title": "A Local Stochastic Algorithm for Separation in Heterogeneous Self-Organizing Particle Systems",
+   "venue": "APPROX/RANDOM 2019, LIPIcs 145, 54:1–54:22",
+   "year": 2019,
+   "url": "https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2019.54"
+  },
+  {
+   "key": "Cicerone2019Asynchronous",
+   "authors": [
+    "Serafino Cicerone",
+    "Gabriele Di Stefano",
+    "Alfredo Navarra"
+   ],
+   "title": "Asynchronous arbitrary pattern formation: the effects of a rigorous approach",
+   "venue": "Distributed Computing 32(2):91–132",
+   "year": 2019,
+   "url": "https://doi.org/10.1007/s00446-018-0325-7"
+  },
+  {
+   "key": "Disser2019Second",
+   "authors": [
+    "Yann Disser",
+    "Sören Schmitt"
+   ],
+   "title": "Evacuating Two Robots from a Disk: A Second Cut",
+   "venue": "SIROCCO 2019, pp. 200–214",
+   "year": 2019,
+   "url": "https://doi.org/10.1007/978-3-030-24922-9_14"
+  },
+  {
+   "key": "Emek2019Deterministic",
+   "authors": [
+    "Yuval Emek",
+    "Shay Kutten",
+    "Ron Lavi",
+    "William K. Moses Jr."
+   ],
+   "title": "Deterministic Leader Election in Programmable Matter",
+   "venue": "ICALP 2019 (LIPIcs 132), 140",
+   "year": 2019,
+   "url": "https://doi.org/10.4230/LIPIcs.ICALP.2019.140"
+  },
+  {
+   "key": "Michail2019Transformation",
+   "authors": [
+    "Othon Michail",
+    "George Skretas",
+    "Paul G. Spirakis"
+   ],
+   "title": "On the transformation capability of feasible mechanisms for programmable matter",
+   "venue": "Journal of Computer and System Sciences 102:18–39",
+   "year": 2019,
+   "url": "https://doi.org/10.1016/j.jcss.2018.12.001"
+  },
+  {
+   "key": "Pattanayak2019Chauffeuring",
+   "authors": [
+    "Debasish Pattanayak",
+    "H. Ramesh",
+    "Partha Sarathi Mandal"
+   ],
+   "title": "Chauffeuring a Crashed Robot from a Disk",
+   "venue": "ALGOSENSORS 2019, pp. 177–191",
+   "year": 2019,
+   "url": "https://doi.org/10.1007/978-3-030-34405-4_10"
+  },
+  {
+   "key": "Pelc2019Survey",
+   "authors": [
+    "Andrzej Pelc"
+   ],
+   "title": "Deterministic rendezvous algorithms",
+   "venue": "Distributed Computing by Mobile Entities, LNCS 11340, pp. 423–454",
+   "year": 2019,
+   "url": "https://doi.org/10.1007/978-3-030-11072-7_17"
+  },
+  {
+   "key": "Czyzowicz2020FaceToFace",
+   "authors": [
+    "Jurek Czyzowicz",
+    "Konstantinos Georgiou",
+    "Evangelos Kranakis",
+    "Lata Narayanan",
+    "Jaroslav Opatrny",
+    "Birgit Vogtenhuber"
+   ],
+   "title": "Evacuating Robots from a Disk Using Face-to-Face Communication",
+   "venue": "Discrete Mathematics & Theoretical Computer Science 22(4)",
+   "year": 2020,
+   "url": "https://doi.org/10.23638/DMTCS-22-4-4"
+  },
+  {
+   "key": "Daymude2020Hull",
+   "authors": [
+    "Joshua J. Daymude",
+    "Robert Gmyr",
+    "Kristian Hinnenthal",
+    "Irina Kostitsyna",
+    "Christian Scheideler",
+    "Andréa W. Richa"
+   ],
+   "title": "Convex Hull Formation for Programmable Matter",
+   "venue": "ICDCN 2020, 2:1–2:10",
+   "year": 2020,
+   "url": "https://doi.org/10.1145/3369740.3372916"
+  },
+  {
+   "key": "DiLuna2020Dynamic",
+   "authors": [
+    "Giuseppe A. Di Luna",
+    "Stefan Dobrev",
+    "Paola Flocchini",
+    "Nicola Santoro"
+   ],
+   "title": "Distributed exploration of dynamic rings",
+   "venue": "Distributed Computing 33(1):41–67",
+   "year": 2020,
+   "url": "https://doi.org/10.1007/s00446-018-0339-1"
+  },
+  {
+   "key": "Disser2020General",
+   "authors": [
+    "Yann Disser",
+    "Frank Mousset",
+    "Andreas Noever",
+    "Nemanja Škorić",
+    "Angelika Steger"
+   ],
+   "title": "A general lower bound for collaborative tree exploration",
+   "venue": "Theoretical Computer Science 811:70–78",
+   "year": 2020,
+   "url": "https://doi.org/10.1016/j.tcs.2018.03.006"
+  },
+  {
+   "key": "Gmyr2020Tile",
+   "authors": [
+    "Robert Gmyr",
+    "Kristian Hinnenthal",
+    "Irina Kostitsyna",
+    "Fabian Kuhn",
+    "Dorian Rudolph",
+    "Christian Scheideler",
+    "Thim Strothmann"
+   ],
+   "title": "Forming tile shapes with simple robots",
+   "venue": "Natural Computing 19:375–390",
+   "year": 2020,
+   "url": "https://doi.org/10.1007/s11047-019-09774-2"
+  },
+  {
+   "key": "Bhagat2021kCircle",
+   "authors": [
+    "Subhash Bhagat",
+    "Bibhuti Das",
+    "Abhinav Chakraborty",
+    "Krishnendu Mukhopadhyaya"
+   ],
+   "title": "k-Circle Formation and k-epf by Asynchronous Robots",
+   "venue": "Algorithms 14(2):62",
+   "year": 2021,
+   "url": "https://doi.org/10.3390/a14020062"
+  },
+  {
+   "key": "Daymude2021Energy",
+   "authors": [
+    "Joshua J. Daymude",
+    "Andréa W. Richa",
+    "Jamison W. Weber"
+   ],
+   "title": "Bio-Inspired Energy Distribution for Programmable Matter",
+   "venue": "ICDCN 2021, pp. 86–95",
+   "year": 2021,
+   "url": "https://doi.org/10.1145/3427796.3427835"
+  },
+  {
+   "key": "Dufoulon2021Efficient",
+   "authors": [
+    "Fabien Dufoulon",
+    "Shay Kutten",
+    "William K. Moses Jr."
+   ],
+   "title": "Efficient Deterministic Leader Election for Programmable Matter",
+   "venue": "PODC 2021, pp. 103–113",
+   "year": 2021,
+   "url": "https://doi.org/10.1145/3465084.3467900"
+  },
+  {
+   "key": "Kedia2022Alignment",
+   "authors": [
+    "Hridesh Kedia",
+    "Shunhao Oh",
+    "Dana Randall"
+   ],
+   "title": "Local Stochastic Algorithms for Alignment in Self-Organizing Particle Systems",
+   "venue": "APPROX/RANDOM 2022, LIPIcs 245, 14",
+   "year": 2022,
+   "url": "https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2022.14"
+  },
+  {
+   "key": "Ooshita2022Ring",
+   "authors": [
+    "Fukuhito Ooshita",
+    "Sébastien Tixeuil"
+   ],
+   "title": "Ring exploration with myopic luminous robots",
+   "venue": "Information and Computation 285:104702",
+   "year": 2022,
+   "url": "https://doi.org/10.1016/j.ic.2021.104702"
+  },
+  {
+   "key": "Bockenhauer2023Inports",
+   "authors": [
+    "Hans-Joachim Böckenhauer",
+    "Fabian Frei",
+    "Walter Unger",
+    "David Wehner"
+   ],
+   "title": "Zero-Memory Graph Exploration with Unknown Inports",
+   "venue": "SIROCCO 2023, LNCS 13892, pp. 246–261",
+   "year": 2023,
+   "url": "https://doi.org/10.1007/978-3-031-32733-9_11"
+  },
+  {
+   "key": "Chand2023Cover",
+   "authors": [
+    "Prabhat Kumar Chand",
+    "Anisur Rahaman Molla",
+    "Sumathi Sivasubramaniam"
+   ],
+   "title": "Run for Cover: Dominating Set via Mobile Agents",
+   "venue": "ALGOSENSORS 2023, pp. 133–150",
+   "year": 2023,
+   "url": "https://doi.org/10.1007/978-3-031-48882-5_10"
+  },
+  {
+   "key": "Flocchini2023Asynchrony",
+   "authors": [
+    "Paola Flocchini",
+    "Nicola Santoro",
+    "Yuichi Sudo",
+    "Koichi Wada"
+   ],
+   "title": "On Asynchrony, Memory, and Communication: Separations and Landscapes",
+   "venue": "OPODIS 2023, LIPIcs 286, 28:1–28:23",
+   "year": 2023,
+   "url": "https://doi.org/10.4230/LIPIcs.OPODIS.2023.28"
+  },
+  {
+   "key": "Nokhanji2023Dynamic",
+   "authors": [
+    "Nooshin Nokhanji",
+    "Paola Flocchini",
+    "Nicola Santoro"
+   ],
+   "title": "Dynamic Line Maintenance by Hybrid Programmable Matter",
+   "venue": "International Journal of Networking and Computing 13(1):18–47",
+   "year": 2023,
+   "url": "https://doi.org/10.15803/ijnc.13.1_18"
+  },
+  {
+   "key": "Seike2023Separation",
+   "authors": [
+    "Hirokazu Seike",
+    "Yukiko Yamauchi"
+   ],
+   "title": "Separation of Unconscious Colored Robots",
+   "venue": "SSS 2023, pp. 328–343",
+   "year": 2023,
+   "url": "https://doi.org/10.1007/978-3-031-44274-2_24"
+  },
+  {
+   "key": "Cosson2024Potential",
+   "authors": [
+    "Romain Cosson",
+    "Laurent Massoulié"
+   ],
+   "title": "Collective tree exploration via potential function method",
+   "venue": "ITCS 2024 (LIPIcs), paper 35",
+   "year": 2024,
+   "url": "https://doi.org/10.4230/LIPIcs.ITCS.2024.35"
+  },
+  {
+   "key": "Goswami2025Perpetual",
+   "authors": [
+    "Pritam Goswami",
+    "Adri Bhattacharya",
+    "Raja Das",
+    "Partha Sarathi Mandal"
+   ],
+   "title": "Perpetual Exploration of a Ring in Presence of Byzantine Black Hole",
+   "venue": "OPODIS 2024, LIPIcs 324, 17:1–17:17",
+   "year": 2024,
+   "url": "https://doi.org/10.4230/LIPIcs.OPODIS.2024.17"
+  },
+  {
+   "key": "Kirkpatrick2024Separating",
+   "authors": [
+    "David Kirkpatrick",
+    "Irina Kostitsyna",
+    "Alfredo Navarra",
+    "Giuseppe Prencipe",
+    "Nicola Santoro"
+   ],
+   "title": "On the power of bounded asynchrony: convergence by autonomous robots with limited visibility",
+   "venue": "Distributed Computing 37(3):279–308",
+   "year": 2024,
+   "url": "https://doi.org/10.1007/s00446-024-00463-7"
+  },
+  {
+   "key": "Kshemkalyani2024AgentLE",
+   "authors": [
+    "Ajay D. Kshemkalyani",
+    "Manish Kumar",
+    "Anisur Rahaman Molla",
+    "Gokarna Sharma"
+   ],
+   "title": "Brief Announcement: Agent-Based Leader Election, MST, and Beyond",
+   "venue": "DISC 2024 brief announcement (LIPIcs 319), 50:1–50:7",
+   "year": 2024,
+   "url": "https://doi.org/10.4230/LIPIcs.DISC.2024.50"
+  },
+  {
+   "key": "Pattanayak2024MIS",
+   "authors": [
+    "Debasish Pattanayak",
+    "Subhash Bhagat",
+    "Sruti Gan Chaudhuri",
+    "Anisur Rahaman Molla"
+   ],
+   "title": "Maximal Independent Set via Mobile Agents",
+   "venue": "ICDCN 2024, pp. 74–83",
+   "year": 2024,
+   "url": "https://doi.org/10.1145/3631461.3631543"
+  },
+  {
+   "key": "Chand2025Trees",
+   "authors": [
+    "Prabhat Kumar Chand",
+    "Manish Kumar",
+    "Anisur Rahaman Molla"
+   ],
+   "title": "Computing Tree Structures in Anonymous Graphs via Mobile Agents",
+   "venue": "SSS 2025, pp. 111–127",
+   "year": 2025,
+   "url": "https://doi.org/10.1007/978-3-032-11127-2_11"
+  },
+  {
+   "key": "Kshemkalyani2025Almost",
+   "authors": [
+    "Ajay D. Kshemkalyani",
+    "Manish Kumar",
+    "Anisur Rahaman Molla",
+    "Debasish Pattanayak",
+    "Gokarna Sharma"
+   ],
+   "title": "Dispersion is (Almost) Optimal under (A)synchrony",
+   "venue": "SPAA 2025",
+   "year": 2025,
+   "url": "https://doi.org/10.1145/3694906.3743317"
+  },
+  {
+   "key": "Navarra2025Scattering",
+   "authors": [
+    "Alfredo Navarra",
+    "Francesco Piselli",
+    "Giuseppe Prencipe"
+   ],
+   "title": "Line formation and scattering in silent programmable matter",
+   "venue": "Journal of Parallel and Distributed Computing 204:105129",
+   "year": 2025,
+   "url": "https://doi.org/10.1016/j.jpdc.2025.105129"
+  },
+  {
+   "key": "Chand2026Triangle",
+   "authors": [
+    "Prabhat Kumar Chand",
+    "Apurba Das",
+    "Anisur Rahaman Molla"
+   ],
+   "title": "Agent-Based Triangle Counting: Unlocking Truss Decomposition, Triangle Centrality, and Local Clustering Coefficient",
+   "venue": "IEEE Transactions on Networking (2026)",
+   "year": 2026,
+   "url": "https://doi.org/10.1109/TON.2026.3734259"
+  },
+  {
+   "key": "Cosson2026Polylog",
+   "authors": [
+    "Romain Cosson",
+    "Laurent Massoulié"
+   ],
+   "title": "Polylogarithmic collective tree exploration",
+   "venue": "arXiv preprint (September 2026)",
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2609.26789"
+  },
+  {
+   "key": "Das2026Broadcast",
+   "authors": [
+    "Shantanu Das",
+    "Nikos Giachoudis",
+    "Flaminia L. Luccio",
+    "Euripides Markou"
+   ],
+   "title": "On the Broadcast problem for mobile agents in dynamic networks",
+   "venue": "Discrete Applied Mathematics 379:194–208",
+   "year": 2026,
+   "url": "https://doi.org/10.1016/j.dam.2025.08.031"
+  },
+  {
+   "key": "DiLuna2026Proximity",
+   "authors": [
+    "Giuseppe Antonio Di Luna",
+    "Alfredo Navarra",
+    "Francesco Piselli"
+   ],
+   "title": "Optimal Proximity Black Hole Search with Programmable Matter",
+   "venue": "arXiv preprint",
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2611.12170"
+  },
+  {
+   "key": "Flocchini2026Universal",
+   "authors": [
+    "Paola Flocchini",
+    "Alfredo Navarra",
+    "Debasish Pattanayak",
+    "Francesco Piselli",
+    "Nicola Santoro"
+   ],
+   "title": "Universal pattern formation by oblivious robots under sequential schedulers",
+   "venue": "Distributed Computing (2026)",
+   "year": 2026,
+   "url": "https://doi.org/10.1007/s00446-026-00504-3"
+  },
+  {
+   "key": "Kranakis2026Segment",
+   "authors": [
+    "Evangelos Kranakis"
+   ],
+   "title": "Searching the Plane in the Segment Visibility Model",
+   "venue": "arXiv preprint",
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2611.03161"
+  },
+  {
+   "key": "Masuzawa2026Disorientation",
+   "authors": [
+    "Koichi Wada",
+    "Toshimitsu Masuzawa",
+    "Yuichi Sudo"
+   ],
+   "title": "Rendezvous under Variable Disorientation: The Algorithmic Power of Fixed Unit Distance",
+   "venue": "arXiv preprint",
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2610.09713"
+  },
+  {
+   "key": "Pattanayak2026Rendezvous",
+   "authors": [
+    "Debasish Pattanayak"
+   ],
+   "title": "Almost Optimal Deterministic Rendezvous in Anonymous Graphs",
+   "venue": "arXiv preprint",
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2611.37095"
+  },
+  {
+   "key": "Shibata2026Myopic",
+   "authors": [
+    "Masahiro Shibata",
+    "Sayaka Kamei",
+    "Fukuhito Ooshita",
+    "Hirotsugu Kakugawa"
+   ],
+   "title": "Uniform Deployment of Myopic Luminous Robots in Rings",
+   "venue": "SIROCCO 2026, LNCS 16488, pp. 509–526",
+   "year": 2026,
+   "url": "https://doi.org/10.1007/978-3-032-26465-7_27"
+  }
+ ]
+}
