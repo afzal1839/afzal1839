@@ -26,7 +26,8 @@
       "orcid": "",
       "dblp": "",
       "github": "https://github.com/afzal1839",
-      "linkedin": "https://www.linkedin.com/in/afzal-ali-7ab200204/"
+      "linkedin": "https://www.linkedin.com/in/afzal-ali-7ab200204/",
+      "x": "https://x.com/Ali38759880"
     },
     "mobility_matters": {
       "label": "Mobility Matters",
@@ -201,7 +202,19 @@
     {"id": "visualizations", "name": "Algorithm Visualizations", "embed": false, "featured_on_homepage": false, "description": "Step-by-step demos by category: traversal, shortest paths, spanning trees, online algorithms, and distributed agents.", "url": "visualizations.html"}
   ],
 
-  "outreach": [],
+  "outreach": [
+    {
+      "title": "Project Pankhuri",
+      "role": "Volunteer · Mathematics",
+      "url": "https://projectpankhuri.github.io",
+      "description": "I volunteer as a mathematics teacher with Project Pankhuri, a small learning and enrichment initiative for students of Classes 6 to 8 from tribal and rural communities. The aim is to give these children room to learn with curiosity, ask questions freely and enjoy mathematics, so that where they come from does not limit what they can learn.",
+      "founder": { "name": "Dr. Lawqueen Kanesh", "url": "https://sites.google.com/view/lawqueenkanesh/home" },
+      "coordinators": [
+        { "name": "Dr. Debasish Pattanayak", "url": "https://debasishpattanayak.com/" },
+        { "name": "Dr. Subhra Mazumdar", "url": "https://sites.google.com/site/subhramazumdar1993/home" }
+      ]
+    }
+  ],
   "blog": { "title": "", "url": "", "posts": [] },
 "projects": [
     { "title": "Distributed Algorithms & Mobile Agents", "type": "Research", "description": "Ongoing Ph.D. work on dispersion and related coordination problems, with browser simulators for the algorithms.", "tags": ["Distributed computing", "Mobile agents", "Graphs"], "url": "simulators.html" },

@@ -103,11 +103,12 @@ const ICONS = {
   github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
   linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.54h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.04c0-1.2-.02-2.75-1.68-2.75-1.68 0-1.94 1.31-1.94 2.66V21h-4V9.75Z"/></svg>',
   google_scholar: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 9l11 7 9-5.73V17h2V9L12 2Zm-6.5 11.3V17c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4v-3.7L12 17.4l-6.5-4.1Z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg>',
   orcid: '<span aria-hidden="true">iD</span>',
   dblp: '<span aria-hidden="true">dblp</span>',
 };
-const ICON_LABELS = { email: "Email", google_scholar: "Google Scholar", orcid: "ORCID", dblp: "DBLP", github: "GitHub", linkedin: "LinkedIn" };
-const ICON_ORDER = ["dblp", "google_scholar", "orcid", "github", "linkedin", "email"];
+const ICON_LABELS = { email: "Email", google_scholar: "Google Scholar", orcid: "ORCID", dblp: "DBLP", github: "GitHub", linkedin: "LinkedIn", x: "X" };
+const ICON_ORDER = ["dblp", "google_scholar", "orcid", "github", "linkedin", "x", "email"];
 
 export function socialLinks(links = {}) {
   return ICON_ORDER.filter((k) => links[k]).map((k) => {
@@ -167,6 +168,7 @@ export function renderFooter(data) {
     L.dblp ? link(L.dblp, "DBLP") : "",
     L.github ? link(L.github, "GitHub") : "",
     L.linkedin ? link(L.linkedin, "LinkedIn") : "",
+    L.x ? link(L.x, "X") : "",
     `<a href="publications.html">Publications</a>`,
     `<a href="teaching.html">Teaching</a>`,
     `<a href="talks.html">Talks</a>`,

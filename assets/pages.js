@@ -360,9 +360,15 @@ async function renderHome(data) {
   set("#sims_grid", data.simulators.filter((s) => s.featured_on_homepage !== false).map((s) => simCard(s)).join(""));
 
   const outreach = data.outreach || [];
+  const person = (p) => link(p.url, p.name);
+  const credit = (o) => [o.founder ? `Started by ${person(o.founder)}.` : "",
+    o.coordinators?.length ? `Coordinated by ${o.coordinators.map(person).join(" and ")}.` : ""].filter(Boolean).join(" ");
   if (outreach.length) set("#outreach_list", outreach.map((o) => `
-    <div class="entry"><div class="entry-head"><span class="entry-title">${o.url ? link(o.url, o.title) : esc(o.title)}</span><span class="entry-when">${esc(o.role || "")}</span></div>
-    ${o.description ? `<p>${esc(o.description)}</p>` : ""}</div>`).join(""));
+    <article class="outreach-item">
+      <h3 class="outreach-title">${link(o.url, o.title)}${o.role ? `<span class="tag">${esc(o.role)}</span>` : ""}</h3>
+      ${o.description ? `<p>${esc(o.description)}</p>` : ""}
+      ${credit(o) ? `<p class="outreach-credit">${credit(o)}</p>` : ""}
+    </article>`).join(""));
   else hideSection("#outreach_list");
   const blog = data.blog || {};
   if (blog.url) $("#blog_link")?.setAttribute("href", blog.url);
@@ -662,6 +668,8 @@ function renderCV(data) {
   else hideSection("#cv_talks");
   set("#cv_awards", `<ul class="award-list">${data.awards.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` +
     (data.fellowships || []).map((f) => `<div class="fellow"><div class="agency">${esc(f.agency)} · ${esc(f.year)}</div><div class="entry-title">${esc(f.title)}</div></div>`).join(""));
+  if ((data.outreach || []).length) set("#cv_outreach", data.outreach.map((o) => entry({ title: o.title, when: o.role, text: o.description, url: o.url })).join(""));
+  else hideSection("#cv_outreach");
   set("#cv_responsibilities", (data.responsibilities || []).map((r) => entry({ title: r.role, when: r.duration, sub: r.org })).join(""));
   set("#cv_projects", data.projects.map((p) => entry({ title: p.title, when: p.type, text: p.description, url: p.url })).join(""));
   set("#cv_skills", `<dl class="skills-table">${Object.entries(data.skills).map(([k, list]) => `<dt>${esc(k)}</dt><dd>${list.map(esc).join(", ")}</dd>`).join("")}</dl>`);
