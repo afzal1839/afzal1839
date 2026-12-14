@@ -10,7 +10,7 @@
     "tagline": "I study how teams of simple mobile agents can spread out over a network, one agent per node, when each agent sees only its surroundings and every edge has a cost to traverse, and how quickly and cheaply this can be done.",
     "short_bio": [
       "I am a Ph.D. scholar in the Department of Computer Science and Engineering at the Indian Institute of Technology Indore, where I joined in January 2026 under the supervision of Dr. Debasish Pattanayak. My research is on distributed algorithms for mobile agents and mobile robots: how memory-limited entities that see only their surroundings can coordinate to explore, disperse and gather on graphs. My current focus is weighted dispersion, where edges have lengths and the cost that matters is the distance the agents travel.",
-      "Before my Ph.D., I completed my M.Tech. in Computer Science and Engineering (Advanced Computing) at Maulana Azad National Institute of Technology, Bhopal, where my thesis with Dr. Nilay Khare was on differentially private k-means clustering, and my B.Tech. in Computer Science and Engineering at Dr. Ambedkar Institute of Technology, Kanpur. I taught Data Structures and Algorithms and Deep Learning as an Assistant Professor at NMIMS (MPSTME, Shirpur), and assisted the Data Structures and Algorithms laboratory at MANIT."
+      "Before my Ph.D., I completed my M.Tech. in Advanced Computing in the Department of Computer Science and Engineering at Maulana Azad National Institute of Technology, Bhopal, where my thesis with Dr. Nilay Khare was on differentially private k-means clustering, and my B.Tech. in Computer Science and Engineering at Dr. Ambedkar Institute of Technology, Kanpur. I taught Data Structures and Algorithms and Deep Learning as an Assistant Professor at NMIMS (MPSTME, Shirpur), and assisted the Data Structures and Algorithms laboratory at MANIT."
     ],
     "bio_links": {
       "Dr. Debasish Pattanayak": "https://debasishpattanayak.com/",
@@ -65,8 +65,8 @@
     { "date": "2 January 2026", "timeline": false, "title": "Joined the Ph.D. programme in Computer Science and Engineering at IIT Indore, under the supervision of Dr. Debasish Pattanayak." },
     { "date": "December 2025", "title": "Received the offer of admission to the Ph.D. programme in CSE at IIT Indore." },
     { "date": "2025", "timeline": false, "title": "Joined NMIMS (MPSTME, Shirpur) as an Assistant Professor, teaching Data Structures and Algorithms and Deep Learning." },
-    { "date": "July 2025", "timeline": false, "title": "Completed M.Tech. in Computer Science and Engineering (Advanced Computing) at MANIT Bhopal, CGPA 8.73/10, with a thesis on privacy budget allocation for differentially private k-means." },
-    { "date": "2025", "title": "Paper on privacy mechanisms, from k-anonymity to differential privacy, accepted at ICIDS (Springer proceedings).", "url": "publications.html" },
+    { "date": "May 2025", "timeline": false, "title": "Completed M.Tech. in Advanced Computing (Department of Computer Science and Engineering) at MANIT Bhopal, CGPA 8.67/10, with a thesis on privacy budget allocation for differentially private k-means." },
+    { "date": "November 2024", "title": "Presented our paper on privacy mechanisms, from k-anonymity to differential privacy, at the International Conference on Innovations in Data Science (ICIDS 2024), Manipal University Jaipur; accepted for the Springer proceedings.", "url": "publications.html" },
     { "date": "August 2024", "timeline": false, "title": "Started as Teaching Assistant for the Data Structures and Algorithms Laboratory at MANIT Bhopal." },
     { "date": "August 2023", "timeline": false, "title": "Completed B.Tech. in Computer Science and Engineering at Dr. Ambedkar Institute of Technology, Kanpur." },
     { "date": "2023", "title": "Qualified GATE 2023 in Computer Science and Information Technology (also qualified in 2022)." }
@@ -74,14 +74,14 @@
 
   "education": [
     { "degree": "Ph.D.", "field": "Computer Science and Engineering", "institution": "Indian Institute of Technology Indore", "url": "https://www.iiti.ac.in/", "start": "January 2026", "end": "", "note": "Distributed algorithms for mobile agents · Advisor: Dr. Debasish Pattanayak" },
-    { "degree": "M.Tech.", "field": "Computer Science and Engineering (Advanced Computing)", "institution": "Maulana Azad National Institute of Technology, Bhopal", "url": "https://www.manit.ac.in/", "start": "September 2023", "end": "July 2025", "note": "CGPA 8.73 / 10 · Thesis: Optimizing K-Means Clustering with Privacy Budget Allocation Based on Variance and Sensitivity · Advisor: Dr. Nilay Khare", "coursework": ["Advanced Data Structures and Algorithms", "Machine Learning", "Deep Learning", "Soft Computing", "Probability and Applied Statistics"] },
-    { "degree": "B.Tech.", "field": "Computer Science and Engineering", "institution": "Dr. Ambedkar Institute of Technology, Kanpur", "url": "", "start": "August 2019", "end": "August 2023", "note": "CGPA 8.4 / 10", "coursework": ["Algorithms and Data Structures", "Database Management Systems", "Operating Systems", "Computer Networks", "Cloud Computing"] }
+    { "degree": "M.Tech.", "field": "Advanced Computing (Department of Computer Science and Engineering)", "institution": "Maulana Azad National Institute of Technology, Bhopal", "url": "https://www.manit.ac.in/", "start": "September 2023", "end": "May 2025", "note": "CGPA 8.67 / 10 · Thesis: Optimizing K-Means Clustering with Privacy Budget Allocation Based on Variance and Sensitivity · Advisor: Dr. Nilay Khare", "coursework": ["Advanced Data Structures and Algorithms", "Machine Learning", "Deep Learning", "Soft Computing", "Probability and Applied Statistics"] },
+    { "degree": "B.Tech.", "field": "Computer Science and Engineering", "institution": "Dr. Ambedkar Institute of Technology, Kanpur", "url": "", "start": "August 2019", "end": "August 2023", "note": "CGPA 8.4 / 10 · First Division with Distinction · Degree awarded by Dr. A. P. J. Abdul Kalam Technical University, Lucknow", "coursework": ["Algorithms and Data Structures", "Database Management Systems", "Operating Systems", "Computer Networks", "Cloud Computing"] }
   ],
 
   "positions": [
     { "title": "Ph.D. Scholar", "timeline": false, "institution": "Indian Institute of Technology Indore · Department of CSE", "start": "January 2026", "end": "", "description": "Doctoral research on distributed algorithms for mobile agents, with a focus on weighted dispersion." },
-    { "title": "Assistant Professor", "institution": "NMIMS · MPSTME, Shirpur", "start": "2025", "end": "2025", "description": "Taught Data Structures and Algorithms (theory and laboratory) and Deep Learning." },
-    { "title": "Teaching Assistant, Data Structures and Algorithms Lab", "institution": "Maulana Azad National Institute of Technology, Bhopal", "start": "August 2024", "end": "July 2025", "description": "Mentored undergraduate students on core data structures and algorithms in the laboratory." },
+    { "title": "Assistant Professor (Computer Engineering)", "institution": "NMIMS · MPSTME, Shirpur", "start": "2025", "end": "2025", "description": "Taught Data Structures and Algorithms (theory and laboratory) and Deep Learning." },
+    { "title": "Teaching Assistant, Data Structures and Algorithms Lab", "institution": "Maulana Azad National Institute of Technology, Bhopal", "start": "August 2024", "end": "May 2025", "description": "Mentored undergraduate students on core data structures and algorithms in the laboratory." },
     { "title": "Coding Instructor, C Programming and Data Structures", "institution": "ByteCode, Kanpur", "start": "February 2023", "end": "June 2023", "description": "Taught C programming and data structures with customised lessons and practice problems." },
     { "title": "Student Intern", "institution": "Siemens Digital Industries Software", "start": "2022", "end": "2023", "description": "Software testing and development with Java, Cucumber and Selenium." }
   ],
@@ -152,8 +152,9 @@
       "title": "Advanced Privacy Mechanisms: From K-Anonymity to Differential Privacy in Real-World Applications",
       "authors": ["Afzal Ali", "Sreemoyee Biswas", "Nilay Khare", "Mansi Gyanchandani"],
       "type": "conference",
-      "conference": { "short": "ICIDS", "full": "ICIDS (Springer, Scopus-indexed proceedings)" },
-      "year": 2025,
+      "conference": { "short": "ICIDS", "full": "International Conference on Innovations in Data Science (ICIDS 2024), Manipal University Jaipur, 28–29 November 2024 · Springer, Scopus-indexed proceedings" },
+      "year": 2024,
+      "date": "November 2024",
       "status": "Accepted",
       "keywords": ["Data privacy", "Differential privacy", "Survey"],
       "abstract": "A review of privacy-preserving data publishing, from k-anonymity through l-diversity and t-closeness to differential privacy. It identifies why classical anonymisation breaks on dynamic, continuously updated datasets, surveys algorithms that make anonymisation more efficient (such as flexible partitioning and probabilistic structures like Cuckoo filters), and discusses the privacy-utility trade-off in sensitive domains such as healthcare and finance."
@@ -185,7 +186,7 @@
     { "course": "Data Structures and Algorithms", "role": "Instructor", "institution": "NMIMS · MPSTME, Shirpur", "duration": "2025", "description": "Lectures for undergraduate engineering students." },
     { "course": "Data Structures and Algorithms Laboratory", "role": "Instructor", "institution": "NMIMS · MPSTME, Shirpur", "duration": "2025", "description": "Laboratory instruction and mentoring." },
     { "course": "Deep Learning", "role": "Instructor", "institution": "NMIMS · MPSTME, Shirpur", "duration": "2025", "description": "Course instruction and student support." },
-    { "course": "Data Structures and Algorithms Laboratory", "role": "Teaching Assistant", "institution": "MANIT Bhopal", "duration": "Aug 2024 - Jul 2025", "description": "Mentored undergraduates on core data structures and algorithms." },
+    { "course": "Data Structures and Algorithms Laboratory", "role": "Teaching Assistant", "institution": "MANIT Bhopal", "duration": "Aug 2024 - May 2025", "description": "Mentored undergraduates on core data structures and algorithms." },
     { "course": "C Programming and Data Structures", "role": "Coding Instructor", "institution": "ByteCode, Kanpur", "duration": "Feb-Jun 2023", "description": "Taught C programming and data structures with customised lessons and exercises." }
   ],
   "current_teaching": [],

@@ -207,6 +207,7 @@ export function buildSearchIndex(data) {
   (data.talks || []).forEach((t) => add("Talk", t.title, `${t.event || ""} ${t.place || ""}`, "talks.html"));
   [...(data.current_teaching || []), ...(data.teaching || [])].forEach((t) => add("Teaching", t.course, `${t.institution} ${t.duration}`, "teaching.html"));
   data.news.forEach((n) => add("News", n.title, n.date, "timeline.html"));
+  (data.outreach || []).forEach((o) => add("Outreach", o.title, `${o.role || ""} ${o.description || ""}`, "index.html#outreach"));
   add("Survey", "Mobility Matters", data.about_me.mobility_matters?.description, "mobility-matters.html");
   return items;
 }
