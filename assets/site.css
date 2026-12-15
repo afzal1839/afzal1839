@@ -460,8 +460,8 @@ html.dark input[type="range"] { accent-color: var(--link); }
 html.dark .cta-strip { border-left-color: var(--link); }
 .cta-strip .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
 .award-list { list-style: none; margin: 0; padding: 0; }
-.award-list li { display: grid; grid-template-columns: 1.4rem 1fr; padding: .45rem 0; border-bottom: 1px solid var(--rule); font-size: .95rem; color: var(--text-body); }
-.award-list li::before { content: "★"; color: #d97706; }
+.award-list li { position: relative; padding: .45rem 0 .45rem 1.4rem; border-bottom: 1px solid var(--rule); font-size: .95rem; color: var(--text-body); }
+.award-list li::before { content: "★"; position: absolute; left: 0; color: #d97706; }
 .fellow { padding: .45rem 0; border-bottom: 1px solid var(--rule); }
 .fellow .agency { font-variant: small-caps; letter-spacing: .05em; color: #047857; font-size: .88rem; }
 html.dark .fellow .agency { color: #6ee7b7; }
