@@ -471,8 +471,8 @@ async function renderHome(data) {
     o.coordinators?.length ? `Coordinated by ${o.coordinators.map(person).join(" and ")}.` : ""].filter(Boolean).join(" ");
   if (outreach.length) set("#outreach_list", outreach.map((o) => `
     <article class="outreach-item">
-      <h3 class="outreach-title">${link(o.url, o.title)}${o.role ? `<span class="tag">${esc(o.role)}</span>` : ""}</h3>
-      ${o.description ? `<p>${esc(o.description)}</p>` : ""}
+      <div class="entry-head"><h3 class="entry-title">${link(o.url, o.title)}</h3><span class="entry-when">${esc(o.role || "")}</span></div>
+      ${o.description ? `<p>${orgText(o.description)}</p>` : ""}
       ${credit(o) ? `<p class="outreach-credit">${credit(o)}</p>` : ""}
     </article>`).join(""));
   else hideSection("#outreach_list");
