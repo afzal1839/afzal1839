@@ -37,16 +37,20 @@ function bibtex(pub) {
   const word = (pub.title.match(/[A-Za-z]{4,}/) || ["paper"])[0];
   const v = venueOf(pub);
   const venue = pub.conference?.booktitle || v.full;
+  const year = pub.published_year || pub.year; // proceedings can appear after the conference year
   const fields = [
     ["author", (pub.authors || []).map(tex).join(" and ")],
     ["title", `{${tex(pub.title)}}`],
     [{ article: "journal", inproceedings: "booktitle", mastersthesis: "school", misc: "howpublished" }[kind], venue && tex(venue)],
-    ["year", pub.year],
+    ["series", pub.series && tex(pub.series)],
+    ["pages", pub.pages && tex(pub.pages)],
+    ["publisher", pub.publisher && tex(pub.publisher)],
+    ["year", year],
     ["doi", pub.doi && pub.doi.replace(/^https?:\/\/doi\.org\//, "")],
     ["url", pub.doi ? "" : pub.arxiv || pub.url],
     ["note", pub.status === "Accepted" && !pub.doi ? "To appear" : ""],
   ].filter(([, val]) => val);
-  return `@${kind}{${surname}${pub.year || ""}${word},\n${fields.map(([k, val]) => `  ${k.padEnd(9)} = {${val}}`).join(",\n")}\n}`;
+  return `@${kind}{${surname}${year || ""}${word},\n${fields.map(([k, val]) => `  ${k.padEnd(9)} = {${val}}`).join(",\n")}\n}`;
 }
 
 async function copyText(btn, text) {
@@ -62,10 +66,11 @@ function pubRow(pub, data) {
   const showStatus = pub.status && !pub.doi && pub.type !== "submitted";
   const meta = [
     `<span class="tag">${esc(TYPE_LABEL[pub.type] || pub.type || "Paper")}</span>`,
-    v.full && pub.type !== "submitted" ? `<span class="muted">${orgText(v.full)}${pub.year ? ` ${esc(pub.year)}` : ""}</span>` : "",
+    v.full && pub.type !== "submitted" ? `<span class="muted">${orgText(v.full)}${pub.year && !v.full.includes(pub.year) ? ` ${esc(pub.year)}` : ""}</span>` : "",
     pub.note ? `<span class="muted">${esc(pub.note)}</span>` : "",
     pub.award ? `<span class="tag tag-award">★ ${esc(pub.award)}</span>` : "",
     showStatus ? `<span class="tag">${esc(pub.status === "Accepted" ? "To appear" : pub.status)}</span>` : "",
+    pub.doi ? link(href, "DOI") : "",
     pub.arxiv ? link(pub.arxiv, "arXiv") : "",
     pub.pdf ? link(pub.pdf, "PDF") : "",
     pub.slides ? link(pub.slides, "Slides") : "",

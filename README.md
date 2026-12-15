@@ -14,7 +14,7 @@ Almost everything lives in **`data.json`**. Edit it and push; no build step is n
 | Key | What it controls |
 |---|---|
 | `last_updated` | Footer "Last updated" date |
-| `about_me` | Name, position, bio paragraphs (`short_bio`), phrases auto-linked in the bio (`bio_links`), profile links (`links`: email, scholar, orcid, dblp, github, linkedin; empty ones are hidden) |
+| `about_me` | Name, position, bio paragraphs (`short_bio`), phrases auto-linked in the bio (`bio_links`), profile links (`links`: email, google_scholar, orcid, dblp, github, linkedin; empty ones are hidden) |
 | `about_me.mobility_matters` | The Mobility Matters callout (home) and panel (Research): description, stats, the four models, links |
 | `about_me.intro_bio` | Short third-person bio on the CV page, with a copy button, for people introducing you at a talk |
 | `about_me.research_notes` | Research Notes callout on the Research page |
@@ -35,7 +35,7 @@ Almost everything lives in **`data.json`**. Edit it and push; no build step is n
 
 Dates may be written as `"2025"`, `"January 2026"` or `"15 January 2026"`.
 
-To add Google Scholar, ORCID or DBLP, paste the full profile URL into `about_me.links.scholar`,
+To add Google Scholar, ORCID or DBLP, paste the full profile URL into `about_me.links.google_scholar`,
 `about_me.links.orcid` or `about_me.links.dblp`. The icon then appears in the header and the link in the footer.
 
 ### Adding a publication
@@ -59,7 +59,8 @@ To add Google Scholar, ORCID or DBLP, paste the full profile URL into `about_me.
 
 Use `"type": "journal"` with `"journal": { "short": …, "full": … }` for journal papers. Other types:
 `workshop`, `submitted` (shown as "Under review"), `preprint`, `poster`, `thesis`. Optional extra
-fields: `award`, `pdf`, `slides`, `code`, `url`, `venue_short`. Your own name is bolded automatically.
+fields: `award`, `pdf`, `slides`, `code`, `url`, `venue_short`; and for BibTeX `pages`, `series`, `publisher`, `published_year`
+(when the proceedings appear after the conference year). Your own name is bolded automatically.
 A BibTeX entry is built for every paper except those under review; add `"booktitle"` inside `conference` if the
 `full` name carries extra text such as the place and dates. The home page shows the newest four papers.
 To show a paper on a home research card, add its exact title to that theme's `selected_papers`.
