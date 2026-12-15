@@ -26,7 +26,7 @@ function pubRow(pub, data) {
   const showStatus = pub.status && !pub.doi && pub.type !== "submitted";
   const meta = [
     `<span class="tag">${esc(TYPE_LABEL[pub.type] || pub.type || "Paper")}</span>`,
-    v.full && pub.type !== "submitted" ? `<span class="muted">${esc(v.full)}${pub.year ? ` ${esc(pub.year)}` : ""}</span>` : "",
+    v.full && pub.type !== "submitted" ? `<span class="muted">${orgText(v.full)}${pub.year ? ` ${esc(pub.year)}` : ""}</span>` : "",
     pub.note ? `<span class="muted">${esc(pub.note)}</span>` : "",
     pub.award ? `<span class="tag tag-award">★ ${esc(pub.award)}</span>` : "",
     showStatus ? `<span class="tag">${esc(pub.status === "Accepted" ? "To appear" : pub.status)}</span>` : "",
@@ -67,11 +67,15 @@ function emptyPublications() {
     Results from my Ph.D. work on dispersion of mobile agents will appear here; see my <a href="timeline.html">timeline</a> for recent updates.</div>`;
 }
 
+// Official websites of the organisations named on the site (data.org_links).
+let ORGS = {};
+const orgText = (s) => linkify(s, ORGS);
+
 function entry({ title, when, sub, text, url }) {
   return `<div class="entry">
     <div class="entry-head"><span class="entry-title">${url ? link(url, title) : esc(title)}</span><span class="entry-when">${esc(when || "")}</span></div>
-    ${sub ? `<div class="entry-sub">${esc(sub)}</div>` : ""}
-    ${text ? `<p>${esc(text)}</p>` : ""}
+    ${sub ? `<div class="entry-sub">${orgText(sub)}</div>` : ""}
+    ${text ? `<p>${orgText(text)}</p>` : ""}
   </div>`;
 }
 
@@ -374,12 +378,12 @@ async function renderHome(data) {
   try { mmData = await loadMM(); } catch (err) { console.warn(err); }
   set("#featured", featuredMM(me.mobility_matters, mmData) + featuredResearch(data));
 
-  set("#about_body", me.short_bio.map((p) => `<p>${linkify(p, me.bio_links)}</p>`).join(""));
+  set("#about_body", me.short_bio.map((p) => `<p>${linkify(p, { ...ORGS, ...me.bio_links })}</p>`).join(""));
 
   const news = [...data.news].sort((a, b) => sortKey(b.date) - sortKey(a.date)).slice(0, 6);
   set("#news_list", news.map((n) => `
     <li><span class="news-date">${shortDate(n.date)}</span>
-    <span class="news-title">${n.url ? link(n.url, n.title) : esc(n.title)}</span></li>`).join(""));
+    <span class="news-title">${n.url ? link(n.url, n.title) : orgText(n.title)}</span></li>`).join(""));
 
   const byTitle = new Map(data.publications.filter((p) => p.type !== "thesis").map((p) => [p.title, p]));
   set("#themes", data.research_themes.map((t) => {
@@ -398,10 +402,10 @@ async function renderHome(data) {
   }).join(""));
   setupSearch(data, $("#site_search_input"), $("#site_search_results"));
 
-  set("#awards_list", data.awards.slice(0, 5).map((a) => `<li>${esc(a)}</li>`).join(""));
+  set("#awards_list", data.awards.slice(0, 5).map((a) => `<li>${orgText(a)}</li>`).join(""));
   const fellowships = data.fellowships || [];
   if (fellowships.length) set("#fellowships_list", `<ul class="grant-list">${fellowships.map((f) => `
-    <li><p class="grant-meta">${esc(f.agency)} · ${esc(f.year)}</p><p class="entry-title">${esc(f.title)}</p><p class="entry-sub">${esc(f.description)}</p></li>`).join("")}</ul>`);
+    <li><p class="grant-meta">${orgText(f.agency)} · ${esc(f.year)}</p><p class="entry-title">${esc(f.title)}</p><p class="entry-sub">${esc(f.description)}</p></li>`).join("")}</ul>`);
   else hideSection("#fellowships_list");
 
   set("#sims_grid", data.simulators.filter((s) => s.featured_on_homepage !== false).map((s) => simCard(s)).join(""));
@@ -674,8 +678,8 @@ function renderTimeline(data) {
         <ol class="tl-list">${list.map((e) => `
           <li class="tl-item kind-${e.kind}">
             <div class="tl-when">${shortDate(e.date)}<span class="tag tl-kind">${esc(KINDS.find(([k]) => k === e.kind)[1])}</span></div>
-            <div class="tl-title">${e.url ? link(e.url, e.title) : esc(e.title)}</div>
-            ${e.sub ? `<div class="tl-sub">${esc(e.sub)}</div>` : ""}
+            <div class="tl-title">${e.url ? link(e.url, e.title) : orgText(e.title)}</div>
+            ${e.sub ? `<div class="tl-sub">${orgText(e.sub)}</div>` : ""}
           </li>`).join("")}
         </ol>
       </section>`).join("") || `<div class="empty-state">Nothing to show for the selected filters.</div>`);
@@ -697,7 +701,7 @@ function renderCV(data) {
   set("#links", socialLinks(me.links));
   $("#print_cv")?.addEventListener("click", () => window.print());
   const current = data.education.find((e) => !e.end);
-  set("#cv_profile", me.short_bio.map((p) => `<p>${linkify(p, me.bio_links)}</p>`).join("") + `
+  set("#cv_profile", me.short_bio.map((p) => `<p>${linkify(p, { ...ORGS, ...me.bio_links })}</p>`).join("") + `
     <div class="stat-grid">
       <div class="stat"><span>Position</span><b>${esc(me.position)}</b></div>
       <div class="stat"><span>Institution</span><b>${esc(me.institution.short)}</b></div>
@@ -707,14 +711,14 @@ function renderCV(data) {
   set("#cv_interests", `<ul class="chips">${data.research_interests.map((r) => `<li class="chip">${esc(r)}</li>`).join("")}</ul>`);
   set("#cv_education", data.education.map((e) => entry({ title: `${e.degree}, ${e.field}`, when: range(e.start, e.end), sub: e.institution, text: [e.note, e.coursework ? `Coursework: ${e.coursework.join(", ")}` : ""].filter(Boolean).join(" · ") })).join(""));
   set("#cv_experience", data.positions.map((p) => entry({ title: p.title, when: range(p.start, p.end), sub: p.institution, text: p.description })).join(""));
-  set("#cv_teaching", allTeaching(data).map((t) => entry({ title: t.course, when: t.duration, sub: `${t.role || "Instructor"} · ${t.institution}` })).join(""));
+  set("#cv_teaching", allTeaching(data).map((t) => entry({ title: t.course, when: t.duration, sub: `${t.role || "Instructor"} · ${t.institution}`, url: t.url })).join(""));
   const pubs = sortedPubs(data.publications);
   const pubBox = $("#cv_publications");
   if (pubBox) { pubBox.innerHTML = pubs.length ? pubs.map((p) => pubRow(p, data)).join("") : emptyPublications(); wireAbstracts(pubBox, data); }
   if ((data.talks || []).length) set("#cv_talks", data.talks.map((t) => entry({ title: t.title, when: shortDate(t.date), sub: [t.event, t.place].filter(Boolean).join(" · ") })).join(""));
   else hideSection("#cv_talks");
-  set("#cv_awards", `<ul class="award-list">${data.awards.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` +
-    (data.fellowships || []).map((f) => `<div class="fellow"><div class="agency">${esc(f.agency)} · ${esc(f.year)}</div><div class="entry-title">${esc(f.title)}</div></div>`).join(""));
+  set("#cv_awards", `<ul class="award-list">${data.awards.map((a) => `<li>${orgText(a)}</li>`).join("")}</ul>` +
+    (data.fellowships || []).map((f) => `<div class="fellow"><div class="agency">${orgText(f.agency)} · ${esc(f.year)}</div><div class="entry-title">${esc(f.title)}</div></div>`).join(""));
   if ((data.outreach || []).length) set("#cv_outreach", data.outreach.map((o) => entry({ title: o.title, when: o.role, text: o.description, url: o.url })).join(""));
   else hideSection("#cv_outreach");
   set("#cv_responsibilities", (data.responsibilities || []).map((r) => entry({ title: r.role, when: r.duration, sub: r.org })).join(""));
@@ -728,4 +732,4 @@ const PAGES = {
   simulators: renderSimulators, simulator: renderSimulator, visualizations: renderVisualizations, teaching: renderTeaching, timeline: renderTimeline, cv: renderCV,
   notfound: () => {},
 };
-boot(async (data) => { indexPubs(data); await (PAGES[document.body.dataset.page] || renderHome)(data); });
+boot(async (data) => { ORGS = data.org_links || {}; indexPubs(data); await (PAGES[document.body.dataset.page] || renderHome)(data); });

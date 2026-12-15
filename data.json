@@ -10,7 +10,7 @@
     "tagline": "I study what teams of simple mobile agents and robots can compute together, without any central control. My current work is on dispersion, where agents that see only their surroundings must spread out so that every node of a network holds one agent; more broadly, I work on exploration, gathering, pattern formation and fault tolerance for mobile agents and robot swarms.",
     "short_bio": [
       "I am a Ph.D. scholar in the Department of Computer Science and Engineering at the Indian Institute of Technology Indore, where I joined in January 2026 under the supervision of Dr. Debasish Pattanayak. My research is on distributed algorithms for mobile agents and mobile robots: how simple, memory-limited entities that see only their surroundings can coordinate to explore, disperse, gather and form patterns, on graphs and in the plane, and how much failure they can tolerate. My current work is on dispersion of mobile agents, including weighted dispersion, where edges have lengths and the cost that matters is the distance the agents travel.",
-      "Before my Ph.D., I completed my M.Tech. in Advanced Computing in the Department of Computer Science and Engineering at Maulana Azad National Institute of Technology, Bhopal, where my thesis with Dr. Nilay Khare was on differentially private k-means clustering, and my B.Tech. in Computer Science and Engineering at Dr. Ambedkar Institute of Technology, Kanpur. I taught Data Structures and Algorithms and Deep Learning as an Assistant Professor at NMIMS (MPSTME, Shirpur), and assisted the Data Structures and Algorithms laboratory at MANIT."
+      "Before my Ph.D., I completed my M.Tech. in Advanced Computing, in the Computer Science and Engineering department of Maulana Azad National Institute of Technology, Bhopal, where my thesis with Dr. Nilay Khare was on differentially private k-means clustering, and my B.Tech. in Computer Science and Engineering at Dr. Ambedkar Institute of Technology, Kanpur. I taught Data Structures and Algorithms and Deep Learning as an Assistant Professor at NMIMS (MPSTME, Shirpur), and assisted the Data Structures and Algorithms laboratory at MANIT."
     ],
     "bio_links": {
       "Dr. Debasish Pattanayak": "https://debasishpattanayak.com/",
@@ -171,6 +171,23 @@
     }
   ],
 
+  "org_links": {
+    "Indian Institute of Technology Indore": "https://www.iiti.ac.in/",
+    "IIT Indore": "https://www.iiti.ac.in/",
+    "Department of CSE": "https://cse.iiti.ac.in/",
+    "Maulana Azad National Institute of Technology, Bhopal": "https://www.manit.ac.in/",
+    "MANIT Bhopal": "https://www.manit.ac.in/",
+    "NMIMS": "https://www.nmims.edu/",
+    "MPSTME, Shirpur": "https://engineering-shirpur.nmims.edu/",
+    "Dr. Ambedkar Institute of Technology, Kanpur": "https://aitd.ac.in/",
+    "Dr. A. P. J. Abdul Kalam Technical University, Lucknow": "https://aktu.ac.in/",
+    "Siemens Digital Industries Software": "https://www.sw.siemens.com/",
+    "Manipal University Jaipur": "https://jaipur.manipal.edu/",
+    "International Conference on Innovations in Data Science (ICIDS 2024)": "https://link.springer.com/conference/icids-1",
+    "Dr. Debasish Pattanayak": "https://debasishpattanayak.com/",
+    "Project Pankhuri": "https://projectpankhuri.github.io/"
+  },
+
   "common_authors": {
     "Debasish Pattanayak": { "url": "https://debasishpattanayak.com/" },
     "Nilay Khare": { "url": "" },
@@ -182,7 +199,7 @@
   "homepage_talks": [],
 
   "teaching": [
-    { "course": "IC151 (C++ programming)", "role": "Teaching Assistant", "institution": "IIT Indore", "duration": "Jul-Nov 2026", "description": "First-year programming course in C++: laboratory sessions, GitHub-based assignments and helping students with their code." },
+    { "course": "IC151 (C++ programming)", "url": "https://ic151jul2026.github.io/assignment-portal/", "role": "Teaching Assistant", "institution": "IIT Indore", "duration": "Jul-Nov 2026", "description": "First-year programming course in C++: laboratory sessions, GitHub-based assignments and helping students with their code." },
     { "course": "Data Structures and Algorithms", "role": "Instructor", "institution": "NMIMS · MPSTME, Shirpur", "duration": "2025", "description": "Lectures for undergraduate engineering students." },
     { "course": "Data Structures and Algorithms Laboratory", "role": "Instructor", "institution": "NMIMS · MPSTME, Shirpur", "duration": "2025", "description": "Laboratory instruction and mentoring." },
     { "course": "Deep Learning", "role": "Instructor", "institution": "NMIMS · MPSTME, Shirpur", "duration": "2025", "description": "Course instruction and student support." },
