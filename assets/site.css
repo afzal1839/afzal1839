@@ -1,17 +1,17 @@
 /* ==========================================================================
    Afzal Ali — academic site
    A "first page of a paper" look: Computer Modern, ruled sections,
-   theorem callouts and a graph-paper band. Accent: deep teal.
+   theorem callouts and a graph-paper band. Accent: Oxford navy.
    ========================================================================== */
 
 :root {
-  --accent: #0f766e;          /* teal-700: links, buttons, rules            */
-  --accent-strong: #115e59;   /* teal-800: nav bar                          */
-  --accent-deep: #134e4a;     /* teal-900: footer                           */
-  --accent-soft: #ccfbf1;     /* teal-100: text on the band                 */
-  --band: #0f766e;
-  --nav: #115e59;
-  --footer: #134e4a;
+  --accent: #1e3a5f;          /* Oxford navy: buttons, rules, band          */
+  --accent-strong: #172e4d;   /* navy 800: nav bar, hover                   */
+  --accent-deep: #0f213a;     /* navy 900: footer                           */
+  --accent-soft: #dbe7f5;     /* pale navy: text on the band                */
+  --band: #1e3a5f;
+  --nav: #172e4d;
+  --footer: #0f213a;
 
   --bg: #ffffff;
   --text: #111827;
@@ -24,7 +24,7 @@
   --rule-strong: #1f2937;
   --card: #ffffff;
   --card-hover: #f8fafc;
-  --link: #0f766e;
+  --link: #1f4e8c;
   --chip: #f3f4f6;
 
   --award-bg: #fffbeb;
@@ -47,10 +47,11 @@
 }
 
 html.dark {
-  --band: #134e4a;
-  --nav: #042f2e;
-  --footer: #042f2e;
-  --bg: #0b1514;
+  --band: #172e4d;
+  --nav: #0b1a2e;
+  --footer: #0b1a2e;
+  --accent-soft: #d6e4f5;
+  --bg: #0c1322;
   --text: #e5e7eb;
   --heading: #ffffff;
   --text-body: #e5e7eb;
@@ -59,16 +60,16 @@ html.dark {
   --faint: #9ca3af;
   --rule: #374151;
   --rule-strong: #9ca3af;
-  --card: #152826;
-  --card-hover: #1b322f;
-  --link: #5eead4;
-  --chip: #1f3330;
+  --card: #152238;
+  --card-hover: #1b2a44;
+  --link: #9cc0ef;
+  --chip: #1e2b42;
   --award-bg: rgba(146, 64, 14, .18);
   --award-text: #fde68a;
   --award-border: rgba(245, 158, 11, .5);
   --c1: #5eead4;  --c2: #93c5fd;  --c3: #fdba74;  --c4: #d8b4fe;
   --c5: #fcd34d;  --c6: #fda4af;  --c7: #86efac;
-  --fig-bg: #0f1d1c;
+  --fig-bg: #0f1a2c;
   --fig-ink: #e5e7eb;
   --fig-muted: #6b7280;
   --fig-edge: #334155;
@@ -172,7 +173,7 @@ html.dark .icon-moon { display: none; }
 .btn-quiet { background: transparent; color: var(--accent); }
 .btn-quiet:hover { background: var(--card-hover); }
 html.dark .btn { border-color: var(--link); }
-html.dark .btn-primary { background: var(--link); color: #042f2e; }
+html.dark .btn-primary { background: var(--link); color: #0b1a2e; }
 html.dark .btn-quiet { color: var(--link); }
 .site-band .btn-primary { background: #fff; color: var(--accent-deep); border-color: #fff; }
 .site-band .btn-primary:hover { background: var(--accent-soft); }
@@ -370,8 +371,8 @@ a.surface-card:hover, .surface-card-hover:hover { border-color: var(--link); }
 .skills-table dd { margin: 0; }
 
 /* ---------- footer ---------- */
-.site-footer { background: var(--footer); color: #f0fdfa; margin-top: 2rem; font-size: .875rem; line-height: 1.45; }
-.site-footer a { color: #f0fdfa; }
+.site-footer { background: var(--footer); color: #eef4fb; margin-top: 2rem; font-size: .875rem; line-height: 1.45; }
+.site-footer a { color: #eef4fb; }
 .footer-grid { display: grid; gap: 1.5rem; padding: 2rem 0 1.4rem; }
 @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; } }
 .footer-grid h2 { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--accent-soft); margin-bottom: .5rem; font-weight: 400; }
@@ -621,10 +622,10 @@ html.dark .fellow .agency { color: #6ee7b7; }
 
 /* full-screen view of one lab: simulator.html?run=<id> */
 .sim-page { min-height: 100vh; }
-.sim-page-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; padding: .6rem 1.2rem; background: var(--accent-deep, #134e4a); color: #fff; }
+.sim-page-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; padding: .6rem 1.2rem; background: var(--accent-deep, #0f213a); color: #fff; }
 .sim-page-bar h1 { font-size: 1.25rem; margin: 0; color: #fff; }
 .sim-page-bar .sim-article-links { margin-left: auto; }
-.sim-page-bar .meta-link, .sim-page-home { color: #ccfbf1; }
+.sim-page-bar .meta-link, .sim-page-home { color: var(--accent-soft); }
 .sim-page-home { text-decoration: none; font-variant: small-caps; letter-spacing: .04em; }
 .sim-page-main { padding: .8rem 1.2rem 2rem; max-width: 110rem; margin: 0 auto; }
 .sim-page-main > .sim-article-desc { margin: 0 0 .8rem; }
@@ -747,4 +748,4 @@ html.dark .sim-card-body .eyebrow { color: var(--link); }
 .pv-head { fill: var(--fig-muted); }
 .pv-centre { stroke: var(--fig-ink); stroke-width: 2.5; stroke-linecap: round; }
 .pv-chain { fill: none; stroke: var(--fig-edge); stroke-width: 2; }
-html.dark .pv-label { fill: #0f1d1c; }
+html.dark .pv-label { fill: #0f1a2c; }
