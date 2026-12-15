@@ -27,6 +27,7 @@ function pubRow(pub, data) {
   const meta = [
     `<span class="tag">${esc(TYPE_LABEL[pub.type] || pub.type || "Paper")}</span>`,
     v.full && pub.type !== "submitted" ? `<span class="muted">${esc(v.full)}${pub.year ? ` ${esc(pub.year)}` : ""}</span>` : "",
+    pub.note ? `<span class="muted">${esc(pub.note)}</span>` : "",
     pub.award ? `<span class="tag tag-award">★ ${esc(pub.award)}</span>` : "",
     showStatus ? `<span class="tag">${esc(pub.status === "Accepted" ? "To appear" : pub.status)}</span>` : "",
     pub.arxiv ? link(pub.arxiv, "arXiv") : "",
@@ -63,7 +64,7 @@ function wireAbstracts(container, data) {
 
 function emptyPublications() {
   return `<div class="empty-state"><strong>Papers in preparation.</strong>
-    Results from my Ph.D. work on weighted dispersion will appear here; see my <a href="timeline.html">timeline</a> for recent updates.</div>`;
+    Results from my Ph.D. work on dispersion of mobile agents will appear here; see my <a href="timeline.html">timeline</a> for recent updates.</div>`;
 }
 
 function entry({ title, when, sub, text, url }) {
@@ -88,13 +89,59 @@ function talkCard(t) {
   </article>`;
 }
 
-// Home page card, as on the group's site: name, one line, source.
+// ---------- home page simulator cards ----------
+// Each card opens with a small still figure of what the simulator shows, drawn in the site's colours
+// so it follows light and dark mode.
+const PV_NODES = [[42, 58], [98, 32], [152, 70], [96, 112], [46, 142], [206, 38], [264, 74], [212, 124], [276, 146], [150, 150]];
+const PV_EDGES = [[0, 1], [1, 2], [0, 3], [3, 2], [3, 4], [4, 9], [2, 5], [5, 6], [2, 7], [6, 7], [7, 8], [7, 9], [3, 9]];
+function pvGraph(mark) {
+  const edges = PV_EDGES.map(([a, b]) => `<line class="pv-edge" x1="${PV_NODES[a][0]}" y1="${PV_NODES[a][1]}" x2="${PV_NODES[b][0]}" y2="${PV_NODES[b][1]}"/>`).join("");
+  const nodes = PV_NODES.map(([cx, cy], i) => `<circle class="${mark[i] ? "pv-agent" : "pv-node"}" cx="${cx}" cy="${cy}" r="11"/>${mark[i] && mark[i] !== true ? `<text class="pv-label" x="${cx}" y="${cy + 4}">${mark[i]}</text>` : ""}`).join("");
+  return edges + nodes;
+}
+const SIM_PREVIEW = {
+  dispersion: () => pvGraph({ 0: 1, 1: 2, 2: 3, 3: 4, 5: 5 }) +
+    `<circle class="pv-ring" cx="42" cy="58" r="16"/><circle class="pv-group" cx="182" cy="97" r="10"/><text class="pv-label" x="182" y="101">3</text>`,
+  faults: () => pvGraph({ 0: 1, 1: 2, 2: 3, 3: 4, 6: 6 }) +
+    `<circle class="pv-node" cx="206" cy="38" r="11"/><path class="pv-crash" d="M199 31l14 14M213 31l-14 14"/>` +
+    `<path class="pv-byz" d="M212 111l13 13-13 13-13-13z"/><circle class="pv-group" cx="100" cy="146" r="10"/><text class="pv-label" x="100" y="150">2</text>`,
+  gathering: () => {
+    const pts = [[52, 44], [118, 30], [236, 40], [284, 92], [258, 150], [176, 156], [92, 150], [40, 104], [198, 92], [128, 108]];
+    const c = [160, 90];
+    return `<circle class="pv-sec" cx="160" cy="92" r="76"/>` +
+      pts.map(([x, y]) => `<line class="pv-arrow" x1="${x}" y1="${y}" x2="${x + (c[0] - x) * .42}" y2="${y + (c[1] - y) * .42}" marker-end="url(#pv-head)"/><circle class="pv-robot" cx="${x}" cy="${y}" r="7"/>`).join("") +
+      `<path class="pv-centre" d="M152 90h16M160 82v16"/>`;
+  },
+  ccm: () => {
+    const pts = Array.from({ length: 11 }, (_, i) => [34 + i * 25.2, 96 + Math.sin(i * .9) * 26]);
+    return `<polyline class="pv-chain" points="${pts.map((p) => p.join(",")).join(" ")}"/>` +
+      pts.map(([x, y], i) => `<circle class="${i % 4 === 0 ? "pv-agent" : "pv-robot"}" cx="${x}" cy="${y}" r="7"/>` +
+        (i % 4 === 0 ? `<line class="pv-arrow" x1="${x}" y1="${y - 14}" x2="${x + 16}" y2="${y - 28}" marker-end="url(#pv-head)"/>` : "")).join("");
+  },
+};
+function simPreview(id) {
+  const draw = SIM_PREVIEW[id];
+  if (!draw) return "";
+  return `<div class="sim-card-fig" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false">
+    <defs><marker id="pv-head" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="pv-head"/></marker></defs>
+    ${draw()}</svg></div>`.replaceAll("pv-head)", `pv-head-${id})`).replace('id="pv-head"', `id="pv-head-${id}"`);
+}
+
+// Home page card: a still of the simulator, its area, name, one line, and the same two actions on every card.
 function simCard(s) {
-  return `<article class="surface-card surface-card-hover sim-card">
-    <h3>${link(s.url, s.name)}</h3>
-    <p>${esc(s.description)}</p>
-    ${s.by ? `<p class="sim-by">By ${link(s.by_url, s.by)}</p>` : ""}
-    ${s.source_url ? `<p class="links">${link(s.source_url, "Source code")}</p>` : ""}
+  const run = s.lab ? s.url : `simulators.html#${s.id}`;
+  return `<article class="sim-card">
+    <a class="sim-card-media" href="${esc(run)}" tabindex="-1" aria-hidden="true">${simPreview(s.id)}</a>
+    <div class="sim-card-body">
+      ${s.category ? `<span class="eyebrow">${esc(s.category)}</span>` : ""}
+      <h3><a href="${esc(run)}">${esc(s.name)}</a></h3>
+      <p>${esc(s.summary || s.description)}</p>
+      ${s.by ? `<p class="sim-card-by">By ${link(s.by_url, s.by)}</p>` : ""}
+      <div class="sim-card-foot">
+        <a class="sim-card-run" href="${esc(run)}">Run simulator →</a>
+        ${s.source_url ? link(s.source_url, "Source", "meta-link") : ""}
+      </div>
+    </div>
   </article>`;
 }
 
@@ -187,7 +234,7 @@ function featuredResearch(data) {
   return `
     <div class="theorem featured-block">
       <h2 class="featured-title"><a href="research.html">Research</a></h2>
-      <p class="featured-text"><em>Weighted Dispersion of Mobile Agents.</em> ${esc(data.current_research.split(". ").slice(0, 2).join(". "))}.</p>
+      <p class="featured-text"><em>Dispersion of Mobile Agents.</em> ${esc(data.current_research.split(". ").slice(0, 2).join(". "))}.</p>
       <div class="featured-actions">
         <a class="btn btn-primary" href="research.html">Read more →</a>
         <a class="btn btn-quiet" href="simulators.html#dispersion">Try the simulator</a>
@@ -679,5 +726,6 @@ function renderCV(data) {
 const PAGES = {
   home: renderHome, research: renderResearch, "mobility-matters": renderMobilityMatters, publications: renderPublications, talks: renderTalks,
   simulators: renderSimulators, simulator: renderSimulator, visualizations: renderVisualizations, teaching: renderTeaching, timeline: renderTimeline, cv: renderCV,
+  notfound: () => {},
 };
 boot(async (data) => { indexPubs(data); await (PAGES[document.body.dataset.page] || renderHome)(data); });

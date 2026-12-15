@@ -70,6 +70,7 @@ To show a paper on a home research card, add its exact title to that theme's `se
 
 - `index.html`, `research.html`, `publications.html`, `talks.html`, `simulators.html`,
   `teaching.html`, `timeline.html`, `cv.html`: page skeletons (same nav bar in each)
+- `404.html`: shown by GitHub Pages for any missing address (its links resolve from `/afzal1839/`). `sitemap.xml` lists the pages for search engines.
 - `simulator.html?run=dispersion|faults|gathering`: one of our labs full screen ("Open full screen ↗")
 - `visualizations.html`: the six categories of the group's visualizations page: traversal, shortest paths, spanning trees, online algorithms, distributed agents, tools and slides
 - `mobility-matters.html`: a guide to the Mobility Matters atlas (all models, 64 problems, open problems, overviews, simulators, citation and references). Its data is `assets/data/mobility-matters.json`; the home page's Mobility Matters block takes its citation from the same file.
