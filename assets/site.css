@@ -24,7 +24,8 @@
   --rule-strong: #1f2937;
   --card: #ffffff;
   --card-hover: #f8fafc;
-  --link: #1f4e8c;
+  --link: #1d4ed8;
+  --link-line: #d1d5db;     /* faint underline under linked titles        */
   --chip: #f3f4f6;
 
   --award-bg: #fffbeb;
@@ -62,7 +63,8 @@ html.dark {
   --rule-strong: #9ca3af;
   --card: #152238;
   --card-hover: #1b2a44;
-  --link: #9cc0ef;
+  --link: #93c5fd;
+  --link-line: #4b5563;
   --chip: #1e2b42;
   --award-bg: rgba(146, 64, 14, .18);
   --award-text: #fde68a;
@@ -89,8 +91,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 img { max-width: 100%; display: block; }
-a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
+a { color: var(--link); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-line: underline; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+/* a whole item that is a link (news, timeline): text colour with a faint underline */
+.news-title > a, .tl-title > a { color: var(--text); text-decoration-line: underline; text-decoration-color: var(--link-line); text-underline-offset: 4px; }
+.news-title > a:hover, .tl-title > a:hover { color: var(--link); }
 h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
 main :is(h2, h3, h4) { color: var(--heading); }
 p { margin: 0 0 .9em; }
@@ -155,7 +161,8 @@ html.dark .icon-moon { display: none; }
 @media (min-width: 1280px) { .hero-name { font-size: 3.6rem; } }
 .hero-position { margin-top: .6rem; color: var(--accent-soft); }
 .hero-position strong { display: block; color: var(--accent-soft); font-size: 1rem; font-weight: 600; }
-.hero-position a { color: var(--accent-soft); }
+.hero-position a { color: var(--accent-soft); text-decoration-line: underline; text-decoration-color: rgba(219, 231, 245, .45); text-underline-offset: 4px; }
+.hero-position a:hover { color: #fff; text-decoration-color: #fff; }
 .hero-position span { display: block; font-size: .95rem; line-height: 1.35; }
 .abstract { margin: 1.6rem 0 0; font-size: 1.125rem; line-height: 1.625; }
 .abstract em { font-style: italic; }
