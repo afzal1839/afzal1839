@@ -75,7 +75,7 @@
   ],
 
   "education": [
-    { "degree": "Ph.D.", "field": "Computer Science and Engineering", "institution": "Indian Institute of Technology Indore", "url": "https://www.iiti.ac.in/", "start": "January 2026", "end": "", "note": "Distributed algorithms for mobile agents · Advisor: Dr. Debasish Pattanayak" },
+    { "degree": "Ph.D.", "field": "Computer Science and Engineering", "institution": "Indian Institute of Technology Indore", "url": "https://www.iiti.ac.in/", "start": "January 2026", "end": "", "note": "Coursework CGPA 8.5 / 10 · Distributed algorithms for mobile agents · Advisor: Dr. Debasish Pattanayak", "coursework": ["Advanced Algorithms", "Computer Vision", "Graph Theory", "Theory of Computation"] },
     { "degree": "M.Tech.", "field": "Advanced Computing (Department of Computer Science and Engineering)", "institution": "Maulana Azad National Institute of Technology, Bhopal", "url": "https://www.manit.ac.in/", "start": "September 2023", "end": "May 2025", "note": "CGPA 8.67 / 10 · Thesis: Optimizing K-Means Clustering with Privacy Budget Allocation Based on Variance and Sensitivity · Advisor: Dr. Nilay Khare", "coursework": ["Advanced Data Structures and Algorithms", "Machine Learning", "Deep Learning", "Soft Computing", "Probability and Applied Statistics"] },
     { "degree": "B.Tech.", "field": "Computer Science and Engineering", "institution": "Dr. Ambedkar Institute of Technology, Kanpur", "url": "", "start": "August 2019", "end": "August 2023", "note": "CGPA 8.4 / 10 · First Division with Distinction · Degree awarded by Dr. A. P. J. Abdul Kalam Technical University, Lucknow", "coursework": ["Algorithms and Data Structures", "Database Management Systems", "Operating Systems", "Computer Networks", "Cloud Computing"] }
   ],
