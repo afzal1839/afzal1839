@@ -240,7 +240,7 @@ main { padding-bottom: 3rem; }
   .split-wide { grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); }
   .split-even { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
 }
-.prose p { text-align: justify; hyphens: auto; font-size: 1.125rem; line-height: 1.625; color: var(--text-body); }
+.prose p { text-align: left; hyphens: manual; font-size: 1.125rem; line-height: 1.625; color: var(--text-body); }
 .muted { color: var(--muted); }
 .small { font-size: .88rem; }
 .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; color: var(--faint); }
