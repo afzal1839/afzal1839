@@ -20,6 +20,35 @@ const TYPE_ORDER = ["journal", "conference", "workshop", "submitted", "preprint"
 function indexPubs(data) { data.publications.forEach((p, i) => { p._i = i; }); }
 const sortedPubs = (pubs) => [...pubs].sort((a, b) => (b.year || 0) - (a.year || 0) || TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || sortKey(b.date) - sortKey(a.date));
 
+// BibTeX for a published or accepted paper, built from its data.json entry (none while under review).
+const BIB_KIND = { journal: "article", conference: "inproceedings", workshop: "inproceedings", preprint: "misc", thesis: "mastersthesis" };
+function bibtex(pub) {
+  const kind = BIB_KIND[pub.type];
+  if (!kind) return "";
+  const tex = (s) => String(s).replace(/([&%$#_])/g, "\\$1").replace(/[–—]/g, "--");
+  const surname = (pub.authors?.[0] || "").split(" ").pop();
+  const word = (pub.title.match(/[A-Za-z]{4,}/) || ["paper"])[0];
+  const v = venueOf(pub);
+  const venue = pub.conference?.booktitle || v.full;
+  const fields = [
+    ["author", (pub.authors || []).map(tex).join(" and ")],
+    ["title", `{${tex(pub.title)}}`],
+    [{ article: "journal", inproceedings: "booktitle", mastersthesis: "school", misc: "howpublished" }[kind], venue && tex(venue)],
+    ["year", pub.year],
+    ["doi", pub.doi && pub.doi.replace(/^https?:\/\/doi\.org\//, "")],
+    ["url", pub.doi ? "" : pub.arxiv || pub.url],
+    ["note", pub.status === "Accepted" && !pub.doi ? "To appear" : ""],
+  ].filter(([, val]) => val);
+  return `@${kind}{${surname}${pub.year || ""}${word},\n${fields.map(([k, val]) => `  ${k.padEnd(9)} = {${val}}`).join(",\n")}\n}`;
+}
+
+async function copyText(btn, text) {
+  const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+  catch { btn.textContent = "Select the text to copy"; }
+  setTimeout(() => { btn.textContent = label; }, 2000);
+}
+
 function pubRow(pub, data) {
   const v = venueOf(pub);
   const href = pub.doi ? (pub.doi.startsWith("http") ? pub.doi : `https://doi.org/${pub.doi}`) : (pub.url || pub.arxiv || "");
@@ -35,6 +64,7 @@ function pubRow(pub, data) {
     pub.slides ? link(pub.slides, "Slides") : "",
     pub.code ? link(pub.code, "Code") : "",
     pub.abstract ? `<button type="button" class="linkish" data-abstract="${pub._i}" aria-expanded="false">Abstract</button>` : "",
+    bibtex(pub) ? `<button type="button" class="linkish" data-bibtex="${pub._i}" aria-expanded="false">BibTeX</button>` : "",
   ].filter(Boolean).join("");
   return `
     <article class="pub-row" id="pub-${pub._i}">
@@ -43,21 +73,30 @@ function pubRow(pub, data) {
         ${v.short ? `<span class="pub-venue" title="${esc(v.full)}">${esc(v.short)}</span>` : ""}
       </div>
       <div class="pub-authors">${formatAuthors(pub.authors, data.common_authors)}</div>
+      ${pub.summary ? `<p class="pub-summary">${esc(pub.summary)}</p>` : ""}
       <div class="pub-meta">${meta}</div>
       <div class="pub-abstract" hidden></div>
+      <div class="pub-bibtex" hidden></div>
     </article>`;
 }
 
 function wireAbstracts(container, data) {
   container?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-abstract]");
+    const copy = e.target.closest("[data-copy-bibtex]");
+    if (copy) return void copyText(copy, copy.parentElement.querySelector("code").textContent);
+    const btn = e.target.closest("[data-abstract], [data-bibtex]");
     if (!btn) return;
     const row = btn.closest(".pub-row");
-    const box = row.querySelector(".pub-abstract");
+    const isBib = "bibtex" in btn.dataset;
+    const box = row.querySelector(isBib ? ".pub-bibtex" : ".pub-abstract");
     const open = box.hidden;
-    if (open && !box.textContent) box.textContent = data.publications[Number(btn.dataset.abstract)].abstract;
+    const pub = data.publications[Number(isBib ? btn.dataset.bibtex : btn.dataset.abstract)];
+    if (open && !box.textContent) {
+      if (isBib) box.innerHTML = `<button type="button" class="btn btn-quiet" data-copy-bibtex>Copy BibTeX</button><pre><code>${esc(bibtex(pub))}</code></pre>`;
+      else box.textContent = pub.abstract;
+    }
     box.hidden = !open;
-    row.classList.toggle("open", open);
+    row.classList.toggle("open", [...row.querySelectorAll(".pub-abstract, .pub-bibtex")].some((b) => !b.hidden));
     btn.setAttribute("aria-expanded", String(open));
   });
 }
@@ -238,7 +277,7 @@ function featuredResearch(data) {
   return `
     <div class="theorem featured-block">
       <h2 class="featured-title"><a href="research.html">Research</a></h2>
-      <p class="featured-text"><em>Dispersion of Mobile Agents.</em> ${esc(data.current_research.split(". ").slice(0, 2).join(". "))}.</p>
+      <p class="featured-text"><em>Dispersion of Mobile Agents.</em> ${esc(data.current_research)}</p>
       <div class="featured-actions">
         <a class="btn btn-primary" href="research.html">Read more →</a>
         <a class="btn btn-quiet" href="simulators.html#dispersion">Try the simulator</a>
@@ -385,13 +424,17 @@ async function renderHome(data) {
     <li><span class="news-date">${shortDate(n.date)}</span>
     <span class="news-title">${n.url ? link(n.url, n.title) : orgText(n.title)}</span></li>`).join(""));
 
+  // Papers first, as on most researchers' home pages; the theme cards then list only papers not shown above.
+  const recent = sortedPubs(data.publications.filter((p) => p.type !== "thesis")).slice(0, 4);
+  const recentBox = $("#recent_pubs");
+  if (recentBox) { recentBox.innerHTML = recent.length ? recent.map((p) => pubRow(p, data)).join("") : emptyPublications(); wireAbstracts(recentBox, data); }
   const byTitle = new Map(data.publications.filter((p) => p.type !== "thesis").map((p) => [p.title, p]));
   set("#themes", data.research_themes.map((t) => {
-    const papers = (t.selected_papers || []).map((title) => byTitle.get(title)).filter(Boolean);
+    const papers = (t.selected_papers || []).map((title) => byTitle.get(title)).filter((p) => p && !recent.includes(p));
     const list = papers.length ? `<ul class="theme-papers">${papers.map((p) => {
       const v = venueOf(p);
       return `<li>${link(`publications.html#pub-${p._i}`, p.title)}<br><b>${esc(v.short.toUpperCase())}${p.type === "submitted" ? "" : ` ${esc(p.year)}`}</b></li>`;
-    }).join("")}</ul>` : `<ul class="theme-papers"><li class="muted">Papers in preparation.</li></ul>`;
+    }).join("")}</ul>` : "";
     return `<article class="surface-card theme-card" id="theme-${data.research_themes.indexOf(t) + 1}">
       <span class="eyebrow">${esc(t.status || "")}</span>
       <h3><span class="light-dot" aria-hidden="true"></span>${esc(t.title)}</h3>
@@ -443,6 +486,9 @@ function renderResearch(data) {
       ${link("simulators.html#dispersion", "Dispersion simulator", "btn btn-primary")}
       ${link(mmLink("problem/dispersion/"), "Dispersion in Mobility Matters", "btn btn-quiet")}
     </div>`);
+  set("#start_steps", (data.start_here || []).map((s) => `
+    <li><span class="eyebrow">${esc(s.step)}</span><h3>${link(s.url, s.title)}</h3><p>${esc(s.text)}</p></li>`).join(""));
+  if (!(data.start_here || []).length) hideSection("#start_steps");
   set("#areas", `<ul class="chips">${data.research_interests.map((r) => `<li class="chip">${esc(r)}</li>`).join("")}</ul>`);
   set("#problems_grid", data.problems.map((p) => `
     <article class="surface-card problem-card">
@@ -708,6 +754,10 @@ function renderCV(data) {
       <div class="stat"><span>Advisor</span><b>${link(me.supervisor.url, me.supervisor.name)}</b></div>
       <div class="stat"><span>Since</span><b>${current ? shortDate(current.start) : "—"}</b></div>
     </div>`);
+  if (me.intro_bio) {
+    set("#cv_intro_bio", `<p>${esc(me.intro_bio)}</p><button type="button" class="btn btn-quiet" id="copy_bio">Copy this bio</button>`);
+    $("#copy_bio").addEventListener("click", (e) => copyText(e.currentTarget, me.intro_bio));
+  } else hideSection("#cv_intro_bio");
   set("#cv_interests", `<ul class="chips">${data.research_interests.map((r) => `<li class="chip">${esc(r)}</li>`).join("")}</ul>`);
   set("#cv_education", data.education.map((e) => entry({ title: `${e.degree}, ${e.field}`, when: range(e.start, e.end), sub: e.institution, text: [e.note, e.coursework ? `Coursework: ${e.coursework.join(", ")}` : ""].filter(Boolean).join(" · ") })).join(""));
   set("#cv_experience", data.positions.map((p) => entry({ title: p.title, when: range(p.start, p.end), sub: p.institution, text: p.description })).join(""));

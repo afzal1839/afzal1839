@@ -16,10 +16,12 @@ Almost everything lives in **`data.json`**. Edit it and push; no build step is n
 | `last_updated` | Footer "Last updated" date |
 | `about_me` | Name, position, bio paragraphs (`short_bio`), phrases auto-linked in the bio (`bio_links`), profile links (`links`: email, scholar, orcid, dblp, github, linkedin; empty ones are hidden) |
 | `about_me.mobility_matters` | The Mobility Matters callout (home) and panel (Research): description, stats, the four models, links |
+| `about_me.intro_bio` | Short third-person bio on the CV page, with a copy button, for people introducing you at a talk |
 | `about_me.research_notes` | Research Notes callout on the Research page |
 | `news` | Home page news (newest 6 shown). Add `"timeline": false` to keep an item off the timeline |
 | `education`, `positions`, `responsibilities` | CV and timeline |
 | `research_interests`, `current_research` | Chips on About/Research/CV and the current-research text |
+| `start_here` | "New to dispersion? Start here" on the Research page: `[{ "step", "title", "text", "url" }]` |
 | `research_themes` | The four research cards on the home page; `selected_papers` lists paper titles, `mm` a Mobility Matters path |
 | `problems`, `why_distributed`, `recommended_books` | Research page |
 | `publications` | Publications page, home research cards, CV, timeline, site search |
@@ -50,6 +52,7 @@ To add Google Scholar, ORCID or DBLP, paste the full profile URL into `about_me.
   "keywords": ["Dispersion", "Weighted graphs"],
   "doi": "10.1145/xxxxxxx",
   "arxiv": "https://arxiv.org/abs/xxxx.xxxxx",
+  "summary": "One plain sentence: what the paper shows.",
   "abstract": "One-paragraph abstract."
 }
 ```
@@ -57,6 +60,8 @@ To add Google Scholar, ORCID or DBLP, paste the full profile URL into `about_me.
 Use `"type": "journal"` with `"journal": { "short": …, "full": … }` for journal papers. Other types:
 `workshop`, `submitted` (shown as "Under review"), `preprint`, `poster`, `thesis`. Optional extra
 fields: `award`, `pdf`, `slides`, `code`, `url`, `venue_short`. Your own name is bolded automatically.
+A BibTeX entry is built for every paper except those under review; add `"booktitle"` inside `conference` if the
+`full` name carries extra text such as the place and dates. The home page shows the newest four papers.
 To show a paper on a home research card, add its exact title to that theme's `selected_papers`.
 
 ### Adding a talk

@@ -12,6 +12,7 @@
       "I am a Ph.D. scholar in the Department of Computer Science and Engineering at the Indian Institute of Technology Indore, where I joined in January 2026 under the supervision of Dr. Debasish Pattanayak. My research is on distributed algorithms for mobile agents and mobile robots: how simple, memory-limited entities that see only their surroundings can coordinate to explore, disperse, gather and form patterns, on graphs and in the plane, and how much failure they can tolerate. My current work is on dispersion of mobile agents, including weighted dispersion, where edges have lengths and the cost that matters is the distance the agents travel.",
       "Before my Ph.D., I completed my M.Tech. in Advanced Computing, in the Computer Science and Engineering department of Maulana Azad National Institute of Technology, Bhopal, where my thesis with Dr. Nilay Khare was on differentially private k-means clustering, and my B.Tech. in Computer Science and Engineering at Dr. Ambedkar Institute of Technology, Kanpur. I taught Data Structures and Algorithms and Deep Learning as an Assistant Professor at NMIMS (MPSTME, Shirpur), and assisted the Data Structures and Algorithms laboratory at MANIT."
     ],
+    "intro_bio": "Afzal Ali is a Ph.D. scholar in Computer Science and Engineering at the Indian Institute of Technology Indore, supervised by Dr. Debasish Pattanayak. Afzal works on distributed algorithms for mobile agents and mobile robots, currently on dispersion, including weighted dispersion, where the cost is the distance the agents travel. Before the Ph.D., Afzal completed an M.Tech. in Advanced Computing at MANIT Bhopal, with a thesis on differentially private k-means clustering, and taught Data Structures and Algorithms and Deep Learning as an Assistant Professor at NMIMS (MPSTME, Shirpur).",
     "bio_links": {
       "Dr. Debasish Pattanayak": "https://debasishpattanayak.com/",
       "Indian Institute of Technology Indore": "https://www.iiti.ac.in/",
@@ -110,6 +111,13 @@
   ],
 
   "current_research": "Dispersion asks k mobile agents, starting at arbitrary nodes of an anonymous port-labelled graph, to reach a configuration with at most one agent per node. Classical work measures rounds and memory. In weighted dispersion the edges have lengths, so an agent that crosses a long edge pays for it, and the natural objectives become the total and the maximum distance travelled. I study algorithms and lower bounds for this setting: how much the weights change the picture, which classical techniques (depth-first traversal, merging groups, sibling exploration) survive, and what the agents must know about the weights in advance.",
+  "start_here": [
+    { "step": "See it", "title": "Run the Dispersion Lab", "text": "Watch agents spread from one node until every node holds one, then switch edge weights on and compare rounds with distance.", "url": "simulators.html#dispersion" },
+    { "step": "Read the first paper", "title": "Dispersion of Mobile Robots: A Study of Memory-Time Trade-offs", "text": "Augustine and Moses (2018) posed the problem and asked how memory and time trade off.", "url": "https://doi.org/10.1145/3154273.3154293" },
+    { "step": "Know what is known", "title": "Dispersion in Mobility Matters", "text": "Each setting of the problem with its best known bounds, the papers behind them and what is still open.", "url": "https://debasishpattanayak.com/mobility-matters/problem/dispersion/" },
+    { "step": "Build the background", "title": "Distributed Algorithms 2020", "text": "The free textbook by Hirvonen and Suomela: port numbering, the LOCAL and CONGEST models, and how lower bounds are proved.", "url": "https://jukkasuomela.fi/da2020/" },
+    { "step": "Try an open question", "title": "Dispersion with optimal memory and termination", "text": "One of the priority open problems in the atlas: the best time and memory at once, with agents that know when to stop.", "url": "mobility-matters.html#open-4" }
+  ],
 
   "research_themes": [
     { "title": "Dispersion of Mobile Agents", "status": "Current Ph.D. focus", "description": "Spreading k agents over an anonymous graph so that every node holds at most one, with limited memory, local views and asynchrony, including weighted graphs, where the cost is the distance the agents travel.", "mm": "problem/dispersion/", "selected_papers": [] },
@@ -156,17 +164,19 @@
       "status": "Under review",
       "note": "Also my M.Tech. thesis, MANIT Bhopal (advisor: Dr. Nilay Khare).",
       "keywords": ["Differential privacy", "Clustering"],
+      "summary": "Spending more of the privacy budget on high-variance, low-sensitivity features keeps private k-means clusters tighter and better separated than splitting the budget evenly.",
       "abstract": "A privacy budget allocation for differentially private k-means that spends more of the budget on features with higher variance and lower sensitivity, using the Laplace mechanism. Compared with uniform allocation, it better preserves cluster cohesion and separation; experiments on healthcare datasets show strong privacy guarantees with little loss in clustering utility."
     },
     {
       "title": "Advanced Privacy Mechanisms: From K-Anonymity to Differential Privacy in Real-World Applications",
       "authors": ["Afzal Ali", "Sreemoyee Biswas", "Nilay Khare", "Mansi Gyanchandani"],
       "type": "conference",
-      "conference": { "short": "ICIDS", "full": "International Conference on Innovations in Data Science (ICIDS 2024), Manipal University Jaipur, 28–29 November 2024 · Springer, Scopus-indexed proceedings" },
+      "conference": { "short": "ICIDS", "booktitle": "International Conference on Innovations in Data Science (ICIDS 2024)", "full": "International Conference on Innovations in Data Science (ICIDS 2024), Manipal University Jaipur, 28–29 November 2024 · Springer, Scopus-indexed proceedings" },
       "year": 2024,
       "date": "November 2024",
       "status": "Accepted",
       "keywords": ["Data privacy", "Differential privacy", "Survey"],
+      "summary": "A survey of how privacy-preserving data publishing moved from k-anonymity to differential privacy, and why classical anonymisation breaks on data that keeps changing.",
       "abstract": "A review of privacy-preserving data publishing, from k-anonymity through l-diversity and t-closeness to differential privacy. It identifies why classical anonymisation breaks on dynamic, continuously updated datasets, surveys algorithms that make anonymisation more efficient (such as flexible partitioning and probabilistic structures like Cuckoo filters), and discusses the privacy-utility trade-off in sensitive domains such as healthcare and finance."
     }
   ],
