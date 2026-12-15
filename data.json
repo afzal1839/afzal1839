@@ -68,7 +68,7 @@
     { "date": "December 2025", "title": "Received the offer of admission to the Ph.D. programme in CSE at IIT Indore." },
     { "date": "2025", "timeline": false, "title": "Joined NMIMS (MPSTME, Shirpur) as an Assistant Professor, teaching Data Structures and Algorithms and Deep Learning." },
     { "date": "May 2025", "timeline": false, "title": "Completed M.Tech. in Advanced Computing (Department of Computer Science and Engineering) at MANIT Bhopal, CGPA 8.67/10, with a thesis on privacy budget allocation for differentially private k-means." },
-    { "date": "November 2024", "title": "Presented our paper on privacy mechanisms, from k-anonymity to differential privacy, at the International Conference on Innovations in Data Science (ICIDS 2024), Manipal University Jaipur; accepted for the Springer proceedings.", "url": "publications.html" },
+    { "date": "November 2024", "timeline": false, "title": "Presented our paper on privacy mechanisms, from k-anonymity to differential privacy, at the International Conference on Innovations in Data Science (ICIDS 2024), Manipal University Jaipur; accepted for the Springer proceedings.", "url": "talks.html" },
     { "date": "August 2024", "timeline": false, "title": "Started as Teaching Assistant for the Data Structures and Algorithms Laboratory at MANIT Bhopal." },
     { "date": "August 2023", "timeline": false, "title": "Completed B.Tech. in Computer Science and Engineering at Dr. Ambedkar Institute of Technology, Kanpur." },
     { "date": "2023", "title": "Qualified GATE 2023 in Computer Science and Information Technology (also qualified in 2022)." }
@@ -205,7 +205,9 @@
     "Mansi Gyanchandani": { "url": "" }
   },
 
-  "talks": [],
+  "talks": [
+    { "title": "Advanced Privacy Mechanisms: From K-Anonymity to Differential Privacy in Real-World Applications", "event": "International Conference on Innovations in Data Science (ICIDS 2024)", "place": "Manipal University Jaipur", "date": "November 2024", "paper": "Advanced Privacy Mechanisms: From K-Anonymity to Differential Privacy in Real-World Applications" }
+  ],
   "homepage_talks": [],
 
   "teaching": [

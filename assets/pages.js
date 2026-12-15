@@ -17,7 +17,14 @@ const TYPE_LABEL = { journal: "Journal", conference: "Conference", workshop: "Wo
 const TYPE_ORDER = ["journal", "conference", "workshop", "submitted", "preprint", "poster", "thesis"];
 
 // ---------- publications ----------
-function indexPubs(data) { data.publications.forEach((p, i) => { p._i = i; }); }
+function indexPubs(data) {
+  data.publications.forEach((p, i) => { p._i = i; });
+  // a talk about one of the papers names it by its exact title ("paper") and gets a link to it
+  (data.talks || []).forEach((t) => {
+    const p = t.paper && data.publications.find((x) => x.title === t.paper);
+    if (p) t.links = { paper: `publications.html#pub-${p._i}`, ...t.links };
+  });
+}
 const sortedPubs = (pubs) => [...pubs].sort((a, b) => (b.year || 0) - (a.year || 0) || TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || sortKey(b.date) - sortKey(a.date));
 
 // BibTeX for a published or accepted paper, built from its data.json entry (none while under review).

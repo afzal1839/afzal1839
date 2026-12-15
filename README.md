@@ -68,7 +68,7 @@ To show a paper on a home research card, add its exact title to that theme's `se
 
 ```json
 { "title": "Talk title", "event": "Workshop name", "place": "IIT Indore", "date": "10 October 2026",
-  "links": { "slides": "https://…", "video": "https://…" } }
+  "paper": "Exact title of the paper, if the talk is about one", "links": { "slides": "https://…", "video": "https://…" } }
 ```
 
 ## Files
