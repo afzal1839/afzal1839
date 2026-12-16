@@ -858,7 +858,7 @@ html.dark { --pz-agent: #2f62a3; --pz-move: #fdba74; }
   .pz-invite-body { padding: 1.1rem 1.4rem 1.1rem 0; }
 }
 
-/* ---------- what's new in the field (field.html and the home page) ---------- */
+/* ---------- what's new in the field (field.html) ---------- */
 .field-checked { margin: 0 0 .7rem; color: var(--muted); }
 .field-topics { margin-bottom: 1.2rem; }
 .field-topic { padding: .3rem .7rem; font-size: .9rem; background: var(--bg); color: var(--text); border: 1px solid var(--rule); border-radius: var(--radius); cursor: pointer; }
@@ -869,12 +869,3 @@ html.dark { --pz-agent: #2f62a3; --pz-move: #fdba74; }
 #field_list .pub-group-label h3 { font-size: 1.15rem; }
 #field_list .pub-title { font-size: 1.05rem; }
 #field_list .pub-abstract { overflow-wrap: anywhere; }
-.field-intro { color: var(--muted); margin: 0 0 .4rem; }
-.field-home { list-style: none; margin: 0; padding: 0; }
-.field-home li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: .8rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
-.field-home li:last-child { border-bottom: 0; }
-.field-home a { color: var(--text); text-decoration-line: underline; text-decoration-color: var(--link-line); text-underline-offset: 4px; }
-.field-home a:hover { color: var(--link); }
-.field-when { color: var(--muted); font-variant-numeric: tabular-nums; }
-.field-topic-name { color: var(--muted); font-size: .88rem; white-space: nowrap; margin-left: .4rem; }
-@media (max-width: 640px) { .field-home li { grid-template-columns: 1fr; gap: 0; } .field-topic-name { display: block; margin-left: 0; } }

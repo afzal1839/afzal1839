@@ -78,7 +78,7 @@ To show a paper on a home research card, add its exact title to that theme's `se
   `teaching.html`, `timeline.html`, `cv.html`: page skeletons (same nav bar in each)
 - `404.html`: shown by GitHub Pages for any missing address (its links resolve from `/afzal1839/`). `sitemap.xml` lists the pages for search engines.
 - `simulator.html?run=dispersion|faults|gathering`: one of our labs full screen ("Open full screen ↗")
-- `field.html`: "What's new in the field", recent arXiv papers on our topics, also shown on the home page. It updates itself, see below
+- `field.html`: "What's new in the field", recent arXiv papers on our topics. It updates itself, see below
 - `puzzle.html`: "You are the agents", a daily puzzle about weighted dispersion. No upkeep: the date picks the graph, so everyone gets the same one. `?day=2026-12-16` opens a given day and `?level=small|medium|large&seed=42` a practice puzzle. First-try results are kept only in the visitor's browser
 - `visualizations.html`: the six categories of the group's visualizations page: traversal, shortest paths, spanning trees, online algorithms, distributed agents, tools and slides
 - `mobility-matters.html`: a guide to the Mobility Matters atlas (all models, 64 problems, open problems, overviews, simulators, citation and references). Its data is `assets/data/mobility-matters.json`; the home page's Mobility Matters block takes its citation from the same file.

@@ -2,7 +2,7 @@
 
     python tools/field-news.py [--show-dropped]
 
-Writes assets/data/field-news.json, which field.html and the home page read. GitHub runs this
+Writes assets/data/field-news.json, which field.html reads. GitHub runs this
 every week (.github/workflows/field-news.yml). It needs only the Python standard library.
 
 Papers are chosen by the keyword rules below, not by a person or a language model. To follow

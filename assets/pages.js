@@ -475,7 +475,6 @@ async function renderHome(data) {
   else hideSection("#fellowships_list");
 
   set(".pz-invite-fig", puzzlePreview());
-  renderFieldHome(data);
   set("#sims_grid", data.simulators.filter((s) => s.featured_on_homepage !== false).map((s) => simCard(s)).join(""));
 
   const outreach = data.outreach || [];
@@ -815,8 +814,6 @@ async function loadField(data) {
   });
   return field;
 }
-// Maths as plain text, for the home page.
-const plainMath = (s) => s.replace(/\$([^$]*)\$/g, (_, m) => m.replace(/\\[a-zA-Z]+|[{}\\]/g, ""));
 const fullDate = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 const dayMonth = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
@@ -863,15 +860,6 @@ async function renderField(data) {
     b.setAttribute("aria-expanded", String(!box.hidden));
   });
   draw("");
-}
-
-// Home page: the five newest papers. The section stays hidden if the list cannot be read.
-async function renderFieldHome(data) {
-  try {
-    const { papers } = await loadField(data);
-    if (!papers.length) return hideSection("#field_home");
-    set("#field_home", papers.slice(0, 5).map((p) => `<li><span class="field-when">${dayMonth(p.day)}</span><span><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(plainMath(p.title))}</a> <span class="field-topic-name">${esc(p.topicName)}</span></span></li>`).join(""));
-  } catch { hideSection("#field_home"); }
 }
 
 // ---------- puzzle ----------
