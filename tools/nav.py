@@ -7,7 +7,8 @@ ITEMS = [("index.html", "Home"), ("research.html", "Research"), ("mobility-matte
          ("talks.html", "Talks"), ("simulators.html", "Simulators"), ("teaching.html", "Teaching"),
          ("timeline.html", "Timeline"), ("cv.html", "CV")]
 
-EXTRA = {"visualizations.html": "simulators.html", "puzzle.html": "simulators.html", "field.html": "research.html"}   # pages outside the nav, and which item they belong to
+EXTRA = {"visualizations.html": "simulators.html", "puzzle.html": "simulators.html", "field.html": "research.html",
+         "404.html": ""}   # pages outside the nav, and which item they belong to
 
 def nav(current):
     current = EXTRA.get(current, current)
@@ -17,7 +18,9 @@ def nav(current):
         for h, t in ITEMS)
     return f'''<nav class="site-nav" aria-label="Main">
     <div class="page-shell">
-      <div class="nav-scroll">
+      <a class="nav-brand" href="index.html">Afzal Ali</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav_pages">Menu</button>
+      <div class="nav-scroll" id="nav_pages">
         <ul class="nav-list">
 {lis}
         </ul>

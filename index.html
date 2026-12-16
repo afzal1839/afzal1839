@@ -42,7 +42,9 @@
 
   <nav class="site-nav" aria-label="Main">
     <div class="page-shell">
-      <div class="nav-scroll">
+      <a class="nav-brand" href="index.html">Afzal Ali</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav_pages">Menu</button>
+      <div class="nav-scroll" id="nav_pages">
         <ul class="nav-list">
           <li><a class="nav-link nav-link-active" aria-current="page" href="index.html">Home</a></li>
           <li><a class="nav-link" href="research.html">Research</a></li>
@@ -81,7 +83,8 @@
           </div>
         </div>
 
-        <p class="abstract"><b>Abstract.</b> <em>I study what teams of simple mobile agents and robots can compute together, without any central control. My current work is on dispersion, where agents that see only their surroundings must spread out so that every node of a network holds one agent; more broadly, I work on exploration, gathering, pattern formation and fault tolerance for mobile agents and robot swarms.</em></p>
+        <p class="hero-question">How can a team of simple robots work together with no leader and no map?</p>
+        <p class="hero-answer">I design algorithms for this and study their limits. My Ph.D. is on <b>dispersion</b>: agents that see only their surroundings must spread out until every node of a network holds one.</p>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="publications.html">Publications</a>
@@ -110,6 +113,12 @@
   </header>
 
   <main class="page-shell">
+    <nav class="ways" aria-label="Where to start">
+      <a class="surface-card" href="research.html#start-here"><b>New to this topic?</b>Understand dispersion in five steps.<span>Start here →</span></a>
+      <a class="surface-card" href="publications.html"><b>Working in this area?</b>Papers, with a short summary of each.<span>See publications →</span></a>
+      <a class="surface-card" href="puzzle.html"><b>Just curious?</b>Lead the agents yourself.<span>Play today's puzzle →</span></a>
+    </nav>
+
     <!-- Featured projects, each set as a theorem-like block: Mobility Matters and my research -->
     <section id="featured" class="featured-grid" aria-label="Featured projects"></section>
 

@@ -132,6 +132,22 @@ export function setupDarkMode() {
   });
 }
 
+// On narrow screens the nine pages sit behind a Menu button.
+export function setupMenu() {
+  const btn = document.querySelector(".nav-menu"), pages = document.getElementById("nav_pages");
+  if (!btn || !pages) return;
+  const show = (open) => {
+    pages.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Close" : "Menu";
+  };
+  btn.addEventListener("click", () => show(!pages.classList.contains("is-open")));
+  document.addEventListener("click", (e) => { if (!e.target.closest(".site-nav")) show(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pages.classList.contains("is-open")) { show(false); btn.focus(); }
+  });
+}
+
 export function setupGoToTop() {
   const btn = document.getElementById("goToTop");
   if (!btn) return;
@@ -244,6 +260,7 @@ export function renderError(target, err) {
 // Run the common page setup, then the page-specific renderer.
 export async function boot(render) {
   setupDarkMode();
+  setupMenu();
   setupGoToTop();
   try {
     const data = await loadData();
