@@ -64,7 +64,7 @@
     </div>
   </nav>
 
-  <!-- Title block, the question, and the robots animation (assets/figure.js). -->
+  <!-- Title block, abstract and Figure 1: the first page of a paper. -->
   <header class="site-band">
     <div class="page-shell hero">
       <div>
@@ -96,17 +96,18 @@
       </div>
 
       <figure class="figure" id="figure1">
-        <div class="robots-frame">
-          <canvas aria-label="Animation: a team of robots explores an unknown map and leaves one robot at every node" role="img"></canvas>
-          <p class="robots-status" data-fig-status></p>
+        <div class="figure-frame">
+          <canvas aria-label="Animation: mobile agents dispersing over a graph, one agent per node" role="img"></canvas>
+          <div class="figure-controls">
+            <a class="fig-btn fig-open" data-fig-open href="simulators.html#dispersion">Open in simulator ↗</a>
+            <button type="button" class="fig-btn" data-fig-pause aria-pressed="false">Pause</button>
+            <button type="button" class="fig-btn" data-fig-new>New run</button>
+          </div>
         </div>
-        <figcaption><b>The robots have no map.</b> They see only the node they stand on and the paths leaving it. At each new node one robot stays, and the rest walk on.</figcaption>
-        <div class="robots-actions">
-          <button type="button" data-fig-map>Show the whole map</button>
-          <button type="button" data-fig-new>New map</button>
-          <button type="button" data-fig-pause>Pause</button>
-          <a href="puzzle.html">Try it yourself →</a>
-        </div>
+        <figcaption>
+          <span data-fig-caption><b>Figure 1:</b> <i>Rooted dispersion.</i> All agents start at one node and move together along a depth-first traversal, settling one agent on every empty node.</span>
+          <ul class="fig-tabs" data-fig-tabs role="tablist" aria-label="Sub-figures"></ul>
+        </figcaption>
       </figure>
     </div>
   </header>

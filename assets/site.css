@@ -46,7 +46,7 @@
 
   /* blocks: cards and panels float just above the page */
   --radius-block: 4px;
-  --radius-photo: 12px;      /* profile photo and the robots frame */
+  --radius-photo: 12px;      /* profile photo and Figure 1 */
   --block-edge: #c6d0dd;
   --lift: 0 1px 2px rgba(15, 33, 58, .12), 0 4px 8px -2px rgba(15, 33, 58, .12), 0 14px 26px -10px rgba(15, 33, 58, .28);
   --lift-high: 0 2px 4px rgba(15, 33, 58, .12), 0 12px 18px -4px rgba(15, 33, 58, .16), 0 28px 42px -14px rgba(15, 33, 58, .38);
@@ -223,7 +223,7 @@ html.dark .btn-quiet { color: var(--link); }
 .social-link:hover { transform: translateY(-2px); }
 .social-link svg { width: 1.05rem; height: 1.05rem; }
 
-/* ---------- figures: simulator frames, and the robots on the home page ---------- */
+/* ---------- Figure 1 ---------- */
 .figure { margin: 0; }
 .figure-frame {
   position: relative; aspect-ratio: 4 / 3; background: var(--fig-bg); border-radius: var(--radius);
@@ -231,14 +231,35 @@ html.dark .btn-quiet { color: var(--link); }
 }
 @media (min-width: 1024px) { .figure-frame { aspect-ratio: 3 / 2; } }
 .figure-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.figure figcaption { margin-top: .85rem; font-size: 1.02rem; color: var(--accent-soft); line-height: 1.5; }
+.figure-controls { position: absolute; top: .45rem; right: .45rem; display: flex; gap: .3rem; }
+.fig-btn {
+  border: 1px solid var(--rule); background: var(--fig-bg); color: var(--fig-ink); border-radius: var(--radius);
+  font-size: .72rem; padding: .15rem .45rem; cursor: pointer; opacity: .85;
+}
+.fig-btn:hover { opacity: 1; }
+.figure figcaption { margin-top: .8rem; font-size: .95rem; color: var(--accent-soft); line-height: 1.5; }
 .figure figcaption b { color: #fff; }
-.robots-frame { position: relative; aspect-ratio: 3 / 2; border: 1px solid rgba(255,255,255,.3); border-radius: var(--radius-photo); background: rgba(9, 22, 41, .6); overflow: hidden; }
-.robots-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.robots-status { position: absolute; left: .9rem; top: .65rem; margin: 0; color: var(--accent-soft); font-size: .95rem; pointer-events: none; }
-.robots-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
-.robots-actions :is(button, a) { padding: .3rem .8rem; border: 1px solid rgba(255,255,255,.5); border-radius: var(--radius-block); background: none; color: #fff; font: inherit; font-size: .95rem; text-decoration: none; cursor: pointer; }
-.robots-actions :is(button, a):hover { background: rgba(255,255,255,.12); }
+.figure figcaption i { color: #fff; }
+.fig-tabs { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .45rem; padding: 0; list-style: none; }
+.fig-tab {
+  background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent-soft); font-size: .92rem;
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px;
+}
+.fig-tab:hover { color: #fff; text-decoration-color: rgba(255,255,255,.5); }
+.fig-tab[aria-selected="true"] { color: #fff; font-weight: 700; text-decoration-color: #fff; }
+
+/* Figure 1 has no background of its own: the navy band and its squares show through. The canvas is
+   painted in the band colour, and lighten keeps whatever is brighter, so the squares stay visible. */
+#figure1 .figure-frame {
+  --fig-bg: var(--band); --fig-ink: #f1f5f9; --fig-muted: #c3d2e5; --fig-edge: #8aa3c2; --rule: rgba(255,255,255,.35);
+  --c1: #5eead4; --c2: #93c5fd; --c3: #fdba74; --c4: #d8b4fe; --c5: #fcd34d; --c6: #fda4af; --c7: #86efac;
+  background: none; border-color: rgba(255,255,255,.4); border-radius: var(--radius-photo); aspect-ratio: 6 / 5;
+}
+/* the buttons get their own strip, so they never cover the status line */
+#figure1 canvas { height: calc(100% - 2.6rem); mix-blend-mode: lighten; }
+#figure1 .figure-controls { top: auto; right: 0; bottom: 0; left: 0; height: 2.6rem; padding: 0 .6rem; align-items: center; justify-content: flex-end; border-top: 1px solid rgba(255,255,255,.25); }
+#figure1 .fig-btn { font-size: .82rem; padding: .2rem .6rem; opacity: 1; }
+@media (min-width: 1024px) { #figure1 .figure-frame { aspect-ratio: 7 / 5; } }
 
 /* ---------- sections ---------- */
 main { padding-bottom: 3rem; }
@@ -738,6 +759,8 @@ a.viz-card { display: flex; text-decoration: none; }
 .footer-grid ul.footer-links li { margin: 0; }
 .footer-grid a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 p.footer-base { display: block; margin: 0; }
+a.fig-btn { text-decoration: none; display: inline-flex; align-items: center; }
+.figure-controls a.fig-btn, .site-band .figure-controls a.fig-btn { color: var(--fig-ink); }
 .sim-list > *, .sim-embed, .sim-embed-own > * { min-width: 0; }
 .outreach-item + .outreach-item { margin-top: 1.4rem; }
 .outreach-item h3 { margin: 0; font-size: 1.15rem; }
