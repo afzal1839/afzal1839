@@ -4,8 +4,8 @@ Personal academic website of **Afzal Ali**, Ph.D. scholar in Computer Science an
 Live at <https://afzal1839.github.io/afzal1839/> (GitHub Pages, `main` branch, repository root).
 
 The design follows the "first page of a paper" style: Computer Modern type, ruled sections,
-theorem-style callouts, a graph-paper band, and an animated **Figure 1** showing mobile agents
-dispersing over a graph.
+theorem-style callouts and a graph-paper band. Beside the profile, an animation shows dispersion
+as the robots see it: only the part of the map they have found.
 
 ## Updating the content
 
@@ -87,9 +87,9 @@ To show a paper on a home research card, add its exact title to that theme's `se
 - `assets/site.css`: styles (colours are CSS variables at the top; dark mode via `html.dark`)
 - `assets/shared.js`: data loading, dark mode, footer, icons, date helpers, site search
 - `assets/pages.js`: renders each page from `data.json`
-- `assets/figure.js`: the Figure 1 animation (eight sub-figures: dispersion, faults, gathering)
+- `assets/figure.js`: the home page animation, "what the robots see" (runs the real dispersion engine)
 - `assets/sim/dispersion-engine.js`: graph generators and the dispersion algorithms (DFS-based, nearest empty node)
-- `assets/sim/dispersion-view.js`: canvas drawing shared by Figure 1 and the lab
+- `assets/sim/dispersion-view.js`: canvas drawing for the Dispersion Lab
 - `assets/sim/dispersion-lab.js`: the Dispersion Lab on the Simulators page
 - `assets/sim/faults-engine.js`, `assets/sim/faults-lab.js`: Fault-Tolerant Dispersion (crash and Byzantine agents)
 - `assets/sim/gathering.js`: the Gathering in the Plane simulator (with crashed and Byzantine robots)

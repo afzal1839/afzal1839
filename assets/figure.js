@@ -1,151 +1,150 @@
-// Figure 1 on the home page: a looping animation with eight sub-figures.
-import { makeGraph, makeSim, step, runToEnd } from "./sim/dispersion-engine.js";
-import { drawDispersion, readTheme, fitCanvas } from "./sim/dispersion-view.js";
-import { makeFaultSim, stepFaults, runFaultsToEnd } from "./sim/faults-engine.js";
-import { drawFaults } from "./sim/faults-lab.js";
-import { makeState, stepState, drawGathering, ROUND_MS } from "./sim/gathering.js";
+// The animation beside the profile on the home page: dispersion as the robots see it.
+// The run is the real DFS-based algorithm; only what the team knows is drawn, and
+// "Show the whole map" adds the rest of the graph faintly.
+import { makeGraph, makeSim, step } from "./sim/dispersion-engine.js";
+import { fitCanvas } from "./sim/dispersion-view.js";
 
-// Each kind of sub-figure: how to build, advance, finish and draw it.
-const DRIVERS = {
-  dispersion: {
-    make: (m, seed) => makeSim(makeGraph({ ...m.graph, seed }), { ...m.sim, seed }),
-    step: (s, ms, m) => step(s, ms / m.msPerUnit),
-    done: (s) => s.finishedAt !== null,
-    end: runToEnd,
-    draw: drawDispersion,
-  },
-  faults: {
-    make: (m, seed) => makeFaultSim(makeGraph({ ...m.graph, weights: "none", seed }), { ...m.sim, seed }),
-    step: (s, ms, m) => stepFaults(s, ms / m.msPerUnit),
-    done: (s) => !!s.status,
-    end: runFaultsToEnd,
-    draw: drawFaults,
-  },
-  gathering: {
-    make: (m, seed) => makeState({ ...m.params }, seed),
-    step: (s, ms) => { for (let i = 0; i < 4; i++) stepState(s, ms / ROUND_MS / 4); },
-    done: (s) => !!s.done,
-    end: (s) => { let g = 0; while (!s.done && g++ < 20000) stepState(s, 0.05); },
-    draw: drawGathering,
-  },
-};
+const NODES = 15, MS_PER_MOVE = 620, HOLD_MS = 3600;
+// The band is navy in light and dark mode, so these colours are the same in both.
+const TEAL = "#5eead4", PALE = "#dbe7f5", WHITE = "#ffffff", AMBER = "#f59e0b", DARK = "#0b1a2e";
 
-const GATHER = { n: 12, visibility: 1.5, alg: "cog", sched: "ssync", move: "rigid", faults: "none", f: 0 };
-
-export const MODES = [
-  {
-    kind: "dispersion", tab: "(a) Rooted dispersion", title: "Rooted dispersion.",
-    text: "All agents start at one node (ringed) and move together along a depth-first traversal. At every empty node the agent with the smallest ID settles, until each node holds exactly one agent.",
-    graph: { family: "random", n: 15, weights: "none" }, sim: { sources: 1, algorithm: "dfs" }, msPerUnit: 520,
-  },
-  {
-    kind: "dispersion", tab: "(b) Weighted dispersion", title: "Weighted dispersion.",
-    text: "The same traversal on a graph whose edges have lengths. Agents move at unit speed, so long edges take longer, and the cost that matters is the total distance travelled by all agents.",
-    graph: { family: "random", n: 15, weights: "euclidean" }, sim: { sources: 1, algorithm: "dfs" }, msPerUnit: 190,
-  },
-  {
-    kind: "dispersion", tab: "(c) Multi-source", title: "Multi-source dispersion.",
-    text: "Agents start in three groups at different nodes. Each group runs its own traversal and settles agents only on nodes that are still empty.",
-    graph: { family: "random", n: 15, weights: "none" }, sim: { sources: 3, algorithm: "dfs" }, msPerUnit: 520,
-  },
-  {
-    kind: "dispersion", tab: "(d) Global baseline", title: "Nearest empty node.",
-    text: "For comparison, a global baseline: each agent knows the whole weighted graph and walks a shortest path to the nearest unclaimed node. Local algorithms are measured against costs like this.",
-    graph: { family: "random", n: 15, weights: "euclidean" }, sim: { sources: 1, algorithm: "greedy" }, msPerUnit: 190,
-  },
-  {
-    kind: "faults", tab: "(e) Crash faults", title: "Dispersion with crash faults.",
-    text: "Two agents crash (✕) at random moments and stop for good. Every travelling agent carries the traversal state itself, so the survivors still disperse.",
-    graph: { family: "random", n: 15 }, sim: { faults: "crash", f: 2, algorithm: "verifying" }, msPerUnit: 560,
-  },
-  {
-    kind: "faults", tab: "(f) Byzantine agents", title: "Dispersion with Byzantine agents.",
-    text: "Two Byzantine agents (◆) run ahead and squat on empty nodes, pretending to be settled. Honest agents trust only agents they settled themselves, so they settle next to the squatters and still disperse.",
-    graph: { family: "random", n: 15 }, sim: { faults: "byzantine", f: 2, algorithm: "verifying" }, msPerUnit: 560,
-  },
-  {
-    kind: "gathering", tab: "(g) Gathering", title: "Gathering at the centre of gravity.",
-    text: "Robots in the plane repeat Look–Compute–Move. Each activated robot moves to the centre of gravity (+) of the robots it sees, and the swarm converges to one point.",
-    params: GATHER,
-  },
-  {
-    kind: "gathering", tab: "(h) Gathering with crashes", title: "Gathering with crashed robots.",
-    text: "The same rule when two robots crash (✕) and stop for good. The correct robots still converge, to a point dictated by where the crashed robots stopped.",
-    params: { ...GATHER, faults: "crash", f: 2 },
-  },
-];
-
-const HOLD_MS = 3500;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 export function initFigure(root) {
   const canvas = root.querySelector("canvas");
-  const caption = root.querySelector("[data-fig-caption]");
-  const tabs = root.querySelector("[data-fig-tabs]");
+  const status = root.querySelector("[data-fig-status]");
+  const mapBtn = root.querySelector("[data-fig-map]");
   const pauseBtn = root.querySelector("[data-fig-pause]");
   const newBtn = root.querySelector("[data-fig-new]");
-  const openLink = root.querySelector("[data-fig-open]");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // The runs change on their own until the visitor picks one; they wait while the pointer is on the figure.
-  let mode = 0, sim, theme = readTheme(canvas), auto = true, paused = false, visible = true, hovering = false;
-  let last = 0, holdUntil = 0, W = 0, H = 0;
-  const driver = () => DRIVERS[MODES[mode].kind];
+  let sim, team, font = "serif", W = 0, H = 0;
+  let whole = false, ghost = 0;             // ghost: how visible the unknown part of the map is, 0 to 1
+  let paused = false, visible = true, last = 0, holdUntil = 0;
 
-  const render = () => { if (sim && W) driver().draw(ctx, sim, theme, W, H); };
+  const place = (p) => ({ x: 34 + p.x * (W - 68), y: 46 + p.y * (H - 78) });
+  const known = (v) => team.visited.has(v);
 
-  function start(i) {
-    mode = i;
-    const m = MODES[mode];
-    sim = driver().make(m, 1 + Math.floor(Math.random() * 1e6));
+  function line(a, b, color, width, alpha, dash = []) {
+    ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+  }
+  function disc(x, y, r, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+  function robot(x, y, r, color, look = 0) {
+    disc(x, y, r, color);
+    for (const side of [-1, 1]) disc(x + side * r * 0.36 + look * r * 0.16, y - r * 0.08, r * 0.17, DARK);
+  }
+  function label(s, x, y, size, color) {
+    ctx.font = `bold ${Math.round(size)}px ${font}`; ctx.fillStyle = color;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y);
+  }
+
+  function draw() {
+    if (!sim || !W) return;
+    const { nodes, edges, adj } = sim.graph, r = Math.max(9, Math.min(13, W / 36)), move = team.move;
+    ctx.clearRect(0, 0, W, H);
+
+    // where the team is now
+    let here = place(nodes[team.node]), look = 0;
+    if (move) {
+      const a = place(nodes[move.from]), b = place(nodes[move.to]), t = ease(move.t / move.dur);
+      here = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+      look = Math.sign(b.x - a.x);
+    }
+    if (!team.done) {
+      const glow = ctx.createRadialGradient(here.x, here.y, 0, here.x, here.y, r * 8);
+      glow.addColorStop(0, "rgba(219, 231, 245, .26)"); glow.addColorStop(1, "rgba(219, 231, 245, 0)");
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    }
+
+    // paths: walked, seen from both ends, or still unknown
+    edges.forEach((e, i) => {
+      const a = place(nodes[e.a]), b = place(nodes[e.b]);
+      const walking = move && move.edge === i && move.forward;
+      if (walking) line(place(nodes[move.from]), here, TEAL, 2.6, 0.75);
+      if (sim.treeEdges.has(i) && !walking) line(a, b, TEAL, 2.6, 0.75);
+      else if (known(e.a) && known(e.b)) line(a, b, PALE, 1.3, 0.4);
+      else if (ghost > 0.02) line(a, b, PALE, 1.2, 0.32 * ghost);
+    });
+
+    // unexplored paths leaving the team's node
+    if (!team.done && team.started) {
+      const from = move ? move.from : team.node, a = place(nodes[from]);
+      const fade = move ? Math.max(0, 1 - 2.5 * move.t / move.dur) : 1;
+      if (fade > 0) for (const port of adj[from]) {
+        if (known(port.to)) continue;
+        const b = place(nodes[port.to]), d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+        const at = (s) => ({ x: a.x + (b.x - a.x) / d * s, y: a.y + (b.y - a.y) / d * s });
+        const end = Math.min(d, r * 4), q = at(end + r * 0.8);
+        line(at(r), at(end), WHITE, 1.8, 0.9 * fade, [5, 4]);
+        ctx.globalAlpha = fade; label("?", q.x, q.y, r * 1.3, WHITE); ctx.globalAlpha = 1;
+      }
+    }
+
+    // nodes, and the robots that stayed
+    nodes.forEach((n, v) => {
+      const p = place(n), alpha = known(v) ? 1 : 0.5 * ghost;
+      if (sim.occupant[v]) { robot(p.x, p.y, r, TEAL); return; }
+      if (alpha < 0.02) return;
+      ctx.globalAlpha = alpha; disc(p.x, p.y, r * 0.8, DARK);
+      ctx.strokeStyle = PALE; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1;
+    });
+
+    // the robots still walking, with their number
+    if (!team.done) {
+      robot(here.x, here.y - r * 1.1, r * 1.12, WHITE, look);
+      disc(here.x + r * 1.15, here.y - r * 2, r * 0.78, AMBER);
+      label(String(team.agents.length), here.x + r * 1.15, here.y - r * 2 + 1, r * 0.95, DARK);
+    }
+    const text = team.done ? "Every node has a robot" : `${sim.settled} of ${sim.n} nodes have a robot`;
+    if (status && status.textContent !== text) status.textContent = text;
+  }
+
+  function newMap() {
+    const seed = 1 + Math.floor(Math.random() * 1e6);
+    sim = makeSim(makeGraph({ n: NODES, seed }), { sources: 1, seed });
+    team = sim.movers[0];
     holdUntil = 0;
-    caption.innerHTML = `<b>Figure 1:</b> <i>${m.title}</i> ${m.text}`;
-    if (openLink) openLink.href = `simulators.html#${m.kind}`;
-    tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", String(j === mode)));
-    if (reduced) driver().end(sim);
-    render();
+    // without motion: one still picture, halfway through the run
+    if (reduced) while (!team.done && (sim.settled < NODES / 2 || team.move)) step(sim, 0.05);
+    draw();
   }
 
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = last ? Math.min(now - last, 64) : 16;
     last = now;
-    if (paused || !visible || document.hidden || reduced) return;
-    if (driver().done(sim)) {
-      if (!holdUntil) holdUntil = now + HOLD_MS;
-      if (hovering) holdUntil = Math.max(holdUntil, now + 600);
-      else if (now >= holdUntil) start(auto ? (mode + 1) % MODES.length : mode);
-      return;
+    if (!visible || document.hidden) return;
+    const target = whole ? 1 : 0, fading = Math.abs(target - ghost) > 0.005;
+    ghost = fading && !reduced ? ghost + (target - ghost) * Math.min(1, dt / 180) : target;
+    if (!paused && !reduced) {
+      if (!team.done) step(sim, dt / MS_PER_MOVE);
+      else if (!holdUntil) holdUntil = now + HOLD_MS;
+      else if (now >= holdUntil) { newMap(); return; }
     }
-    driver().step(sim, dt, MODES[mode]);
-    render();
+    draw();
   }
 
-  tabs.innerHTML = MODES.map((m, i) =>
-    `<li><button type="button" class="fig-tab" role="tab" aria-selected="${i === 0}" data-i="${i}">${m.tab}</button></li>`).join("");
-  tabs.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-i]");
-    if (!b) return;
-    auto = false;   // the visitor picked a sub-figure: stop rotating
-    start(Number(b.dataset.i));
+  mapBtn?.addEventListener("click", () => {
+    whole = !whole;
+    mapBtn.textContent = whole ? "Show only what they see" : "Show the whole map";
   });
   pauseBtn?.addEventListener("click", () => {
     paused = !paused;
     pauseBtn.textContent = paused ? "Play" : "Pause";
-    pauseBtn.setAttribute("aria-pressed", String(paused));
   });
-  newBtn?.addEventListener("click", () => start(mode));
-  root.addEventListener("pointerenter", () => { hovering = true; });
-  root.addEventListener("pointerleave", () => { hovering = false; });
+  newBtn?.addEventListener("click", newMap);
   if (reduced && pauseBtn) pauseBtn.hidden = true;
 
-  new MutationObserver(() => { theme = readTheme(canvas); render(); })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  const readFont = () => { font = getComputedStyle(canvas).fontFamily; };
+  readFont();
+  document.fonts?.ready.then(readFont);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; last = 0; }).observe(canvas);
-  document.fonts?.ready.then(() => { theme = readTheme(canvas); render(); });
 
-  start(0);
-  fitCanvas(canvas, ctx, (w, h) => { W = w; H = h; render(); });
+  newMap();
+  fitCanvas(canvas, ctx, (w, h) => { W = w; H = h; draw(); });
   requestAnimationFrame(frame);
 }
