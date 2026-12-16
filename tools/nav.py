@@ -7,7 +7,7 @@ ITEMS = [("index.html", "Home"), ("research.html", "Research"), ("mobility-matte
          ("talks.html", "Talks"), ("simulators.html", "Simulators"), ("teaching.html", "Teaching"),
          ("timeline.html", "Timeline"), ("cv.html", "CV")]
 
-EXTRA = {"visualizations.html": "simulators.html"}   # pages outside the nav, and which item they belong to
+EXTRA = {"visualizations.html": "simulators.html", "puzzle.html": "simulators.html"}   # pages outside the nav, and which item they belong to
 
 def nav(current):
     current = EXTRA.get(current, current)

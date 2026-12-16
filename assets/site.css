@@ -770,3 +770,90 @@ html.dark .sim-card-body .eyebrow { color: var(--link); }
 .pv-centre { stroke: var(--fig-ink); stroke-width: 2.5; stroke-linecap: round; }
 .pv-chain { fill: none; stroke: var(--fig-edge); stroke-width: 2; }
 html.dark .pv-label { fill: #0f1a2c; }
+
+/* ---------- the dispersion puzzle (puzzle.html) ---------- */
+:root { --pz-agent: #1e3a5f; --pz-move: #c2410c; }
+html.dark { --pz-agent: #2f62a3; --pz-move: #fdba74; }
+.pz-status { margin: 0 0 .6rem; min-height: 1.6em; }
+.pz-frame, .pz-frame.figure-frame { aspect-ratio: 880 / 560; background: var(--fig-bg); }
+.pz-frame svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+.pz-frame text { font: 700 14px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pz-edge { stroke: var(--fig-edge); stroke-width: 2; }
+.pz-used { stroke: var(--pz-agent); stroke-width: 5; }
+.pz-len circle { fill: var(--fig-bg); }
+.pz-len text { fill: var(--muted); font-weight: 400; }
+.pz-len-used text { fill: var(--fig-ink); font-weight: 700; }
+.pz-agent circle { fill: var(--pz-agent); }
+.pz-agent text { fill: #fff; }
+.pz-agent .pz-source, .pz-source { fill: none; stroke: var(--pz-agent); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.pz-empty circle { fill: var(--fig-bg); stroke: var(--fig-muted); stroke-width: 2; }
+.pz-frame [data-go] { cursor: pointer; }
+.pz-stub line { stroke: var(--fig-muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.pz-stub circle { fill: var(--fig-bg); stroke: var(--fig-muted); stroke-width: 1.5; }
+.pz-stub text { fill: var(--muted); }
+.pz-stub .pz-hit { fill: transparent; stroke: none; }
+.pz-here line { stroke: var(--pz-move); stroke-width: 3; stroke-dasharray: none; }
+.pz-here circle { stroke: var(--pz-move); stroke-width: 2.5; }
+.pz-here text { fill: var(--fig-ink); }
+.pz-stub.pz-mark circle:not(.pz-hit) { fill: var(--pz-move); stroke: var(--pz-move); }
+.pz-stub.pz-mark text { fill: var(--fig-bg); }
+.pz-agent.pz-mark > circle:not(.pz-source) { stroke: var(--pz-move); stroke-width: 4; }
+.pz-group circle { fill: var(--fig-ink); stroke: var(--fig-bg); stroke-width: 2; }
+.pz-group text { fill: var(--fig-bg); }
+.pz-group { pointer-events: none; }
+
+.pz-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 0 1rem; }
+.pz-numbers > div { border: 1px solid var(--rule); border-radius: var(--radius); padding: .5rem .8rem; }
+.pz-numbers dt { font-size: .85rem; color: var(--muted); }
+.pz-numbers dd { margin: 0; font-size: 1.6rem; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pz-moves h3 { display: flex; justify-content: space-between; font-size: 1rem; margin: 0 0 .3rem; }
+.pz-moves h3 span { font-weight: 400; color: var(--muted); font-size: .85rem; padding-right: .7rem; }
+.pz-moves ul { list-style: none; margin: 0 0 .9rem; padding: 0; display: grid; gap: .3rem; }
+.pz-move { display: flex; align-items: center; gap: .55rem; width: 100%; min-height: 2.45rem; padding: .25rem .7rem; text-align: left; font-size: .92rem; background: var(--bg); border: 1px solid var(--rule); border-radius: var(--radius); cursor: pointer; }
+.pz-move span { flex: 1; }
+.pz-move b { font-variant-numeric: tabular-nums; }
+.pz-move svg { flex: none; width: 1.1rem; height: 1.1rem; fill: none; stroke: var(--pz-move); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pz-move:hover, .pz-move.pz-mark { border-color: var(--pz-move); background: var(--card-hover); }
+.pz-tools { border-top: 1px solid var(--rule); padding-top: .8rem; display: grid; gap: .8rem; justify-items: start; }
+.pz-tools label { font-size: .88rem; width: 100%; }
+.pz-tools .btn:disabled { opacity: .5; cursor: default; }
+.pz-new { display: flex; gap: .4rem; margin-top: .25rem; }
+.pz-new select { flex: 1; min-width: 0; font: inherit; padding: .3rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--bg); color: var(--text); }
+.pz-result { margin-top: 1.4rem; border-top: 2px solid var(--rule-strong); padding-top: 1rem; }
+.pz-result:focus { outline: none; }
+.pz-result h3 { font-size: 1.5rem; margin-bottom: .3rem; }
+.pz-table { overflow-x: auto; margin-bottom: .8rem; }
+.pz-table table { border-collapse: collapse; width: 100%; max-width: 46rem; font-variant-numeric: tabular-nums; }
+.pz-table th, .pz-table td { text-align: left; padding: .45rem .9rem .45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.pz-table thead th { font-weight: 400; color: var(--muted); font-size: .88rem; white-space: nowrap; }
+.pz-table tbody th span { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); }
+.pz-table [aria-pressed="true"] { color: var(--text); text-decoration: none; font-weight: 700; }
+.pz-share { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+.pz-about { display: grid; gap: 0 2.5rem; margin-top: 1.6rem; }
+@media (min-width: 900px) { .pz-about { grid-template-columns: 1fr 1fr; } }
+.pz-about h2 { font-size: 1.3rem; margin: 0 0 .5rem; }
+.pz-about section { margin-bottom: 1.4rem; }
+.pz-about ol { margin: 0; padding-left: 1.3rem; }
+.pz-about li { margin-bottom: .35rem; }
+@media (max-width: 640px) {
+  .pz-frame, .pz-frame.figure-frame { aspect-ratio: 440 / 600; }
+  .pz-table th, .pz-table td { padding-right: .55rem; }
+  .pz-table tbody th { width: 100%; }
+  .pz-table :is(thead th, tbody td) { font-size: .85rem; }
+}
+.panel-header .more-links { flex-wrap: wrap; gap: .2rem 1rem; }
+.panel-header .more-link { white-space: nowrap; }
+
+/* home page: the way in to today's puzzle */
+.pz-invite { display: grid; gap: 1rem 1.6rem; align-items: center; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); margin: 0 0 1.2rem; overflow: hidden; }
+.pz-invite-fig { background: var(--fig-bg); border-bottom: 1px solid var(--rule); }
+.pz-invite-fig svg { display: block; width: 100%; max-height: 12rem; }
+.pz-invite-fig text { font: 700 11px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.pz-invite-body { padding: 0 1.1rem 1.1rem; }
+.pz-invite-body h3 { font-size: 1.3rem; margin-bottom: .35rem; }
+.pz-invite-body p { max-width: 46rem; }
+@media (min-width: 768px) {
+  .pz-invite { grid-template-columns: 20rem minmax(0, 1fr); }
+  .pz-invite-fig { border-bottom: 0; border-right: 1px solid var(--rule); }
+  .pz-invite-body { padding: 1.1rem 1.4rem 1.1rem 0; }
+}

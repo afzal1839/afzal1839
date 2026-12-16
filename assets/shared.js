@@ -175,6 +175,7 @@ export function renderFooter(data) {
     `<a href="timeline.html">Timeline</a>`,
     `<a href="simulators.html">Simulators</a>`,
     `<a href="visualizations.html">Visualizations</a>`,
+    `<a href="puzzle.html">Daily puzzle</a>`,
     `<a href="mobility-matters.html" title="A Living Survey of Open Problems on Autonomous Agents, Robots and Particles">Mobility Matters</a>`,
     me.research_notes?.url ? `<a href="${esc(me.research_notes.url)}" target="_blank" rel="noopener noreferrer" title="${esc(me.research_notes.title)}">Research Notes</a>` : "",
     me.supervisor ? `<a href="${esc(me.supervisor.url)}" target="_blank" rel="noopener noreferrer">Supervisor</a>` : "",
@@ -208,6 +209,7 @@ export function buildSearchIndex(data) {
   [...(data.current_teaching || []), ...(data.teaching || [])].forEach((t) => add("Teaching", t.course, `${t.institution} ${t.duration}`, "teaching.html"));
   data.news.forEach((n) => add("News", n.title, n.date, "timeline.html"));
   (data.outreach || []).forEach((o) => add("Outreach", o.title, `${o.role || ""} ${o.description || ""}`, "index.html#outreach"));
+  add("Puzzle", "You are the agents: a daily dispersion puzzle", "game weighted dispersion play", "puzzle.html");
   add("Survey", "Mobility Matters", data.about_me.mobility_matters?.description, "mobility-matters.html");
   return items;
 }

@@ -1,5 +1,5 @@
 {
-  "last_updated": "15 December 2026",
+  "last_updated": "16 December 2026",
   "about_me": {
     "name": "Afzal Ali",
     "position": "Ph.D. Scholar",
@@ -62,6 +62,7 @@
   },
 
   "news": [
+    { "date": "16 December 2026", "timeline": false, "title": "New: a daily puzzle on weighted dispersion. You lead the agents and see only what they see.", "url": "puzzle.html" },
     { "date": "15 December 2026", "title": "Launched this website, with interactive simulators for dispersion of mobile agents and gathering of robots.", "url": "simulators.html" },
     { "date": "July 2026", "timeline": false, "title": "Teaching Assistant for IC151, the first-year C++ programming course at IIT Indore.", "url": "teaching.html" },
     { "date": "2 January 2026", "timeline": false, "title": "Joined the Ph.D. programme in Computer Science and Engineering at IIT Indore, under the supervision of Dr. Debasish Pattanayak." },

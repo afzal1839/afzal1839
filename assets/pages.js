@@ -182,6 +182,17 @@ function simPreview(id) {
     ${draw()}</svg></div>`.replaceAll("pv-head)", `pv-head-${id})`).replace('id="pv-head"', `id="pv-head-${id}"`);
 }
 
+// The puzzle's still: an explored corner of a graph, and edges that lead somewhere unknown.
+function puzzlePreview() {
+  const nodes = [[70, 112], [132, 62], [160, 134]], lines = [[0, 1], [0, 2]];
+  const open = [[1, 108, 22, 6], [1, 190, 40, 3], [2, 222, 108, 2], [2, 214, 164, 7], [0, 30, 66, 9]];
+  return `<svg viewBox="0 0 270 190" focusable="false">
+    ${lines.map(([a, b]) => `<line class="pz-used" x1="${nodes[a][0]}" y1="${nodes[a][1]}" x2="${nodes[b][0]}" y2="${nodes[b][1]}"/>`).join("")}
+    ${open.map(([v, x, y, w]) => `<g class="pz-stub${v === 2 ? " pz-here" : ""}"><line x1="${nodes[v][0]}" y1="${nodes[v][1]}" x2="${x}" y2="${y}"/><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y}">${w}</text></g>`).join("")}
+    ${nodes.map(([x, y], i) => `<g class="pz-agent"><circle cx="${x}" cy="${y}" r="14"/><text x="${x}" y="${y}">${i + 1}</text></g>`).join("")}
+    <g class="pz-group"><circle cx="150" cy="158" r="11"/><text x="150" y="158">5</text></g></svg>`;
+}
+
 // Home page card: a still of the simulator, its area, name, one line, and the same two actions on every card.
 function simCard(s) {
   const run = s.lab ? s.url : `simulators.html#${s.id}`;
@@ -463,6 +474,7 @@ async function renderHome(data) {
     <li><p class="grant-meta">${orgText(f.agency)} · ${esc(f.year)}</p><p class="entry-title">${esc(f.title)}</p><p class="entry-sub">${esc(f.description)}</p></li>`).join("")}</ul>`);
   else hideSection("#fellowships_list");
 
+  set(".pz-invite-fig", puzzlePreview());
   set("#sims_grid", data.simulators.filter((s) => s.featured_on_homepage !== false).map((s) => simCard(s)).join(""));
 
   const outreach = data.outreach || [];
@@ -788,10 +800,15 @@ function renderCV(data) {
   set("#cv_skills", `<dl class="skills-table">${Object.entries(data.skills).map(([k, list]) => `<dt>${esc(k)}</dt><dd>${list.map(esc).join(", ")}</dd>`).join("")}</dl>`);
 }
 
+// ---------- puzzle ----------
+async function renderPuzzle() {
+  (await import("./sim/puzzle.js")).initPuzzle($("#puzzle_lab"));
+}
+
 // ---------- dispatch ----------
 const PAGES = {
   home: renderHome, research: renderResearch, "mobility-matters": renderMobilityMatters, publications: renderPublications, talks: renderTalks,
-  simulators: renderSimulators, simulator: renderSimulator, visualizations: renderVisualizations, teaching: renderTeaching, timeline: renderTimeline, cv: renderCV,
+  simulators: renderSimulators, simulator: renderSimulator, puzzle: renderPuzzle, visualizations: renderVisualizations, teaching: renderTeaching, timeline: renderTimeline, cv: renderCV,
   notfound: () => {},
 };
 boot(async (data) => { ORGS = data.org_links || {}; indexPubs(data); await (PAGES[document.body.dataset.page] || renderHome)(data); });
