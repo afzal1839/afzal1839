@@ -78,6 +78,7 @@ To show a paper on a home research card, add its exact title to that theme's `se
   `teaching.html`, `timeline.html`, `cv.html`: page skeletons (same nav bar in each)
 - `404.html`: shown by GitHub Pages for any missing address (its links resolve from `/afzal1839/`). `sitemap.xml` lists the pages for search engines.
 - `simulator.html?run=dispersion|faults|gathering`: one of our labs full screen ("Open full screen ↗")
+- `field.html`: "What's new in the field", recent arXiv papers on our topics, also shown on the home page. It updates itself, see below
 - `puzzle.html`: "You are the agents", a daily puzzle about weighted dispersion. No upkeep: the date picks the graph, so everyone gets the same one. `?day=2026-12-16` opens a given day and `?level=small|medium|large&seed=42` a practice puzzle. First-try results are kept only in the visitor's browser
 - `visualizations.html`: the six categories of the group's visualizations page: traversal, shortest paths, spanning trees, online algorithms, distributed agents, tools and slides
 - `mobility-matters.html`: a guide to the Mobility Matters atlas (all models, 64 problems, open problems, overviews, simulators, citation and references). Its data is `assets/data/mobility-matters.json`; the home page's Mobility Matters block takes its citation from the same file.
@@ -97,6 +98,17 @@ To show a paper on a home research card, add its exact title to that theme's `se
 - `assets/sim/online-algos.js`: the k-server problem (Greedy, Double Coverage, exact offline optimum) and the ski rental problem
 - `assets/sim/grid-agents.js`: agents dispersing on a grid, round by round
 - `afzal-ali.jpg`, `favicon.svg`
+
+### What's new in the field
+
+`.github/workflows/field-news.yml` runs `tools/field-news.py` on GitHub every Monday. It searches arXiv, writes
+`assets/data/field-news.json` and publishes it, so run `git pull` before you edit the site.
+
+- **Hide a paper:** add its arXiv number to `field_news.hide` in `data.json`, for example `["2611.16652"]`.
+- **Change the topics:** edit the rules at the top of `tools/field-news.py`; `python tools/field-news.py --show-dropped` shows what is kept and what is left out.
+- **Update now:** on GitHub, open Actions, "Update field news", Run workflow.
+- If arXiv cannot be reached, the old list stays and GitHub emails you that the run failed.
+- GitHub switches off schedules in public repositories after 60 days without activity; the weekly update should count as activity, and the same Actions page turns it on again.
 
 ### Refreshing the Mobility Matters data
 

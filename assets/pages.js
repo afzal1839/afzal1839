@@ -251,7 +251,7 @@ async function loadMM() {
 // Render $…$ maths with KaTeX once its deferred scripts have loaded.
 function typeset(el) {
   if (!el) return;
-  const run = () => window.renderMathInElement?.(el, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });
+  const run = () => window.renderMathInElement?.(el, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false, errorColor: "inherit" });
   if (window.renderMathInElement) run(); else window.addEventListener("load", run, { once: true });
 }
 
@@ -475,6 +475,7 @@ async function renderHome(data) {
   else hideSection("#fellowships_list");
 
   set(".pz-invite-fig", puzzlePreview());
+  renderFieldHome(data);
   set("#sims_grid", data.simulators.filter((s) => s.featured_on_homepage !== false).map((s) => simCard(s)).join(""));
 
   const outreach = data.outreach || [];
@@ -800,6 +801,79 @@ function renderCV(data) {
   set("#cv_skills", `<dl class="skills-table">${Object.entries(data.skills).map(([k, list]) => `<dt>${esc(k)}</dt><dd>${list.map(esc).join(", ")}</dd>`).join("")}</dl>`);
 }
 
+// ---------- what's new in the field (list built every week by tools/field-news.py from arXiv) ----------
+// To hide a paper, add its arXiv number to field_news.hide in data.json.
+async function loadField(data) {
+  const res = await fetch("assets/data/field-news.json", { cache: "no-cache" });
+  if (!res.ok) throw new Error(`field-news.json: HTTP ${res.status}`);
+  const field = await res.json();
+  const hide = new Set(data.field_news?.hide || []);
+  const name = Object.fromEntries(field.topics.map((t) => [t.key, t.name]));
+  field.papers = field.papers.filter((p) => !hide.has(p.id)).map((p) => {
+    const [y, m, d] = p.date.split("-").map(Number);
+    return { ...p, topicName: name[p.topic], day: new Date(y, m - 1, d), url: `https://arxiv.org/abs/${p.id}` };
+  });
+  return field;
+}
+// Maths as plain text, for the home page.
+const plainMath = (s) => s.replace(/\$([^$]*)\$/g, (_, m) => m.replace(/\\[a-zA-Z]+|[{}\\]/g, ""));
+const fullDate = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const dayMonth = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
+async function renderField(data) {
+  const field = await loadField(data);
+  const recent = field.papers.filter((p) => Date.now() - p.day < 31 * 864e5).length;
+  const [y, m, d] = field.checked.split("-").map(Number);
+  set("#field_count", `${field.papers.length} papers in the last ${field.months} months`);
+  const topics = [{ key: "", name: "All" }, ...field.topics].map((t) => ({ ...t, n: field.papers.filter((p) => !t.key || p.topic === t.key).length })).filter((t) => t.n);
+  set("#field_topics", topics.map((t) => `<button type="button" class="field-topic" data-topic="${esc(t.key)}" aria-pressed="${!t.key}">${esc(t.name)} <span>${t.n}</span></button>`).join(""));
+  const draw = (topic) => {
+    const groups = new Map();
+    field.papers.filter((p) => !topic || p.topic === topic).forEach((p) => {
+      const key = p.day.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+      groups.set(key, [...(groups.get(key) || []), p]);
+    });
+    set("#field_list", [...groups].map(([month, papers]) => `
+      <section class="pub-group">
+        <div class="pub-group-label"><h3>${esc(month)}</h3></div>
+        <div>${papers.map((p) => `
+          <article class="pub-row">
+            <h4 class="pub-title">${link(p.url, p.title)}</h4>
+            <div class="pub-authors">${esc(p.authors.join(", "))}</div>
+            <div class="pub-meta"><span class="tag">${esc(p.topicName)}</span><span class="muted">${dayMonth(p.day)}</span>
+              <button type="button" class="linkish" data-field-abstract aria-expanded="false">Abstract</button></div>
+            <div class="pub-abstract" hidden>${esc(p.abstract)}</div>
+          </article>`).join("")}</div>
+      </section>`).join(""));
+    typeset($("#field_list"));
+  };
+  $("#field_topics").insertAdjacentHTML("beforebegin", `<p class="field-checked">${recent ? `${recent} new in the last month. ` : ""}Last checked on ${fullDate(new Date(y, m - 1, d))}.</p>`);
+  $("#field_topics").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-topic]");
+    if (!b) return;
+    document.querySelectorAll("[data-topic]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    draw(b.dataset.topic);
+  });
+  $("#field_list").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-field-abstract]");
+    if (!b) return;
+    const row = b.closest(".pub-row"), box = row.querySelector(".pub-abstract");
+    box.hidden = !box.hidden;
+    row.classList.toggle("open", !box.hidden);
+    b.setAttribute("aria-expanded", String(!box.hidden));
+  });
+  draw("");
+}
+
+// Home page: the five newest papers. The section stays hidden if the list cannot be read.
+async function renderFieldHome(data) {
+  try {
+    const { papers } = await loadField(data);
+    if (!papers.length) return hideSection("#field_home");
+    set("#field_home", papers.slice(0, 5).map((p) => `<li><span class="field-when">${dayMonth(p.day)}</span><span><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(plainMath(p.title))}</a> <span class="field-topic-name">${esc(p.topicName)}</span></span></li>`).join(""));
+  } catch { hideSection("#field_home"); }
+}
+
 // ---------- puzzle ----------
 async function renderPuzzle() {
   (await import("./sim/puzzle.js")).initPuzzle($("#puzzle_lab"));
@@ -808,7 +882,7 @@ async function renderPuzzle() {
 // ---------- dispatch ----------
 const PAGES = {
   home: renderHome, research: renderResearch, "mobility-matters": renderMobilityMatters, publications: renderPublications, talks: renderTalks,
-  simulators: renderSimulators, simulator: renderSimulator, puzzle: renderPuzzle, visualizations: renderVisualizations, teaching: renderTeaching, timeline: renderTimeline, cv: renderCV,
+  simulators: renderSimulators, simulator: renderSimulator, puzzle: renderPuzzle, field: renderField, visualizations: renderVisualizations, teaching: renderTeaching, timeline: renderTimeline, cv: renderCV,
   notfound: () => {},
 };
 boot(async (data) => { ORGS = data.org_links || {}; indexPubs(data); await (PAGES[document.body.dataset.page] || renderHome)(data); });

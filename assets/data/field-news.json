@@ -1,0 +1,489 @@
+{
+ "checked": "2026-12-16",
+ "months": 12,
+ "source": "arXiv",
+ "topics": [
+  {
+   "key": "dispersion",
+   "name": "Dispersion"
+  },
+  {
+   "key": "faults",
+   "name": "Faults and black holes"
+  },
+  {
+   "key": "exploration",
+   "name": "Exploration"
+  },
+  {
+   "key": "gathering",
+   "name": "Gathering and rendezvous"
+  },
+  {
+   "key": "matter",
+   "name": "Programmable matter"
+  },
+  {
+   "key": "patterns",
+   "name": "Robot swarms and patterns"
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.24968",
+   "title": "Optimal 2-Competitive Online Exploration of Unicyclic Graphs",
+   "authors": [
+    "Robin Fritsch"
+   ],
+   "date": "2026-12-15",
+   "topic": "exploration",
+   "abstract": "This paper studies the online graph exploration problem, in which an explorer must visit all vertices of an initially unknown graph while aiming to minimize the total traversal cost. The explorer starts and finishes at a designated start vertex, and edges become visible to the explorer when it visits one of its endpoints. For unicyclic graphs, i.e., graphs that contain exactly one cycle, we prove the 2-competitiveness of an exploration algorithm. This improves upon the previously best-known upper bound of 2.5 and closes the gap to the known lower bound of 2."
+  },
+  {
+   "id": "2612.24063",
+   "title": "Binary and Majority Consensus with Programmable Matter",
+   "authors": [
+    "Giuseppe Antonio Di Luna",
+    "Alfredo Navarra",
+    "Francesco Piselli"
+   ],
+   "date": "2026-12-15",
+   "topic": "matter",
+   "abstract": "In this paper, we study the consensus problem within programmable matter under the SILBOT model. We first consider binary consensus, where particles composing the matter must decide on one value among two possible initial choices. We then study majority consensus on two values, where particles must agree on the value that appears as the initial majority. We focus on quiescently terminating algorithms, i.e., each particle can locally detect termination and, once terminated, is not required to perform any further action. This property is particularly relevant for composability, as it allows a terminated algorithm to be safely combined with subsequent distributed tasks. Considering particles able to change their color but not to see it, we prove that quiescently terminating binary consensus cannot be solved when particles have fewer than four colors available. We then present a color-optimal quiescently terminating algorithm for binary consensus, using exactly four colors and terminating within an optimal number of epochs, with an epoch being the minimal time window within which each particle completes at least one activation cycle. Finally, using only a constant number of colors, we provide an algorithm that enables SILBOT particles to solve the majority consensus problem."
+  },
+  {
+   "id": "2612.00170",
+   "title": "Constant-competitive online graph exploration",
+   "authors": [
+    "Julia Baligacs",
+    "Christian Coester",
+    "Marek Zbysiński"
+   ],
+   "date": "2026-11-30",
+   "topic": "exploration",
+   "abstract": "In the online graph exploration problem, an agent must visit every vertex of an initially unknown undirected graph with nonnegative edge weights while minimizing the total distance traveled. Upon first visiting a vertex, the agent learns its neighbors and the weights of the corresponding edges. Kalyanasundaram and Pruhs introduced this model in 1994 and asked whether it admits a constant-competitive algorithm on general graphs. Despite extensive research, constant competitive ratios were known only under additional assumptions, such as excluding a fixed minor or bounding the number of distinct edge weights. On general graphs with $n$ vertices, the $\\mathcal{O}(\\log n)$ guarantee achieved by the greedy nearest-neighbor algorithm stood for decades before it was recently improved to $\\mathcal{O}(\\log n/\\log\\log n)$. We finally resolve the question of Kalyanasundaram and Pruhs by giving a deterministic constant-competitive algorithm for general graphs."
+  },
+  {
+   "id": "2611.38443",
+   "title": "A Match Made in Hell: Perpetual Exploration with a Gray Hole and Byzantine Agents",
+   "authors": [
+    "Adri Bhattacharya",
+    "Prabhat Kumar Chand",
+    "Partha Sarathi Mandal",
+    "Debasish Pattanayak"
+   ],
+   "date": "2026-11-28",
+   "topic": "faults",
+   "abstract": "Mobile agents can monitor a network by revisiting its nodes to assess changing local conditions. We study how a team of such agents can monitor a ring with at most $f$ Byzantine agents, which are controlled by an adversary and may deviate arbitrarily from the algorithm; the other agents are honest. The agents act in common rounds, agree on a clockwise direction, and start together at a safe home node. The ring has one gray hole, a node that the same adversary may activate in any round to destroy every honest agent on it; all other nodes are safe. The goal of perpetual exploration is that every safe node is visited infinitely often by at least one honest agent. A Byzantine agent can deliberately fail to return, and its absence is then indistinguishable from the destruction of an honest agent. We consider the whiteboard model, in which agents communicate through whiteboards at the nodes, and the face-to-face model, in which agents communicate only when they meet. In the whiteboard model, $2f+3$ agents are necessary and sufficient when the ring size $n\\ge4$ is known. On a triangle ($n=3$), $2f+2$ agents are necessary and sufficient. When $n$ is unknown, $3f+3$ or fewer agents do not suffice, whereas $3f+5$ agents suffice. In the face-to-face model, $2f+2$ or fewer agents do not suffice for $n\\ge4$, whereas $3f+3$ agents suffice when $n$ is known. For $f=0$ and known $n\\ge4$, three agents are necessary and sufficient, improving the upper bound of four agents of Bhattacharya et al. [DISC 2025]. On known rings of four or five nodes, five agents tolerate one Byzantine agent, which is optimal. When $n$ is unknown and all agents are honest, five agents are necessary and sufficient - two more than for known $n\\ge4$. Finally, with up to $f$ Byzantine agents and unknown $n$, $3f+3$ or fewer agents do not suffice, whereas $5f+5$ agents suffice."
+  },
+  {
+   "id": "2611.37095",
+   "title": "Almost Optimal Deterministic Rendezvous in Anonymous Graphs",
+   "authors": [
+    "Debasish Pattanayak"
+   ],
+   "date": "2026-11-27",
+   "topic": "gathering",
+   "abstract": "Two mobile agents, starting from different nodes of an unknown network, have to meet at a node. The network is modelled as a connected graph with $n$ nodes. The nodes are unlabelled, and the ports at each node are numbered locally. The agents have distinct positive integer labels, move in synchronous rounds, have unlimited memory and computational power, and learn the port by which they enter a node. What is the minimum time of deterministic rendezvous in arbitrary graphs? The best published lower bound, $Ω(n^2)$, is due to Dessmark et al. [2006]. The best published upper bound, $\\widetilde O(n^5b)$, where $b$ is the length of the shorter label, is due to Ta-Shma and Zwick [2014] and was announced in 2007. We close the gap between the exponents $2$ and $5$ up to a logarithmic factor. We first show that, for every $n\\ge12$, any algorithm and any two distinct labels, there is a graph with $n$ nodes on which rendezvous takes at least $(1-o(1))n^4/1024$ rounds, and one of the agents has to traverse the same number of edges. The lower bound holds even if the agents start simultaneously and know $n$ and both labels. A bound of the same order holds on graphs in which the diameter and the initial distance between the agents are both seven. On the other hand, we give an algorithm with which the agents meet within $O(n^4\\log n+n^2b)$ rounds after the start of the later agent. Its agents know nothing about the graph or about the other label, and they start with an arbitrary delay. Hence, for $b=O(n^2)$, the two bounds differ only by a factor $O(\\log n)$. We also prove that, for every even $n$ and every $b\\ge3$, some two labels of length $b$ need $Ω(n^2b/\\log n)$ rounds. The lower bound carries over to gathering algorithms that also gather teams of two agents, to the cost of asynchronous rendezvous, and to one agent that has to explore the graph."
+  },
+  {
+   "id": "2611.22631",
+   "title": "Byzantine Resilience of Robot Gathering under Round-Robin Scheduling",
+   "authors": [
+    "Fabian Frei",
+    "Yuichi Sudo",
+    "Koichi Wada"
+   ],
+   "date": "2026-11-17",
+   "topic": "faults",
+   "abstract": "We study deterministic gathering of $n$ anonymous, oblivious mobile robots in the plane under round-robin scheduling with rigid movement, in the presence of $f$ Byzantine robots. Robots observe all robot positions with their multiplicities, while their local coordinate systems may change adversarially between activations. The goal is for all correct robots to gather at a single point in finite time and remain there forever. We analyze ToMax, a simple algorithm that moves to a point of maximum multiplicity and stays still if and only if its current position is the unique maximum. We prove that ToMax achieves gathering whenever $f\\le\\lfloor\\sqrt{n}/2\\rfloor$, establishing an $Ω(\\sqrt{n})$ lower bound on the achievable Byzantine resilience."
+  },
+  {
+   "id": "2611.17482",
+   "title": "Collective Tree Exploration with Predictions",
+   "authors": [
+    "Romain Cosson",
+    "Yichen Huang",
+    "Michael Mitzenmacher",
+    "Ali Vakilian"
+   ],
+   "date": "2026-11-12",
+   "topic": "exploration",
+   "abstract": "We study collective tree exploration with subtree-size predictions. In this problem, a team of $k$ mobile agents needs to explore an unknown rooted tree as fast as possible, and whenever a new vertex $u$ is discovered, the team receives a prediction $\\hat n_u$ of the number of nodes $n_u$ in the subtree rooted at $u$. We provide algorithmic guarantees under two error measures: the maximum error $E=\\max_u|\\widehat n_u-n_u|$ and the multiplicative distortion $μ= (\\max_u\\widehat n_u/n_u)(\\max_u n_u/\\widehat n_u)$. For the maximum error, we present a deterministic algorithm that explores any tree with $n$ nodes and depth $D$ in $O(\\text{OPT}+E)$ rounds, where $\\text{OPT} = Θ(n/k+D)$ is the offline benchmark, and we show that there is no deterministic algorithm that admits an $O(\\text{OPT})+o(E)$ guarantee. For the multiplicative distortion, we present several algorithms that induce a competitive ratio in $\\widetilde O(\\min\\{ \\sqrtμ\\log k, μ\\log\\log k+μ^{1.5} \\})$, where the $\\widetilde O(\\cdot)$ may hide logarithmic factors in $μ$."
+  },
+  {
+   "id": "2611.16652",
+   "title": "Autonomous Mobile Robots on a Computing Field",
+   "authors": [
+    "Yonghwan Kim",
+    "Gil-Tak Kong",
+    "Un-Sook Choi"
+   ],
+   "date": "2026-11-12",
+   "topic": "patterns",
+   "abstract": "We introduce CABOT, a computational model for autonomous mobile robots in which the discrete plane the robots operate on is not a passive stage but an active computing medium. In the classical Look-Compute-Move (LCM) model every increase in computational capability is obtained by strengthening the robots themselves, with lights, memory or wider visibility, at a cost paid once per robot. CABOT strengthens the environment instead: each cell of the grid holds a state from a finite set Q, the states evolve synchronously under a uniform local rule that also senses whether a robot stands on the cell, that is, the floor is a cellular automaton, and the Look operation returns the states of the visible cells in addition to the positions of the visible robots. The robots are as weak as we can make them: oblivious, silent, lightless, myopic with visibility range 1, without multiplicity detection and unable to write to the floor. The number of field states |Q|, rather than any robot capability, becomes the measure of the resources required. On an inert floor (|Q| = 1) such robots can neither form a line, nor gather from scattered positions, nor explore a grid. We show that a handful of states changes this. Line Formation from connected configurations is solvable with four states, and field-silently, so that the floor also reaches a fixed point, with five. Gathering from arbitrary, possibly disconnected, configurations is solvable with three states and Line Formation from arbitrary configurations with six; we prove that neither can be solved field-silently with any number of states. A single robot explores every finite grid forever with four states and every torus with two, which is optimal. Further rule sets, validated by simulation only, equalize the spacing of robots on a row, fill a pattern painted on the floor and guide robots through a maze, and indicate the range of the model."
+  },
+  {
+   "id": "2611.14827",
+   "title": "Sublogarithmic Online Graph Exploration",
+   "authors": [
+    "Julia Baligacs"
+   ],
+   "date": "2026-11-10",
+   "topic": "exploration",
+   "abstract": "We study the online graph exploration problem, in which an agent must visit every vertex of an initially unknown weighted graph on $n$ vertices and return to its starting vertex. In this model, a vertex's incident edges and their weights are revealed when it is first visited. Despite extensive research, the best known competitive guarantee for general graphs had remained $\\mathcal{O}(\\log n)$, a bound already established in 1977 for the greedy TSP heuristic Nearest Neighbor. Subsequent approaches, including hierarchical depth-first search (hDFS) and Blocking, achieve better guarantees on restricted graph classes but have logarithmic or worse competitive ratios on general graphs. This raises the question of whether the logarithmic barrier is inherent and Nearest Neighbor is asymptotically optimal. We answer this question in the negative by giving an $\\mathcal{O}(\\log n/\\log \\log n)$-competitive algorithm. Our algorithm is a slight modification of hDFS, and we establish its competitive guarantee with a surprisingly short proof."
+  },
+  {
+   "id": "2611.14755",
+   "title": "A Sublogarithmic Competitive Algorithm for Online Graph Exploration",
+   "authors": [
+    "Max Klimm"
+   ],
+   "date": "2026-11-10",
+   "topic": "exploration",
+   "abstract": "In online graph exploration, an agent must visit every vertex of an unknown weighted graph and return to its start, learning the incident edges at each vertex it visits. On $n$-vertex graphs, the best known competitive ratio has been $O(\\log n)$, achieved by several algorithms, among them the hierarchical depth-first search of Megow, Mehlhorn, and Schweitzer. We give an algorithm with competitive ratio ${(2+o(1))}\\ln n/\\ln\\ln n$ for known $n$. Like hierarchical depth-first search, it groups the edges into geometric weight classes and searches depth-first between components of lighter edges. Unlike it, the agent tours each component along a minimum spanning tree for the original weights, so only crossings between components pay for rounding, and the base $b$ of the weight class can grow with $n$. The leading constant $2$ is tight for our choice of base. Without knowing $n$, restarts with increasing size guesses give upper bounds with leading constant $4$ for a fixed schedule and $2$ in expectation for a randomly shifted schedule. If the weights lie in a known range $[1,2^k]$ with $k\\ge4$, choosing $b=k/\\log_2 k$ gives a competitive ratio of $O(k/\\log k)$ without knowing $n$."
+  },
+  {
+   "id": "2611.12170",
+   "title": "Optimal Proximity Black Hole Search with Programmable Matter",
+   "authors": [
+    "Giuseppe Antonio Di Luna",
+    "Alfredo Navarra",
+    "Francesco Piselli"
+   ],
+   "date": "2026-11-09",
+   "topic": "faults",
+   "abstract": "The concept of programmable matter (PM) envisions objects composed of tiny, mobile particles capable of self-arrangement, which allows them to change shape, color, and move. We initiate the study of the Black Hole Search problem within the context of PM. The problem involves a dangerous and unnoticeable location, the black hole, that, without a trace, destroys any particle visiting it. In our setting, particles move inside a convex area embedded in a triangular grid, where one vertex is a black hole. The objective is for the particles to identify a restricted set of vertices containing the black hole while ensuring that at least one particle survives. We present an algorithm utilizing three particles capable of assuming just two colors to identify the dangerous region where the black hole resides. Furthermore, we demonstrate that this algorithm is Pareto optimal in terms of number of particles and number of colors required, and asymptotically optimal in terms of number of epochs, where an epoch refers to the minimal time window within which each particle completed an activation cycle at least once."
+  },
+  {
+   "id": "2610.30123",
+   "title": "Temporal Exploration and Rendezvous via Weisfeiler-Leman Colorings",
+   "authors": [
+    "Frank Kammer",
+    "Sandra Kiefer",
+    "Johannes Meintrup"
+   ],
+   "date": "2026-10-21",
+   "topic": "exploration",
+   "abstract": "Temporal graphs are graphs whose edge relation changes in discrete time steps. The Temporal Exploration Problem (TEXP) asks for a temporal walk that visits all vertices. We show that every connected temporal graph with $n$ vertices can be explored in $O(qn\\log^3(n))$ time steps, where $q$ is the number of vertex color classes induced by the 2-dimensional Weisfeiler-Leman (2-WL) coloring. For small $q$, our bound substantially improves on the known worst-case bound of $Θ(n^2)$ in general connected temporal graphs. A corresponding walk can be constructed in deterministic polynomial time. The upper bound is complemented by lower bounds of $Ω(n\\log(n))$ when $q$ is constant and $Ω(qn)$ when $1 \\leq q \\leq n$. We also apply our techniques to the Temporal Rendezvous Problem (TRP), in which two agents that do not communicate have to meet on a vertex of the temporal graph. Our exploration algorithm yields that, with only polynomial-time computational power, the agents can meet in $O(n\\log^3(n))$ time steps, leaving a gap of only $\\log^2(n)$ to the known lower bound. Dogeas, Erlebach, Kammer, Meintrup, and Moses Jr. [ICALP'24] have shown an $O(rn^{1+ε})$ bound for TEXP, for every fixed $ε> 0$, where $r$ is the number of orbits, and an $O(n^{1+ε})$ bound for TRP. Both results require superpolynomial computation time. Our contribution improves upon these results in several ways. First, the dependence on $n$ in the upper bounds on the number of time steps is decreased from $n^{1+ε}$ to $n\\log^3(n)$ for both TEXP and TRP. Second, for TEXP, we bound the number of time steps linearly by the parameter q, which is efficiently computable and upper bounded by $r$. Third, we provide novel deterministic polynomial-time algorithms for both TEXP and TRP."
+  },
+  {
+   "id": "2610.17677",
+   "title": "A Minimum Exact Disjunctive Basis for Two-Robot Solvability Profiles",
+   "authors": [
+    "Tsukasa Ninomiya",
+    "Shota Naito",
+    "Naoki Kitamura",
+    "Yuichi Sudo",
+    "Koichi Wada"
+   ],
+   "date": "2026-10-13",
+   "topic": "patterns",
+   "abstract": "We completely characterize the solvability profiles of tasks for two autonomous mobile robots in the plane under variable disorientation, chirality, and rigid movements. The four standard capability models and the schedulers considered here have a known quotient order Q of thirteen computational classes. A task's solvability profile is the set of classes in which it is solvable, and is necessarily an upset of Q. We prove that every upset is realizable and construct a minimum exact disjunctive basis of thirteen concrete tasks. The basis contains one task for each principal upset. For every antichain of Q, the disjunction of the corresponding tasks has profile exactly equal to the union of their profiles. This exactness is not implied by the individual profiles: an algorithm may satisfy different disjuncts in different executions. We establish it by constructing, for every algorithm in each maximal class outside the target union, a single admissible fair execution violating all selected predicates simultaneously. Consequently, the realizable profiles form the entire finite distributive lattice Up(Q): there are exactly 54 profiles, counted by the antichain polynomial 1 + 13z + 24z^2 + 16z^3, and each has a canonical disjunctive representation using at most three principal tasks. We also identify six tasks whose solvability signatures recover every inclusion and incomparability in Q, and prove that six is minimum even among arbitrary separating tasks. Their profiles are precisely the principal upsets generated by the join-irreducible elements of Q. In contrast, any task family generating every profile by exact disjunctions must contain all thirteen principal profiles. Thus our exact disjunctive basis has minimum size and is unique at the profile level."
+  },
+  {
+   "id": "2610.16935",
+   "title": "Beyond the Boundary: Optimal Grid Dispersion by Spread, Reverse, and Collect",
+   "authors": [
+    "Manish Kumar",
+    "Anisur Rahaman Molla",
+    "Debasish Pattanayak",
+    "Subhajit Pramanick"
+   ],
+   "date": "2026-10-12",
+   "topic": "dispersion",
+   "abstract": "Dispersion requires a set of mobile agents to occupy distinct nodes of a graph such that each node contains at most one agent. We study deterministic dispersion of $k\\le n$ agents on an $n$-node oriented square grid, where each node has globally consistent North, East, South, and West port labels, from arbitrary initial configurations. This includes both rooted configurations, where all agents are co-located initially, and general configurations, where agents are initially distributed arbitrarily across the nodes. On oriented square grids, Kshemkalyani, Molla, and Sharma gave an $O(\\min(k,\\mathrm{Side}))$-round algorithm in the local-communication model, where only agents on the same node can exchange information, and an $O(\\sqrt{k})$-round algorithm in the global-communication model, where any two agents can communicate regardless of position, both using $O(\\log k)$ bits per agent. The bound in the local communication model is optimal when $k=Θ(n)$, but it remains open whether local communication alone can match the $Ω(\\sqrt{k})$ time lower bound when $k=o(n)$. We solve this by presenting Spread--Reverse--Collect (SRC), a deterministic algorithm that disperses any $k\\le n$ agents in $O(\\sqrt{k})$ synchronous rounds using $O(\\log k)$ bits of persistent memory per agent, matching both time and memory lower bounds. SRC is based on a geometric primitive, a sharpS-shaped parallel sweep, together with a simple priority rule. Unlike earlier grid algorithms that gather agents at the boundary and spread out from there, each SRC sweep starts from the agents' current position, and when it reaches the boundary the group simply reflects its sweep back inside and continues. SRC therefore needs no knowledge of the grid size and runs unchanged on an infinite oriented grid."
+  },
+  {
+   "id": "2610.09713",
+   "title": "Rendezvous under Variable Disorientation:The Algorithmic Power of Fixed Unit Distance",
+   "authors": [
+    "Koichi Wada",
+    "Toshimitsu Masuzawa",
+    "Yuichi Sudo"
+   ],
+   "date": "2026-10-07",
+   "topic": "gathering",
+   "abstract": "We study deterministic Rendezvous of two robots with lights under weak geometric and synchronization assumptions. Our focus is on Variable Disorientation (VD), where each robot may arbitrarily rotate, reflect, and rescale its local coordinate system at every Look, and on VD+Fixed-Unit-Distance (FUD), where each robot's local unit distance remains fixed. We consider the one-sided visibility models FSTA and FCOM, and schedulers ranging from the energy-restricted RSYNCH and R-RSYNCH to fully asynchronous executions. Under VD, we prove color-independent impossibility results for FSTA under SSYNCH and for FCOM under ASYNCH, and establish sharp two-color boundaries under RSYNCH and R-RSYNCH. Under VD+FUD, we introduce periodic distance classes, which turn multipl icative changes of the physical distance into predictable cyclic phase shifts. This technique yields a two-color self-stabilizing non-$L$-Rendezvous algorithm for both FSTA and FCOM under RSYNCH and R-RSYNCH even with Non-Rigid movement. Under Rigid movement, periodic distance classes further yield an optimal three-color non-quasi-self-stabilizing algorithm for FSTA under SSYNCH, a four-color FSTA algorithm under $M$-atomic ASYNCH, and a four-color FCOM algorithm under CM-atomic ASYNCH. By guarding the latter phase mechanism with two additional colors and replacing its initial swap by passive initialization, we obtain a six-color FCOM algorithm under full ASYNCH, improving the previous twelve-color upper bound by a factor of two. These results show that a fixed local metric can serve as persistent cyclic memory, and clarify how metric stability, one-sided visibility, and scheduler atomicity jointly determine Rendezvous solvability and color complexity."
+  },
+  {
+   "id": "2610.05008",
+   "title": "Min-Max Uniform Circle Formation by Asynchronous Mobile Robots",
+   "authors": [
+    "Animesh Maiti",
+    "Prakhar Shukla",
+    "Subhash Bhagat"
+   ],
+   "date": "2026-10-04",
+   "topic": "patterns",
+   "abstract": "Given a set of point robots $\\mathcal{R}$ in the Euclidean plane and a target circle $\\mathbf C$ enclosing all robot positions, the Min-Max Uniform Circle Formation (MMUCF) problem requires the robots to move to distinct positions on $\\mathbf C$ such that the final configuration forms a regular $n$-gon while minimizing the maximum distance traveled by any robot. Uniform circle formation is a fundamental coordination task in swarm robotics with applications in perimeter monitoring, surveillance, boundary coverage, and pattern formation. The literature does not address the optimization of the maximum individual displacement during the formation process. In this work, we study the min--max versions of the circle formation and uniform circle formation problems, where the goal is to minimize the maximum distance traveled by any robot. We consider these problems under the $\\mathcal{ASYNC}$ model, where robots are autonomous, anonymous, identical, homogeneous, oblivious, and silent, and operate under the Look--Compute--Move model with non-rigid motion. We first give necessary conditions for a deterministic solution and then present deterministic, distributed, and collision-free algorithms that form a circle and a uniform circle in finite time while minimizing the maximum movement. The algorithms ensure that robots reach distinct positions on the circle and, in the uniform case, equally spaced positions on $\\mathbf C$ under the considered model."
+  },
+  {
+   "id": "2610.06939",
+   "title": "When Robots Crash: Optimal Asynchronous Gathering at Weber Meeting Nodes",
+   "authors": [
+    "Animesh Maiti",
+    "Prakhar Shukla",
+    "Abhinav Chakraborty",
+    "Subhash Bhagat"
+   ],
+   "date": "2026-10-03",
+   "topic": "faults",
+   "abstract": "We study the optimal gathering problem over a finite set of designated meeting nodes for asynchronous, anonymous, and oblivious mobile robots on an infinite grid under crash faults. The robots have global visibility and strong multiplicity detection, but share neither a coordinate system nor chirality. The objective is to gather all non-faulty robots at a Weber Meeting Node, minimizing the total Manhattan distance from their initial positions. Up to $n-2$ robots may crash permanently, and such crashes are indistinguishable from arbitrary delays. Existing approaches often rely on a designated robot to break symmetry, whose crash may block the remaining robots indefinitely. Instead, our approach enables every robot to independently select the same target from its snapshot, while target-dependent restricted shortest paths preserve the target as a Weber Meeting Node. We prove that, under strong multiplicity detection, optimal gathering is impossible from certain fully symmetric configurations. For all remaining configurations, our algorithm CrashTolerantWeberGathering() selects a unique common target, preserves its optimality throughout the execution, and allows non-faulty robots to progress without waiting for crashed robots, thereby guaranteeing gathering in finite time."
+  },
+  {
+   "id": "2610.04402",
+   "title": "Budget-Constrained Fault-Tolerant Mutual Visibility for Autonomous Robots under the Mobility Fault Model",
+   "authors": [
+    "Prakhar Shukla",
+    "Animesh Maiti",
+    "Shivam Kumar",
+    "Subhash Bhagat"
+   ],
+   "date": "2026-10-03",
+   "topic": "faults",
+   "abstract": "We investigate the mutual visibility problem for a swarm of $n\\ge3$ autonomous mobile robots under the budget-constrained mobility fault model. The robots are opaque, so if three robots are collinear, the middle robot obstructs the visibility between the other two. Each robot is assigned a finite movement budget, reflecting its limited energy, that bounds the total distance it may traverse during the execution. Moreover, an arbitrary number of robots may become permanently immobile due to mobility faults. The objective is to design a distributed algorithm that enables the non-faulty robots to coordinate their movements so that, within a finite time, every non-faulty robot attains unobstructed visibility of all robots in the system, including the faulty ones, while respecting the prescribed movement budget. We consider luminous robots operating under the $\\mathsf{SSYNC}$ model with non-rigid movements, without any agreement on their local coordinate systems, and equipped only with a common fixed reference point. We present a deterministic distributed algorithm that solves the problem despite an arbitrary number of mobility faults. The algorithm guarantees mutual visibility for the non-faulty robots, respects the movement budget of every robot, provides collision-free movements for the robots, and uses only 12 light colors."
+  },
+  {
+   "id": "2609.26789",
+   "title": "Polylogarithmic Collective Tree Exploration",
+   "authors": [
+    "Romain Cosson",
+    "Laurent Massoulié"
+   ],
+   "date": "2026-09-22",
+   "topic": "exploration",
+   "abstract": "We study asynchronous collective tree exploration, where $k$ agents with unrestricted communication start at the root of an unknown tree and discover edges online. At each step, an adversary chooses which agent moves. We give a deterministic algorithm that explores any tree with $n$ nodes and depth $D$ in at most $ 2n+O\\left(k\\log^2(k)D\\right) $ moves, matching known lower bounds up to a constant factor. As a direct consequence, we obtain a near-optimal competitive ratio of $O(\\log^2 k)$ for synchronous collective tree exploration, where all agents move at each round. The proof relies on a multiscale power regularizer that may be of independent interest."
+  },
+  {
+   "id": "2609.23454",
+   "title": "Conflicting Pattern Formation by Teams of Anonymous, Fully Disoriented Robots",
+   "authors": [
+    "Animesh Maiti",
+    "Prakhar Shukla",
+    "Subhash Bhagat"
+   ],
+   "date": "2026-09-20",
+   "topic": "patterns",
+   "abstract": "Two groups of autonomous, anonymous, and oblivious mobile robots are deployed in the two-dimensional Euclidean plane, each assigned a distinct task. We study a setting where the two groups must simultaneously solve two conflicting pattern formation problems: the gathering problem, where robots gather at a point not known to them a priori, and the circle formation problem, where robots occupy distinct positions on the boundary of a circle. Although each robot knows its own task, it cannot identify other members of its group. A prior solution addressed this problem for asynchronous robots having direction-only axis agreement and global weak multiplicity detection capability available to all robots in both groups. In contrast, in this work, we consider fully disoriented robots without any axis agreement or common chirality. We study the feasibility of a solution to this problem for disoriented robots. We propose a distributed algorithm that solves the problem for semi-synchronous disoriented robots with non-rigid movements. Our proposed algorithm assumes global weak multiplicity detection only for the gathering group, while for the circle formation group, it requires local weak multiplicity detection."
+  },
+  {
+   "id": "2609.13632",
+   "title": "Oblivious Self-Distance Symmetric Rendezvous on the Integer Line",
+   "authors": [
+    "Konstantinos Georgiou",
+    "Claude Gravel",
+    "Joey Kapusin",
+    "Lazar Mandic"
+   ],
+   "date": "2026-09-12",
+   "topic": "gathering",
+   "abstract": "Symmetric rendezvous on the line is a search problem in which two agents, initially placed at distance $2d$, must follow the same randomized strategy to meet as quickly as possible. In the standard model, agents may condition their actions on the entire execution history, and both the known- and unknown-distance variants admit expected rendezvous time $Θ(d)$. We study the role of memory by introducing oblivious self-distance strategies, in which an agent's decision depends only on her position relative to her own starting location. For an initial separation of $2d$, let $R_d$ denote the optimal oblivious expected rendezvous time in the known-distance setting. We develop two finite-state frameworks based on absorbing Markov chains. Truncated chains give computable upper bounds through finite-support strategies, while weak-peek chains give lower bounds through a revealed-information relaxation. Together, they provide a mechanism for certifying optimality. Using that mechanism, we determine $R_1$ exactly and prove that it is attained by a finite-support strategy. For $d=2,\\ldots,6$, numerical optimization gives the same truncation structure and objective values, yielding rigorous upper bounds below $7.83d^2$. We do not prove that the computed weak-peek minimizers are global, but the stability of the computations leads us to conjecture that they are, in which case the corresponding truncated strategies are optimal. We also prove that $R_d=Θ(d^2)$. In the unknown-distance setting, we construct a universal strategy, independent of $d$, with expected rendezvous time $O(d^{2+η})$ for every fixed $η>0$. Thus, under the memory restriction, the known-distance rendezvous time becomes quadratic, while near-quadratic performance remains possible even without knowing $d$. The asymptotic analysis uses birth-death Markov chains and their electrical-network interpretation."
+  },
+  {
+   "id": "2609.06850",
+   "title": "Don't Be Afraid to Die: Black Hole Search in Dynamic Graphs with Fewer Agents",
+   "authors": [
+    "Kass Bileski",
+    "Avery Miller"
+   ],
+   "date": "2026-09-06",
+   "topic": "faults",
+   "abstract": "We consider a team of synchronous mobile agents operating in a port-labeled network. There is one node in the network, called a black hole, that permanently destroys any agent that visits the node. The team of agents must safely locate the black hole, i.e., at least one agent must survive, terminate its algorithm at a node adjacent to the black hole, and output the port number that leads to the black hole from its current position. In the setting where the network is a 1-bounded 1-interval connected dynamic graph, Kaur et al. (SSS 2025) showed that a team consisting of $2δ_{BH}+17$ agents is sufficient to solve the task from a scattered configuration, where $δ_{BH}$ denotes the degree of the black hole node. We show that $2δ_{BH}+3$ agents are sufficient, nearly matching the $2δ_{BH}+1$ lower bound provided in Kaur et al. (ICDCN 2025)."
+  },
+  {
+   "id": "2609.06388",
+   "title": "Cops and Lethal Robber on Rings: A Distributed Perspective",
+   "authors": [
+    "Amanpreet Singh Saini",
+    "Ashish Saxena",
+    "Kaushik Mondal"
+   ],
+   "date": "2026-09-06",
+   "topic": "faults",
+   "abstract": "The Cops and Robber game is extensively studied in the sequential setting where the main goal is to capture the robber. Capturing the robber means at least one cop, and the robber will be at the same vertex together at some time. There are several variants, including variants where the goal of the cops is to surround the robber. Surrounding the robber means there is at least one cop in each of the neighboring vertices of the robber's position. In this paper, we introduce it in the distributed setting while empowering the robber by saying it can even kill cops. Specifically, in our model, the robber moves in odd rounds and has unbounded speed, cops move in even rounds, and if one or more cops move into a vertex where the robber is currently residing, all these cops get killed. We call this lethal robber. This also connects our work to the Intruder Capture and Black Hole Search problems by introducing an entity which is dynamic as well as lethal, a setting that, to the best of our knowledge, has not been studied. In this work, we introduce the lethal robber, define the cops and lethal robber problem in the distributed setting and study it on a static ring of size $n$. We prove $n$ cops are not enough, even if all start from the same vertex, and provide an algorithm starting from an arbitrary initial configuration that requires $n+\\lfloor\\log n \\rfloor+4$ cops in the worst case."
+  },
+  {
+   "id": "2608.08981",
+   "title": "Universal Rendezvous of Anonymous Agents with Footprints",
+   "authors": [
+    "Bibhuti Das"
+   ],
+   "date": "2026-08-10",
+   "topic": "gathering",
+   "abstract": "Deterministic rendezvous for two anonymous mobile agents starting simultaneously from two distinct nodes of an anonymous connected graph and navigating synchronously in the graph requires that they meet at some node. An instance of the rendezvous problem is the underlying graph, together with two distinct nodes that are the initial positions of the agents. Such an instance is said to be feasible if there is a deterministic algorithm guaranteeing rendezvous, possibly valid only for this instance. A rendezvous algorithm is said to be universal for a class of instances if it guarantees rendezvous for all feasible instances from this class. We consider the model with footprints: whenever an agent visits an unmarked node, it leaves a permanent footprint on it, and all footprints are identical. This paper aims at answering the open problem from the paper by Das and Pelc (SPAA 2026), asking whether there exists a universal rendezvous algorithm for the class of all instances in the model with footprints. We propose a universal rendezvous algorithm for the class of all instances where the underlying graph is connected (finite or countably infinite) in the model with footprints. This shows the existence of a universal algorithm for the class of all instances in the model with footprints, which is an affirmative answer to the open problem."
+  },
+  {
+   "id": "2608.06482",
+   "title": "Rendezvous of Mobile Deterministic Automata in Graphs",
+   "authors": [
+    "Bibhuti Das",
+    "Andrzej Pelc"
+   ],
+   "date": "2026-08-06",
+   "topic": "gathering",
+   "abstract": "Two mobile agents, modeled as identical deterministic finite automata (DFA) navigating in synchronous rounds in a graph with unlabeled nodes, have to meet at some node. The well-researched task of meeting in a graph is known as rendezvous. Agents start at adversarially chosen distinct nodes in possibly different rounds. An instance of the rendezvous problem is the underlying graph, together with the initial nodes $u$ and $v$ of the agents. Such an instance is feasible, if there exists a DFA (possibly working only for this instance), such that its identical copies starting at nodes $u$ and $v$, with an arbitrary delay, accomplish rendezvous. A DFA is RV-universal for a class of instances, if it guarantees rendezvous of its copies starting at the designated nodes with arbitrary delay, for all feasible instances of this class. Our goal is to investigate the existence of RV-universal DFA. We start by observing that if agents cannot mark nodes in any way then there does not exist a RV-universal DFA even for the class of instances where the underlying graph is a line. Hence we allow the use of identical pebbles to mark the nodes by the agents. We consider stationary pebbles that can be dropped by agents at nodes but cannot be picked up, and movable pebbles that can be dropped by agents and later picked up. We observe that, even in the more powerful scenario of movable pebbles, if agents are equipped with any finite number of pebbles, there is no RV-universal DFA for the class of all instances. Hence we restrict attention to instances where the underlying graph is a tree. Our main contribution are two contrasting results showing that movability of pebbles is a crucial feature. We first prove that for any finite number of stationary pebbles there is no RV-universal DFA for trees, and then we design a RV-universal DFA for trees, where each agent is equipped with a single movable pebble."
+  },
+  {
+   "id": "2607.15113",
+   "title": "A lower bound of 4 for online graph exploration",
+   "authors": [
+    "Julia Baligacs"
+   ],
+   "date": "2026-07-16",
+   "topic": "exploration",
+   "abstract": "In the online graph exploration problem, a single agent needs to visit every vertex of an initially unknown graph, which is learned over time in an online fashion, and return to its starting position. We prove that the competitive ratio of this problem is at least 4, improving on the previously best known lower bound of 10/3. A key ingredient of our proof is showing that several restrictions can be imposed on the agent's behavior without affecting the competitive ratio. As a byproduct, we also obtain that certain graph properties, such as the triangle inequality or being subcubic, can be assumed without affecting the competitive ratio."
+  },
+  {
+   "id": "2607.11203",
+   "title": "Randomization Helps in Online Graph Exploration: Breaking the Deterministic Lower Bound on Cycles",
+   "authors": [
+    "Júlia Baligács",
+    "Jan Hązła",
+    "Lena Volk"
+   ],
+   "date": "2026-07-13",
+   "topic": "exploration",
+   "abstract": "In online graph exploration, introduced by Kalyanasundaram and Pruhs (1994), an agent must visit all vertices of an initially unknown weighted graph and return to its starting position, while the graph is revealed only locally at visited vertices. Although the problem has attracted considerable attention, previous work has focused exclusively on deterministic algorithms. Randomized strategies are often substantially harder to analyze because of a fundamental challenge inherent to exploration. In this work, we give the first positive result showing that randomization can improve competitive guarantees in online graph exploration. To this end, we focus on cycles, a simple graph class which nevertheless captures a key difficulty of online exploration. Our main contribution is $\\text{RandHeavyTest}$, a randomized algorithm for online exploration of cycles whose competitive ratio we prove to be at most 1.315. This establishes a strict separation from the deterministic setting, where the optimal competitive ratio is $\\thickapprox 1.366$, and thus gives the first provable advantage of randomization in online graph exploration. A key step towards this result is a new, simplified optimal deterministic algorithm, $\\text{HeavyTest}$, whose formulation naturally suggests the randomized variant. We complement our upper bounds with lower bounds of 1.115 for arbitrary randomized algorithms and 1.207 for the natural class of so-called forward-greedy algorithms, which includes $\\text{RandHeavyTest}$."
+  },
+  {
+   "id": "2606.22386",
+   "title": "Hardwired Pattern Formation by Mobile Robots with Common Unit Distance",
+   "authors": [
+    "Yuta Kojima",
+    "Sébastien Tixeuil",
+    "Yukiko Yamauchi"
+   ],
+   "date": "2026-06-21",
+   "topic": "patterns",
+   "abstract": "The pattern formation (PTF) problem requires mobile robots to form a specified target pattern. Existing papers investigated the PTF problem and revealed the effect of obliviousness and synchronization on distributed coordination of mobile robots. However, the PTF problem allows translation, rotation, and scaling of the target pattern. In this paper, we introduce a novel pattern formation problem, called the hardwired pattern formation (HwPTF) problem that requires the robots to form a given target pattern in a specified size. Although two oblivious semi-synchronous robots cannot solve the HwPTF problem of multiplicity two (i.e., the rendezvous problem), we show that they can solve the HwPTF problem without multiplicity. We also show that two oblivious asynchronous robots equipped with lights can solve the HwPTF problem, while oblivious asynchronous robots cannot. We finally present a size-adjusting algorithm for more than four oblivious semi-synchronous robots, that yields a HwPTF algorithm when combined with some existing pattern formation algorithms."
+  },
+  {
+   "id": "2605.14375",
+   "title": "Semi-Synchronous Exploration in Dynamic Graphs",
+   "authors": [
+    "Ashish Saxena",
+    "Anisur Rahaman Molla",
+    "Kaushik Mondal",
+    "Gokarna Sharma"
+   ],
+   "date": "2026-05-14",
+   "topic": "exploration",
+   "abstract": "We study the fundamental problem of graph exploration in dynamic graphs using mobile agents. We consider $1$-interval connected dynamic graphs, where the topology may change arbitrarily from round to round as long as the graph remains connected, and edges are assigned with the dynamic port labeling at each round. The execution follows a semi-synchronous scheduler, under which an adversary may deactivate an arbitrary subset of agents in each round. For a graph with $n$ nodes and $k$ agents, we show that exploration is impossible if the adversary can deactivate at least $ \\left\\lceil \\frac{k}{n-2} \\right\\rceil - 1$ agents per round, even when agents are equipped with unbounded memory, have global communication and full visibility. This yields an upper bound, implying that exploration is solvable only when the adversary deactivates at most $\\left\\lceil \\frac{k}{n-2} \\right\\rceil - 2$ agents per round. We further establish that achieving exploration at this threshold requires agents to have both $1$-hop visibility and $1$-hop communication. Finally, we present the exploration algorithm using $k$ agents when the adversary deactivates at most $ \\left\\lceil \\frac{k}{n-2} \\right\\rceil - 2$ agents, assuming agents are equipped with $1$-hop visibility and global communication, and matches the adversarial deactivation bound implied by the impossibility results."
+  },
+  {
+   "id": "2605.08355",
+   "title": "Search and evacuation with a near majority of faulty agents",
+   "authors": [
+    "J. Czyzowicz",
+    "R. Killick",
+    "E. Kranakis",
+    "G. Stachowiak"
+   ],
+   "date": "2026-05-08",
+   "topic": "faults",
+   "abstract": "There are $n\\geq 3$ unit speed mobile agents placed at the origin of the infinite line. In as little time as possible, the agents must find and evacuate from an exit placed at an initially unknown location on the line. The agents can communicate in the wireless mode in order to facilitate the evacuation (i.e. by announcing the target's location when it is found). However, among the agents are a subset of at most $f$ crash faulty agents who may fail to announce the target when they visit its location. In this paper we study this aforementioned problem for the specific case that $n=2f+1$. We introduce a novel type of search algorithm and analyze its competitive ratio -- the supremum, over all possible target locations, of the ratio of the time the agents take to evacuate divided by the initial distance between the agents and the target. In particular, we demonstrate that the competitive ratio of evacuation is at most $7.437011$ for $(n,f)=(3,1)$; at most $7.253767$ for $(n,f)=(5,2)$ and $(7,3)$; and at most $7.147026$ for $(n,f)=(9,4)$. For larger values of $n=2f+1$ we prove an asymptotic upper bound of $4+2\\sqrt{2}$. We also adapt our evacuation algorithm for $(n,f)=(3,1)$ to the problem of search by three agents with one byzantine fault, i.e. the faulty agent may also lie about finding the target. In doing so we improve the best known upper bound on this search problem from 8.653055 to 7.437011."
+  },
+  {
+   "id": "2604.16112",
+   "title": "Logarithmic-Time Geodesically Convex Decomposition in Programmable Matter",
+   "authors": [
+    "Henning Hillebrandt",
+    "Andreas Padalkin",
+    "Christian Scheideler",
+    "Daniel Warner",
+    "Julian Werthmann"
+   ],
+   "date": "2026-04-17",
+   "topic": "matter",
+   "abstract": "The decomposition of complex structures into simpler substructures is a powerful technique with a wide range of applications. We study the computation of decompositions in the context of programmable matter. The amoebot model is a well-established model for programmable matter, which places $n$ tiny robots called amoebots on the triangular grid. We consider the reconfigurable circuit extension of the geometric amoebot model, which allows amoebots to interconnect via so-called circuits. Amoebots can then instantaneously transmit simple beeps to all amoebots connected by the same circuit. Using reconfigurable circuits, previous papers have described a linear-time triangulation algorithm, and a logarithmic-time decomposition algorithm into so-called tunnel regions. Both algorithms only work on a restricted class of amoebot structures. In this paper, we define a decomposition into $O(|\\mathcal H|)$ simple, geodesically convex regions for arbitrary amoebot structures, and show how it can compute such a decomposition in $O(\\log n)$ rounds, where $|\\mathcal H|$ denotes the number of holes in the amoebot structure. As a byproduct, we also improve the global maxima algorithm of Padalkin et al. (Nat. Comput., 2024) for special cases and with that also their spanning tree algorithm to $O(\\log n)$ rounds w.h.p."
+  },
+  {
+   "id": "2603.10720",
+   "title": "Sublinear-Time Reconfiguration of Programmable Matter with Joint Movements",
+   "authors": [
+    "Manish Kumar",
+    "Othon Michail",
+    "Andreas Padalkin",
+    "Christian Scheideler"
+   ],
+   "date": "2026-03-11",
+   "topic": "matter",
+   "abstract": "We study centralized reconfiguration problems for geometric amoebot structures. A set of $n$ amoebots occupy nodes on the triangular grid and can reconfigure via expansion and contraction operations. We focus on the joint movement extension, where amoebots may expand and contract in parallel, enabling coordinated motion of larger substructures. Prior work introduced this extension and analyzed reconfiguration under additional assumptions such as metamodules. In contrast, we investigate the intrinsic dynamics of reconfiguration without such assumptions by restricting attention to centralized algorithms, leaving distributed solutions for future work. We study the reconfiguration problem between two classes of amoebot structures $A$ and $B$: For every structure $S\\in A$, the goal is to compute a schedule that reconfigures $S$ into some structure $S'\\in B$. Our focus is on sublinear-time algorithms. We affirmatively answer the open problem by Padalkin et al. (Auton. Robots, 2025) whether a within-the-model sublinear-time universal reconfiguration algorithm is possible, by proving that any structure can be reconfigured into a canonical line-segment structure in $O(\\sqrt{n}\\log n)$ rounds. Additionally, we give a constant-time algorithm for reconfiguring any spiral structure into a line segment. These results are enabled by new constant-time primitives that facilitate efficient parallel movement. Our findings demonstrate that the joint movement model supports sublinear reconfiguration without auxiliary assumptions. A central open question is whether universal reconfiguration within this model can be achieved in polylogarithmic or even constant time."
+  },
+  {
+   "id": "2603.05788",
+   "title": "Gathering Autonomous Mobile Robots Under the Adversarial Defected View Model",
+   "authors": [
+    "Prakhar Shukla",
+    "Seshunadh Tanuj Peddinti",
+    "Subhash Bhagat"
+   ],
+   "date": "2026-03-06",
+   "topic": "faults",
+   "abstract": "This paper studies the gathering problem for a set of $N \\ge 2$ autonomous mobile robots operating in the Euclidean plane under the distributed Look-Compute-Move model. We consider oblivious robots executing under the adversarial defected view model, in which an activated robot may observe only a restricted subset of robots due to adversarial visibility faults. Consequently, the information obtained during each Look phase may be incomplete and dynamically altered. The objective is to guarantee deterministic finite-time gathering at a location not known a priori despite such sensing restrictions. We present two distributed algorithms under distinct scheduling assumptions. In the fully synchronous (FSYNC) model, we prove finite-time gathering in the adversarial (4, 2) defected view setting, resolving a previously open case without requiring additional capabilities or coordinate agreement. In the asynchronous (ASYNC) model, we establish finite-time gathering under the general adversarial (N, K) defected view model, where an activated robot observes at most K of the other $N - 1$ robots for any $1 \\le K < N - 1$. Both results hold under non-rigid motion. The proposed algorithm for the ASYNC model assumes agreement in the direction and orientation of one coordinate axis."
+  },
+  {
+   "id": "2603.00766",
+   "title": "Black Hole Search: Dynamics, Distribution, and Emergence",
+   "authors": [
+    "Tanvir Kaur",
+    "Ashish Saxena",
+    "Partha Sarathi Mandal",
+    "Kaushik Mondal"
+   ],
+   "date": "2026-02-28",
+   "topic": "faults",
+   "abstract": "A black hole is a malicious node in a graph that destroys resources entering into it without leaving any trace. The problem of Black Hole Search (BHS) using mobile agents requires that at least one agent survives and terminates after locating the black hole. Recently, this problem has been studied on 1-bounded 1-interval connected dynamic graphs, where there is a footprint graph, and at most one edge can disappear from the footprint in a round, provided that the graph remains connected. In this setting, the authors in proposed an algorithm that solves the BHS problem when all agents start from a single node (rooted initial configuration). They also proved that at least $2δ_{BH} + 1$ agents are necessary to solve the problem when agents are initially placed arbitrarily across the nodes of the graph (scattered initial configuration), where $δ_{BH}$ denotes the degree of the black hole. In this work, we present an algorithm that solves the BHS problem using $2δ_{BH} + 17$ initially scattered agents. Our result matches asymptotically with the rooted algorithm of under the same model assumptions. Further, we study the Eventual Black Hole Search (Ebhs) problem, in which the black hole may appear at any node and at any time during the execution of the algorithm, destroying all agents located on that node at the time of its appearance. However, the black hole cannot emerge at the home base in round 0, where the home base is the node at which all agents are initially co-located. Once the black hole appears, it remains active at that node for the rest of the execution. This problem has been studied on static rings; here we extend it to arbitrary static graphs and provide a solution using four agents. Moreover, it does not require any knowledge of global parameters or additional model assumptions."
+  },
+  {
+   "id": "2602.11125",
+   "title": "Min-Sum Uniform Coverage Problem by Autonomous Mobile Robots",
+   "authors": [
+    "Animesh Maiti",
+    "Abhinav Chakraborty",
+    "Bibhuti Das",
+    "Subhash Bhagat",
+    "Krishnendu Mukhopadhyaya"
+   ],
+   "date": "2026-02-11",
+   "topic": "patterns",
+   "abstract": "We study the min-sum uniform coverage problem for a swarm of $n$ mobile robots on a given finite line segment and on a circle having finite positive radius, where the circle is given as an input. The robots must coordinate their movements to reach a uniformly spaced configuration that minimizes the total distance traveled by all robots. The robots are autonomous, anonymous, identical, and homogeneous, and operate under the Look-Compute-Move (LCM) model with non-rigid motion controlled by a fair asynchronous scheduler. They are oblivious and silent, possessing neither persistent memory nor a means of explicit communication. In the line-segment setting, the min-sum uniform coverage problem requires placing the robots at uniformly spaced points along the segment so as to minimize the total distance traveled by all robots. In the circle setting for this problem, the robots have to arrange themselves uniformly around the given circle to form a regular $n$-gon. There is no fixed orientation or designated starting vertex, and the goal is to minimize the total distance traveled by all the robots. We present a deterministic distributed algorithm that achieves uniform coverage in the line-segment setting with minimum total movement cost. For the circle setting, we characterize all initial configurations for which the min-sum uniform coverage problem is deterministically unsolvable under the considered robot model. For all the other remaining configurations, we provide a deterministic distributed algorithm that achieves uniform coverage while minimizing the total distance traveled. These results characterize the deterministic solvability of min-sum coverage for oblivious robots and achieve optimal cost whenever solvable."
+  },
+  {
+   "id": "2602.05948",
+   "title": "Location-Aware Dispersion on Anonymous Graphs",
+   "authors": [
+    "Himani",
+    "Supantha Pandit",
+    "Gokarna Sharma"
+   ],
+   "date": "2026-02-05",
+   "topic": "dispersion",
+   "abstract": "The well-studied DISPERSION problem is a fundamental coordination problem in distributed robotics, where a set of mobile robots must relocate so that each occupies a distinct node of a network. DISPERSION assumes that a robot can settle at any node as long as no other robot settles on that node. In this work, we introduce LOCATION-AWARE DISPERSION, a novel generalization of DISPERSION that incorporates location awareness: Let $G = (V, E)$ be an anonymous, connected, undirected graph with $n = |V|$ nodes, each labeled with a color $\\sf{col}(v) \\in C = \\{c_1, \\dots, c_t\\}, t\\leq n$. A set $R = \\{r_1, \\dots, r_k\\}$ of $k \\leq n$ mobile robots is given, where each robot $r_i$ has an associated color $\\mathsf{col}(r_i) \\in C$. Initially placed arbitrarily on the graph, the goal is to relocate the robots so that each occupies a distinct node of the same color. When $|C|=1$, LOCATION-AWARE DISPERSION reduces to DISPERSION. There is a solution to DISPERSION in graphs with any $k\\leq n$ without knowing $k,n$. Like DISPERSION, the goal is to solve LOCATION-AWARE DISPERSION minimizing both time and memory requirement at each agent. We develop several deterministic algorithms with guaranteed bounds on both time and memory requirement. We also give an impossibility and a lower bound for any deterministic algorithm for LOCATION-AWARE DISPERSION. To the best of our knowledge, the presented results collectively establish the algorithmic feasibility of LOCATION-AWARE DISPERSION in anonymous networks and also highlight the challenges on getting an efficient solution compared to the solutions for DISPERSION."
+  },
+  {
+   "id": "2601.13047",
+   "title": "Exploration on Highly Dynamic Graphs",
+   "authors": [
+    "Ashish Saxena",
+    "Kaushik Mondal"
+   ],
+   "date": "2026-01-19",
+   "topic": "exploration",
+   "abstract": "We study the exploration problem by mobile agents in two prominent models of dynamic graphs: $1$-Interval Connectivity and Connectivity Time. The $1$-Interval Connectivity model was introduced by Kuhn et al. [STOC 2010], and the Connectivity Time model was proposed by Michail et al. [JPDC 2014]. Recently, Saxena et al. [TCS 2025] investigated the exploration problem under both models. In this work, we first strengthen the existing impossibility results for the $1$-Interval Connectivity model. We then show that, in Connectivity Time dynamic graphs, exploration is impossible with $\\frac{(n-1)(n-2)}{2}$ mobile agents, even when the agents have full knowledge of all system parameters, global communication, full visibility, and infinite memory. This significantly improves the previously known bound of $n$. Moreover, we prove that to solve exploration with $\\frac{(n-1)(n-2)}{2}+1$ agents, $1$-hop visibility is necessary. Finally, we present an exploration algorithm that uses $\\frac{(n-1)(n-2)}{2}+1$ agents, assuming global communication, $1$-hop visibility, and $O(\\log n)$ memory per agent."
+  },
+  {
+   "id": "2512.22770",
+   "title": "Two-Robot Computational Landscape: A Complete Characterization of Model Power in Minimal Mobile Robot Systems",
+   "authors": [
+    "Naoki Kitamura",
+    "Yuichi Sudo",
+    "Koichi Wada"
+   ],
+   "date": "2025-12-28",
+   "topic": "patterns",
+   "abstract": "The computational power of autonomous mobile robots under the Look-Compute-Move (LCM) model has been widely studied through an extensive hierarchy of robot models defined by the presence of memory, communication, and synchrony assumptions. While the general n-robot landscape has been largely established, the exact structure for two robots has remained unresolved. This paper presents the first complete characterization of the computational power of two autonomous robots across all major models, namely OBLOT, FSTA, FCOM, and LUMI, under the full spectrum of schedulers (FSYNCH, SSYNCH, ASYNCH, and their atomic variants). Our results reveal a landscape that fundamentally differs from the general case. Most notably, we prove that FSTA^F and LUMI^F coincide under full synchrony, a surprising collapse indicating that perfect synchrony can substitute both memory and communication when only two robots exist. We also show that FSTA and FCOM are orthogonal: there exists a problem solvable in the weakest communication model but impossible even in the strongest finite-state model, completing the bidirectional incomparability. All equivalence and separation results are derived through a novel simulation-free method, providing a unified and constructive view of the two-robot hierarchy. This yields the first complete and exact computational landscape for two robots, highlighting the intrinsic challenges of coordination at the minimal scale."
+  }
+ ]
+}

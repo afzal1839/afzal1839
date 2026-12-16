@@ -1,0 +1,36 @@
+# Every Monday: look for new papers on arXiv and update the "What's new in the field" page.
+# To run it at once: GitHub > Actions > "Update field news" > Run workflow.
+name: Update field news
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Monday 03:17 UTC, 08:47 in India
+  workflow_dispatch:
+
+permissions:
+  contents: write          # commit the new list
+  pages: write             # ask GitHub Pages to rebuild the site
+
+concurrency: field-news
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect papers
+        run: python3 tools/field-news.py
+      - name: Publish the new list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add assets/data/field-news.json
+          if git diff --cached --quiet; then echo "Nothing to update."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update field news"
+          git pull --rebase
+          git push
+          # a push made with the workflow's own token does not start a Pages build, so ask for one
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
