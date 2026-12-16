@@ -136,7 +136,7 @@ def wanted(p):
 
 
 def main():
-    today = dt.datetime.now(dt.timezone.utc).date()
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date()   # the date in India
     since = (today - dt.timedelta(days=round(MONTHS_BACK * 30.44))).isoformat()
     found, dropped = {}, {}
     for i, query in enumerate(QUERIES):
